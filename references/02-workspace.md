@@ -35,6 +35,8 @@ python <skill-dir>/scripts/workspace.py new-run --root <project-root> --site <si
 
 A run ID / directory should be a human-findable kebab-case product slug, e.g. `fieldnote-coffee`. Prefer the product name; append `-2`, a date, or a variant only when needed to disambiguate. The timestamp, model, agent, variant, prompt version, and original timestamp-model ID are recorded in `run.md`, `index.json`, and `runs/README.md`, not used as the default directory name. IDs are stable kebab-case; never use `test1`, `new`, or `final-final`.
 
+**Site IDs identify the reference site itself, not one page.** Use the site/domain identity — `studioloop`, not `studioloop-home`; `victorialavine`, not `victorialavine-home`. Page scope (home page, work index, about page) belongs in `site.md` and in the run's capture notes. A site can have many runs; do not create a new site for each page or run.
+
 ## Directory contract
 
 > `<run-id>` below is the product slug by default (e.g. `fieldnote-coffee`). Timestamp, model, agent, variant, prompt version, and original ID live in `run.md` and `index.json`.

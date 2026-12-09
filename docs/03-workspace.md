@@ -107,7 +107,7 @@ python scripts/workspace.py archive --root <项目根> --run <run-id>
 ## 当前示例
 
 ```text
-.ui-reverse/sites/victorialavine-home/
+.ui-reverse/sites/victorialavine/
 └── runs/fieldnote-coffee/     # 产品名优先；原始 ID 在 run.md / index.json
 ```
 

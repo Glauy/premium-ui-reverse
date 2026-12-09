@@ -113,8 +113,9 @@ Keep the skill directory itself read-only during a run.
   `library/index.json` is the single source of truth for the library catalog.
 - Run status: initialized → captured → analyzed → designed → built → verified
   → archived.
-- Use kebab-case IDs. Site IDs: `<domain>-<page-or-scope>` (e.g.
-  `victorialavine-home`). Run IDs/directories: product name first, e.g.
+- Use kebab-case IDs. Site IDs name the reference site itself, not a page
+  suffix: use `victorialavine`, not `victorialavine-home`; put the page scope in
+  `site.md`. Run IDs/directories: product name first, e.g.
   `fieldnote-coffee`; append `-2`, a date, or a variant only when needed.
   Timestamp, model, agent, variant, prompt, and original ID live in `run.md`
   and `index.json`.
@@ -205,7 +206,7 @@ def validate_slug(value: str, label: str) -> None:
     if not SLUG_RE.match(value):
         fail(
             f"{label} must be kebab-case: lowercase letters, digits, and single "
-            f"hyphens (e.g. victorialavine-home)."
+            f"hyphens (e.g. studioloop)."
         )
 
 
@@ -1564,7 +1565,9 @@ def build_parser() -> argparse.ArgumentParser:
         "new-site", aliases=["new-case"], help="Create a reference site grouping"
     )
     new_case_parser.add_argument("--root", default=".", help="Project root")
-    new_case_parser.add_argument("--slug", help="Kebab-case site ID; defaults to a slug of the title")
+    new_case_parser.add_argument(
+        "--slug", help="Kebab-case site identity; do not append a page suffix such as -home (defaults to a slug of the title)"
+    )
     new_case_parser.add_argument("--url", required=True, help="Reference website URL")
     new_case_parser.add_argument("--title", required=True, help="Human-readable site title")
     new_case_parser.set_defaults(func=cmd_new_case)

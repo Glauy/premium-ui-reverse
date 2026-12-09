@@ -131,7 +131,7 @@ premium-ui-reverse-skill/
 
 ### 核心模型：Site 和 Run 分开
 
-- **Site** = 一个参考网站，只是分组键。目录名用网站名，例如 `victorialavine-home`。
+- **Site** = 一个参考网站，只是分组键。目录名用网站名，例如 `victorialavine`。
 - **Run** = 一次完整执行：重新采集、重新分析、重新出报告、重新发散一个产品。
 - 不同模型、不同 agent、不同 prompt、同一模型的再次运行，都是**独立 run**。
 - Run 之间**不共享**分析报告、signature moments、产品定义或 build。
@@ -148,7 +148,7 @@ premium-ui-reverse-skill/
 - 新建参考网站：`python scripts/workspace.py new-site --root <项目根> --slug <网站ID> --url <URL> --title "<标题>"`。
 - 新建一次执行：`python scripts/workspace.py new-run --root <项目根> --site <网站ID> --model "<模型>" --agent "<agent>" --variant "A" --prompt-version "v1" --product-name "<产品名或 TBD>" --run-id "<产品slug>"`。
 - 重建工作区首页：`python scripts/workspace.py dashboard --root <项目根>`；打开 `.ui-reverse/index.html` 查看所有站点、run、产品、报告、预览、证据和库卡片。
-- Site ID：`<域名>-<页面或范围>`，例如 `victorialavine-home`。
+- Site ID：网站/域名身份，例如 `victorialavine`、`studioloop`；**不要把 `home`、`landing` 等页面后缀放进 Site ID**，页面范围写在 `site.md` 的“范围”里。一个网站可以有多个 run，但只有一个 site。
 - Run ID / 目录：优先产品名 kebab-case，例如 `fieldnote-coffee`；同一产品多次执行用 `-2`、日期或 variant 后缀。时间戳、模型、agent、variant、prompt、原始时间戳-模型 ID 记录在 `run.md` 与 `index.json`。
 
 ### 目录结构
@@ -252,13 +252,13 @@ initialized → captured → analyzed → designed → built → verified → ar
 
 ### 当前示例
 
-`.ui-reverse/sites/victorialavine-home/runs/20261209-004354-deepseek-v4-1-flash-a/` 已记录 Victoria Lavine 的首轮执行：采集、产品语境和体验清单，状态为 `captured`。它还没有完成 8 维拆解与最终报告，所以 `product/` 目前还是空的。不同模型 / 不同 run 将来会创建新的 run 目录，不会覆盖它。
+`.ui-reverse/sites/victorialavine/runs/fieldnote-coffee/` 已记录 Victoria Lavine 的分析与发散产品：状态为 `verified`，报告、产品、build、evidence 与 library cards 均已落盘。不同模型 / 不同 run 将来会创建新的 run 目录，不会覆盖它。
 
 ---
 
 ## 七、后续可继续推进的方向
 
-1. 继续跑完 `.ui-reverse/sites/victorialavine-home/runs/20261209-004354-deepseek-v4-1-flash-a/`，重点验证拖拽贴纸这类 Signature Moments 是否真的被保留契约捕获，产出：
+1. 复查 `.ui-reverse/sites/victorialavine/runs/fieldnote-coffee/`，重点确认拖拽贴纸这类 Signature Moments 是否真的被保留契约捕获，产出：
    - 完整中文分析报告
    - 拆分良好的 HTML + CSS + JS 代码
    - 中英双语实现

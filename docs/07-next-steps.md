@@ -19,7 +19,7 @@
 当前 run：
 
 ```text
-.ui-reverse/sites/victorialavine-home/runs/fieldnote-coffee/
+.ui-reverse/sites/victorialavine/runs/fieldnote-coffee/
 ```
 
 状态：`captured`。

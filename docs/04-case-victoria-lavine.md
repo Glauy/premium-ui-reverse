@@ -1,7 +1,7 @@
 # 04 — 案例：Victoria Lavine
 
 > 这个案例是「为什么需要 signature moments」的关键证据。  
-> 真实运行目录：`.ui-reverse/sites/victorialavine-home/runs/fieldnote-coffee/`
+> 真实运行目录：`.ui-reverse/sites/victorialavine/runs/fieldnote-coffee/`
 
 ## 网站是什么
 

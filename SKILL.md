@@ -34,6 +34,7 @@ Default for a single URL in chat: **Quick mode**. Do not create a workspace unle
 - The analysis report is written in **Chinese**. Product copy supports **Chinese and English**.
 - Do not add generic modal / FAQ / scroll-progress patterns unless the reference or product genuinely needs them.
 - If an observation, decision, or artifact is not written to the output or workspace, it did not happen.
+- Site IDs name the reference site itself, not one page: use `studioloop`, not `studioloop-home`. Page scope belongs in `site.md`.
 
 ## Process at a glance
 
