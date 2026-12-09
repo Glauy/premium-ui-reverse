@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="premium-ui-reverse workspace overview: sites, runs, products, reports, previews, evidence, and library cards.">
+<title>premium-ui-reverse — 工作区首页</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="dashboard/dashboard.css">
+<script src="dashboard/dashboard.js" defer></script>
+</head>
+<body>
+<div class="dash-shell">
+<header class="dash-header">
+  <div class="dash-header__top">
+    <p class="dash-kicker">PREMIUM UI REVERSE / WORKSPACE</p>
+    <p class="dash-updated">Updated 2026-12-09T10:11:32+08:00 · Generated 2026-12-10T03:29:05+08:00</p>
+  </div>
+  <h1>工作区首页</h1>
+  <p class="dash-lede">每个参考站点、每个发散产品、每张可复用卡片，都在这里。报告和卡片默认打开 HTML 阅读版，不用再记时间戳路径，也不会点进 Markdown 乱码。</p>
+  <nav class="dash-quick" aria-label="工作区快速链接">
+    <a href="README.html">Workspace README</a>
+    <a href="index.json">index.json</a>
+    <a href="library/index.json">Library index</a>
+  </nav>
+</header>
+<main>
+  <section class="dash-stats" aria-label="工作区统计">
+    <article><span class="stat-value">2</span><span class="stat-label">Sites / 站点</span></article>
+    <article><span class="stat-value">2</span><span class="stat-label">Runs / 执行</span></article>
+    <article><span class="stat-value">2</span><span class="stat-label">Verified / 已验证</span></article>
+    <article><span class="stat-value">2</span><span class="stat-label">Products / 产品</span></article>
+    <article><span class="stat-value">2</span><span class="stat-label">Templates / 模板卡</span></article>
+    <article><span class="stat-value">6</span><span class="stat-label">Patterns / 模式卡</span></article>
+  </section>
+
+  <section class="dash-controls" aria-label="筛选执行">
+    <label class="field"><span>Search / 搜索</span><input id="dash-search" type="search" placeholder="产品、站点、模型、Run ID…"></label>
+    <label class="field"><span>Site / 站点</span><select id="dash-site"><option value="">All sites / 全部站点</option><option value="victorialavine">Victoria Lavine - Romcom Author Scrapbook</option><option value="studioloop">Studio Loop</option></select></label>
+    <label class="field"><span>Status / 状态</span><select id="dash-status"><option value="">All statuses / 全部状态</option><option value="verified">verified</option></select></label>
+    <button id="dash-clear" type="button">Clear / 清除</button>
+    <p class="dash-count" id="dash-count">Showing 2 / 2 runs</p>
+  </section>
+
+  <section class="dash-section" id="sites" aria-labelledby="sites-title">
+    <div class="section-head">
+      <h2 id="sites-title">参考站点</h2>
+      <p>每个站点是一个分组；真正交付的是下面的 run / 产品。</p>
+    </div>
+    <div class="site-grid"><article class="site-card">
+  <div class="site-card__head">
+    <div>
+      <p class="eyebrow">SITE / 参考站点</p>
+      <h3><a href="#runs">Victoria Lavine - Romcom Author Scrapbook</a></h3>
+    </div>
+    <span class="status-badge status-verified">verified</span>
+  </div>
+  <p class="site-url"><a href="https://www.victorialavine.com/" target="_blank" rel="noreferrer noopener">https://www.victorialavine.com/</a></p>
+  <p class="site-meta">1 run(s) · 1 verified</p>
+  <div class="chips"><a class="chip" href="#run-fieldnote-coffee">Fieldnote Coffee Roasters / 田野笔记咖啡</a></div>
+  <a class="site-link" href="#runs">View runs / 查看执行 →</a>
+</article><article class="site-card">
+  <div class="site-card__head">
+    <div>
+      <p class="eyebrow">SITE / 参考站点</p>
+      <h3><a href="#runs">Studio Loop</a></h3>
+    </div>
+    <span class="status-badge status-verified">verified</span>
+  </div>
+  <p class="site-url"><a href="https://www.studioloop.com.br/" target="_blank" rel="noreferrer noopener">https://www.studioloop.com.br/</a></p>
+  <p class="site-meta">1 run(s) · 1 verified</p>
+  <div class="chips"><a class="chip" href="#run-fumo-atelier">FUMO - Olfactory Atelier</a></div>
+  <a class="site-link" href="#runs">View runs / 查看执行 →</a>
+</article></div>
+  </section>
+
+  <section class="dash-section" id="runs" aria-labelledby="runs-title">
+    <div class="section-head">
+      <h2 id="runs-title">执行与产品</h2>
+      <p>产品名优先；模型、时间、原始 Run ID 在卡片内。</p>
+    </div>
+    <div class="run-grid"><article class="run-card" id="run-fieldnote-coffee"
+  data-site="victorialavine"
+  data-status="verified"
+  data-search="fieldnote coffee roasters / 田野笔记咖啡 fieldnote-coffee victorialavine victoria lavine - romcom author scrapbook deepseek-v4.1-flash opencode a v1 verified 20261209-004354-deepseek-v4-1-flash-a">
+  <a class="run-thumb" href="sites/victorialavine/runs/fieldnote-coffee/product/build/index.html" target="_blank" rel="noreferrer noopener" aria-label="Open build preview for Fieldnote Coffee Roasters / 田野笔记咖啡"><img src="sites/victorialavine/runs/fieldnote-coffee/product/evidence/screenshots/desktop-hero-zh.png" alt="" loading="lazy"></a>
+  <div class="run-body">
+    <div class="run-head">
+      <div>
+        <p class="eyebrow">victorialavine / fieldnote-coffee</p>
+        <h3>Fieldnote Coffee Roasters / 田野笔记咖啡</h3>
+      </div>
+      <span class="status-badge status-verified">verified</span>
+    </div>
+    <dl class="run-meta"><div><dt>Site / 站点</dt><dd>Victoria Lavine - Romcom Author Scrapbook</dd></div><div><dt>Run ID</dt><dd>fieldnote-coffee</dd></div><div><dt>Original Run ID</dt><dd>20261209-004354-deepseek-v4-1-flash-a</dd></div><div><dt>Model / 模型</dt><dd>deepseek-v4.1-flash / opencode</dd></div><div><dt>Variant / Prompt</dt><dd>A / v1</dd></div><div><dt>Created / 创建</dt><dd>2026-12-09T00:43:54+08:00</dd></div></dl>
+    <div class="run-links"><a class="link-pill" href="sites/victorialavine/runs/fieldnote-coffee/product/build/index.html" target="_blank" rel="noreferrer noopener">Preview / 预览</a><a class="link-pill" href="sites/victorialavine/runs/fieldnote-coffee/analysis/report.html" target="_blank" rel="noreferrer noopener">Report / 报告</a><a class="link-pill" href="sites/victorialavine/runs/fieldnote-coffee/analysis/checklist.html" target="_blank" rel="noreferrer noopener">Checklist / 清单</a><a class="link-pill" href="sites/victorialavine/runs/fieldnote-coffee/product/product.html" target="_blank" rel="noreferrer noopener">Product / 产品</a><a class="link-pill" href="sites/victorialavine/runs/fieldnote-coffee/product/evidence/verification.html" target="_blank" rel="noreferrer noopener">Evidence / 证据</a><a class="link-pill" href="library/templates/fieldnote-coffee.html" target="_blank" rel="noreferrer noopener">Template / 模板卡</a></div>
+  </div>
+</article><article class="run-card" id="run-fumo-atelier"
+  data-site="studioloop"
+  data-status="verified"
+  data-search="fumo - olfactory atelier fumo-atelier studioloop studio loop deepseek-v4.1-flash opencode a v1 verified —">
+  <a class="run-thumb" href="sites/studioloop/runs/fumo-atelier/product/build/index.html" target="_blank" rel="noreferrer noopener" aria-label="Open build preview for FUMO - Olfactory Atelier"><img src="sites/studioloop/runs/fumo-atelier/product/evidence/screenshots/desktop-01-hero-en.png" alt="" loading="lazy"></a>
+  <div class="run-body">
+    <div class="run-head">
+      <div>
+        <p class="eyebrow">studioloop / fumo-atelier</p>
+        <h3>FUMO - Olfactory Atelier</h3>
+      </div>
+      <span class="status-badge status-verified">verified</span>
+    </div>
+    <dl class="run-meta"><div><dt>Site / 站点</dt><dd>Studio Loop</dd></div><div><dt>Run ID</dt><dd>fumo-atelier</dd></div><div><dt>Original Run ID</dt><dd>—</dd></div><div><dt>Model / 模型</dt><dd>deepseek-v4.1-flash / opencode</dd></div><div><dt>Variant / Prompt</dt><dd>A / v1</dd></div><div><dt>Created / 创建</dt><dd>2026-12-09T09:22:52+08:00</dd></div></dl>
+    <div class="run-links"><a class="link-pill" href="sites/studioloop/runs/fumo-atelier/product/build/index.html" target="_blank" rel="noreferrer noopener">Preview / 预览</a><a class="link-pill" href="sites/studioloop/runs/fumo-atelier/analysis/report.html" target="_blank" rel="noreferrer noopener">Report / 报告</a><a class="link-pill" href="sites/studioloop/runs/fumo-atelier/analysis/checklist.html" target="_blank" rel="noreferrer noopener">Checklist / 清单</a><a class="link-pill" href="sites/studioloop/runs/fumo-atelier/product/product.html" target="_blank" rel="noreferrer noopener">Product / 产品</a><a class="link-pill" href="sites/studioloop/runs/fumo-atelier/product/evidence/verification.html" target="_blank" rel="noreferrer noopener">Evidence / 证据</a><a class="link-pill" href="library/templates/fumo-atelier.html" target="_blank" rel="noreferrer noopener">Template / 模板卡</a></div>
+  </div>
+</article></div>
+    <p class="dash-empty" id="dash-empty" hidden>No runs match these filters. / 没有匹配的执行。</p>
+  </section>
+
+  <section class="dash-section" id="live" aria-labelledby="live-title">
+    <div class="section-head">
+      <h2 id="live-title">真实效果 / Live components</h2>
+      <p>固定舞台 · 先玩再读</p>
+    </div>
+    <p class="section-note">这些不是截图，是可操作的组件 Demo。每个舞台高度固定，方便对比；模式卡里的代码只是实现参考。</p>
+    <div class="live-grid"><article class="live-card">
+  <div class="live-card__head">
+    <div>
+      <p class="eyebrow">PATTERN / 模式</p>
+      <h3>Diagonal Object Conveyor</h3>
+    </div>
+    <a href="library/patterns/diagonal-object-conveyor/demo/index.html" target="_blank" rel="noreferrer noopener">Open standalone ↗</a>
+  </div>
+  <div class="pattern-stage__viewport">
+    <iframe src="library/patterns/diagonal-object-conveyor/demo/index.html" title="Diagonal Object Conveyor live demo" loading="lazy"></iframe>
+  </div>
+</article><article class="live-card">
+  <div class="live-card__head">
+    <div>
+      <p class="eyebrow">PATTERN / 模式</p>
+      <h3>Draggable Tasting Tags</h3>
+    </div>
+    <a href="library/patterns/draggable-tasting-tags/demo/index.html" target="_blank" rel="noreferrer noopener">Open standalone ↗</a>
+  </div>
+  <div class="pattern-stage__viewport">
+    <iframe src="library/patterns/draggable-tasting-tags/demo/index.html" title="Draggable Tasting Tags live demo" loading="lazy"></iframe>
+  </div>
+</article><article class="live-card">
+  <div class="live-card__head">
+    <div>
+      <p class="eyebrow">PATTERN / 模式</p>
+      <h3>Marquee Ribbon</h3>
+    </div>
+    <a href="library/patterns/marquee-ribbon/demo/index.html" target="_blank" rel="noreferrer noopener">Open standalone ↗</a>
+  </div>
+  <div class="pattern-stage__viewport">
+    <iframe src="library/patterns/marquee-ribbon/demo/index.html" title="Marquee Ribbon live demo" loading="lazy"></iframe>
+  </div>
+</article><article class="live-card">
+  <div class="live-card__head">
+    <div>
+      <p class="eyebrow">PATTERN / 模式</p>
+      <h3>Paper Artifact Hover</h3>
+    </div>
+    <a href="library/patterns/paper-artifact-hover/demo/index.html" target="_blank" rel="noreferrer noopener">Open standalone ↗</a>
+  </div>
+  <div class="pattern-stage__viewport">
+    <iframe src="library/patterns/paper-artifact-hover/demo/index.html" title="Paper Artifact Hover live demo" loading="lazy"></iframe>
+  </div>
+</article><article class="live-card">
+  <div class="live-card__head">
+    <div>
+      <p class="eyebrow">PATTERN / 模式</p>
+      <h3>Print Fan Footer</h3>
+    </div>
+    <a href="library/patterns/print-fan-footer/demo/index.html" target="_blank" rel="noreferrer noopener">Open standalone ↗</a>
+  </div>
+  <div class="pattern-stage__viewport">
+    <iframe src="library/patterns/print-fan-footer/demo/index.html" title="Print Fan Footer live demo" loading="lazy"></iframe>
+  </div>
+</article><article class="live-card">
+  <div class="live-card__head">
+    <div>
+      <p class="eyebrow">PATTERN / 模式</p>
+      <h3>Scroll Spotlight Index</h3>
+    </div>
+    <a href="library/patterns/scroll-spotlight-index/demo/index.html" target="_blank" rel="noreferrer noopener">Open standalone ↗</a>
+  </div>
+  <div class="pattern-stage__viewport">
+    <iframe src="library/patterns/scroll-spotlight-index/demo/index.html" title="Scroll Spotlight Index live demo" loading="lazy"></iframe>
+  </div>
+</article></div>
+  </section>
+
+<section class="dash-section" id="library" aria-labelledby="library-title">
+    <div class="section-head">
+      <h2 id="library-title">库（下一次项目复用）</h2>
+      <p>模板卡 = 一次 run 的复盘；模式卡 = 可跨 run 复用的模式。</p>
+    </div>
+    <p class="section-note">库不是本次产品的一部分，而是下次做类似产品时的参考。模板卡 = 这次分析的完整复盘（参考站、产品、关键体验、设计 token、代码和证据路径）。模式卡 = 把这次好用的交互/视觉效果拆成独立卡片，换一个产品也能复用。点标题阅读 HTML 版；原始 Markdown 保留给 agent。</p>
+    <div class="library-grid">
+      <div><h3>Templates / 模板卡</h3><article class="library-card"><p class="eyebrow">TEMPLATE / 模板卡</p><a class="library-title" href="library/templates/fieldnote-coffee.html">Fieldnote Coffee</a><p class="library-desc">一次 run 的完整复盘：参考站、产品、signature moments、token、代码与证据路径。</p><p class="library-path"><a href="library/templates/fieldnote-coffee.html">HTML 阅读版</a> · <code>library/templates/fieldnote-coffee.md</code></p></article><article class="library-card"><p class="eyebrow">TEMPLATE / 模板卡</p><a class="library-title" href="library/templates/fumo-atelier.html">FUMO</a><p class="library-desc">一次 run 的完整复盘：参考站、产品、signature moments、token、代码与证据路径。</p><p class="library-path"><a href="library/templates/fumo-atelier.html">HTML 阅读版</a> · <code>library/templates/fumo-atelier.md</code></p></article></div>
+      <div><h3>Patterns / 模式卡</h3><article class="library-card"><p class="eyebrow">PATTERN / 模式卡</p><a class="library-title" href="library/patterns/diagonal-object-conveyor/card.html">Diagonal Object Conveyor</a><p class="library-desc">可跨 run 复用的交互/视觉模式：触发、反馈、时序、移动端与降级。</p><p class="library-path"><a href="library/patterns/diagonal-object-conveyor/card.html">HTML 阅读版</a> · <a href="library/patterns/diagonal-object-conveyor/demo/index.html" target="_blank" rel="noreferrer noopener">真实 Demo</a> · <code>library/patterns/diagonal-object-conveyor/card.md</code></p></article><article class="library-card"><p class="eyebrow">PATTERN / 模式卡</p><a class="library-title" href="library/patterns/draggable-tasting-tags/card.html">Draggable Tasting Tags</a><p class="library-desc">可跨 run 复用的交互/视觉模式：触发、反馈、时序、移动端与降级。</p><p class="library-path"><a href="library/patterns/draggable-tasting-tags/card.html">HTML 阅读版</a> · <a href="library/patterns/draggable-tasting-tags/demo/index.html" target="_blank" rel="noreferrer noopener">真实 Demo</a> · <code>library/patterns/draggable-tasting-tags/card.md</code></p></article><article class="library-card"><p class="eyebrow">PATTERN / 模式卡</p><a class="library-title" href="library/patterns/marquee-ribbon/card.html">Marquee Ribbon</a><p class="library-desc">可跨 run 复用的交互/视觉模式：触发、反馈、时序、移动端与降级。</p><p class="library-path"><a href="library/patterns/marquee-ribbon/card.html">HTML 阅读版</a> · <a href="library/patterns/marquee-ribbon/demo/index.html" target="_blank" rel="noreferrer noopener">真实 Demo</a> · <code>library/patterns/marquee-ribbon/card.md</code></p></article><article class="library-card"><p class="eyebrow">PATTERN / 模式卡</p><a class="library-title" href="library/patterns/paper-artifact-hover/card.html">Paper Artifact Hover</a><p class="library-desc">可跨 run 复用的交互/视觉模式：触发、反馈、时序、移动端与降级。</p><p class="library-path"><a href="library/patterns/paper-artifact-hover/card.html">HTML 阅读版</a> · <a href="library/patterns/paper-artifact-hover/demo/index.html" target="_blank" rel="noreferrer noopener">真实 Demo</a> · <code>library/patterns/paper-artifact-hover/card.md</code></p></article><article class="library-card"><p class="eyebrow">PATTERN / 模式卡</p><a class="library-title" href="library/patterns/print-fan-footer/card.html">Print Fan Footer</a><p class="library-desc">可跨 run 复用的交互/视觉模式：触发、反馈、时序、移动端与降级。</p><p class="library-path"><a href="library/patterns/print-fan-footer/card.html">HTML 阅读版</a> · <a href="library/patterns/print-fan-footer/demo/index.html" target="_blank" rel="noreferrer noopener">真实 Demo</a> · <code>library/patterns/print-fan-footer/card.md</code></p></article><article class="library-card"><p class="eyebrow">PATTERN / 模式卡</p><a class="library-title" href="library/patterns/scroll-spotlight-index/card.html">Scroll Spotlight Index</a><p class="library-desc">可跨 run 复用的交互/视觉模式：触发、反馈、时序、移动端与降级。</p><p class="library-path"><a href="library/patterns/scroll-spotlight-index/card.html">HTML 阅读版</a> · <a href="library/patterns/scroll-spotlight-index/demo/index.html" target="_blank" rel="noreferrer noopener">真实 Demo</a> · <code>library/patterns/scroll-spotlight-index/card.md</code></p></article></div>
+    </div>
+  </section>
+</main>
+<footer class="dash-footer">
+  <p>由 <code>index.json</code> + <code>library/index.json</code> 生成。重建：<code>python scripts/workspace.py dashboard --root .</code></p>
+  <p>报告、清单、产品、证据和库卡片都有 HTML 阅读版；原始 Markdown 保留为源文件。建议用本地静态服务器打开整个工作区。</p>
+</footer>
+</div>
+</body>
+</html>

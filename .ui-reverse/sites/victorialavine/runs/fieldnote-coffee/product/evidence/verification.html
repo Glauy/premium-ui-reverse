@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>验证记录 — Fieldnote Coffee — EVIDENCE / 验证证据</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../../../../dashboard/dashboard.css">
+</head>
+<body>
+<div class="reader-shell">
+<header class="reader-header">
+  <p class="dash-kicker">PREMIUM UI REVERSE / EVIDENCE / 验证证据</p>
+  <nav class="reader-nav" aria-label="阅读导航">
+    <a href="../../../../../../index.html">← 返回工作区首页</a>
+  </nav>
+  <p class="reader-source">源文件：<code>verification.md</code></p>
+</header>
+<main class="reader-content">
+<h1>验证记录 — Fieldnote Coffee</h1>
+<ul><li>Run：<code>fieldnote-coffee</code></li><li>原始 Run ID（时间戳-模型）：<code>20261209-004354-deepseek-v4-1-flash-a</code></li><li>参考站：https://www.victorialavine.com/</li><li>产品：Fieldnote Coffee Roasters / 田野笔记咖啡</li><li>构建路径：<code>product/build/</code></li><li>验证时间：2026-12-09T03:06:43+08:00</li><li>浏览器：Playwright Chromium（桌面 1440×900、1024×768、768×1024；移动 390×844）</li></ul>
+<h2>1. 加载与网络</h2>
+<ul><li>本地服务：<code>python -m http.server 8123 --directory product/build</code></li><li>隔离浏览器上下文加载：<strong>0 errors / 0 warnings</strong></li><li>网络：HTML、CSS、JS、favicon、Google Fonts CSS 与 woff2 全部 <strong>200</strong></li><li>完整日志：<code>console.txt</code>、<code>network.txt</code></li></ul>
+<h2>2. 视口与布局</h2>
+<div class="md-table-wrap"><table><thead><tr>
+<th>视口</th><th>结果</th>
+</tr></thead><tbody>
+<tr><td>1440×900</td><td>三列豆单、双列产地/订阅、三列杯测；无横向溢出</td></tr>
+<tr><td>1024×768</td><td>三列豆单、双列产地/订阅；无横向溢出</td></tr>
+<tr><td>768×1024</td><td>导航折叠；豆单 2 列；产地/订阅单列；事件单列；无横向溢出</td></tr>
+<tr><td>390×844</td><td>Hero 标签压在照片上、标题可读；豆单 1 列；拍立得 2 列；计划/联系单列</td></tr>
+</tbody></table></div>
+<ul><li><code>html, body { overflow-x: hidden; }</code> 防止旋转/缩放跑马灯撑出横向滚动。</li><li>768/1024 实测 <code>document.documentElement.scrollWidth &lt;= innerWidth</code>。</li></ul>
+<h2>3. Signature moments</h2>
+<h3>M1 可拖拽风味标签</h3>
+<ul><li>拖拽 +80/+40 → <code>--dx:80px, --dy:40px</code>。</li><li>边界：向左上拖出 → tag left 130.5；field left 122.5 + 8px safe edge = 130.5；未越界。</li><li>重置：点击「整理桌面 / Tidy the desk」→ <code>--dx:0, --dy:0</code>；live region 播报。</li><li>键盘：ArrowRight +8；Shift+ArrowDown +24；Home → 0。</li><li>层级：卡片 z3、标签 z5、标题 z6；hover/drag z7；标题 <code>pointer-events:none</code>；标签不会被卡片吞掉，标题始终可读。</li><li>移动端：标签位于卡片之上、标题之下，仍可拖拽；没有被裁切。</li></ul>
+<h3>M2 纸片 hover 物理</h3>
+<ul><li>豆袋：hover 旋转、放大、六层阴影加深；内层标签反向微调。</li><li>拍立得：hover 回正、放大、阴影加深。</li><li>票根/订阅卡：hover 抬起；<code>focus-within</code> 为键盘用户提供同等反馈。</li><li><code>prefers-reduced-motion: reduce</code> 下取消位移/旋转，只保留阴影/描边。</li></ul>
+<h3>M3 跑马灯</h3>
+<ul><li>两条缎带：深苔绿（产地事实）、陶土色（奖项/订阅人数）。</li><li>无缝循环；hover/focus-within 暂停。</li><li><code>prefers-reduced-motion: reduce</code> 下 <code>animation: none</code>，隐藏重复组，静态文案可读。</li></ul>
+<h3>M4 田野笔记纸品系统</h3>
+<ul><li>奶油/牛皮/苔绿纸、横线/方格、胶带、撕纸、邮票、咖啡渍、红色页边线。</li><li>四层字体：Fraunces / Work Sans / IBM Plex Mono / Caveat + Noto Serif/Sans SC。</li><li>无位图依赖；纸纹和噪点用 CSS/SVG data URI。</li></ul>
+<h3>M5 豆袋/拍立得层叠</h3>
+<ul><li>豆袋 -2° 站立、六层阴影；标签 -4° 倾斜；hover 外层转、内层反向。</li><li>拍立得白框 + 顶部手写说明；移动端 2 列网格，第三张居中。</li><li>售罄豆袋去饱和 + 双线「已售罄」印章 + disabled 按钮。</li></ul>
+<h3>Tabs 键盘</h3>
+<ul><li>点击爱乐压：16g / 220g / 88°C / 1:45。</li><li>键盘 ArrowRight：<code>tab-aero</code>，panel <code>aria-labelledby=tab-aero</code>。</li><li>键盘 End：<code>tab-press</code>，30g / 4:00。</li></ul>
+<h2>4. 表单状态</h2>
+<div class="md-table-wrap"><table><thead><tr>
+<th>状态</th><th>结果</th>
+</tr></thead><tbody>
+<tr><td>empty</td><td>中文「请输入邮箱。」；英文 &quot;Please enter an email.&quot;；<code>aria-invalid=true</code></td></tr>
+<tr><td>invalid</td><td>中文「这个邮箱看起来不太对。」；英文 &quot;That email doesn&#x27;t look right.&quot;</td></tr>
+<tr><td>loading</td><td>按钮 disabled；「正在加入… / Adding you…」；700ms 本地模拟</td></tr>
+<tr><td>success</td><td>form 隐藏；成功块显示并聚焦；中英文文案正确</td></tr>
+<tr><td>language switch</td><td>错误/成功文案随语言切换；表单状态保留</td></tr>
+</tbody></table></div>
+<h2>5. 双语</h2>
+<ul><li>默认检测 <code>localStorage</code> → <code>navigator.language</code>。</li><li>切换后 <code>document.documentElement.lang</code>、<code>document.title</code>、meta description 更新。</li><li>英文模式扫描：除语言按钮的「中文」外，<strong>0 个 CJK 残留</strong>。</li><li>中文模式恢复：标题、错误、成功、导航、标签、表单全部恢复。</li><li>长标题断行：<code>display-block</code> / <code>display-nowrap</code> 控制，避免中文跨词断行。</li></ul>
+<h2>6. 可访问性</h2>
+<ul><li>语义：header/nav/main/section/footer、figure/figcaption、fieldset/legend。</li><li>Skip link：首个可聚焦元素；focus 时出现。</li><li><code>:focus-visible</code>：全局 2px dashed clay；input 额外 outline。</li><li>标签：button + 可读 aria-label + aria-describedby；方向键/Shift/Home。</li><li>Tabs：tablist/tab/tabpanel；方向键/Home/End。</li><li>表单：label、aria-invalid、role=alert、role=status、成功聚焦。</li><li>图片：装饰 SVG aria-hidden；关键信息在文本中。</li><li>Reduced motion：完整回退，静态信息不丢失。</li></ul>
+<h2>7. 控制台与网络</h2>
+<ul><li>隔离上下文：0 errors / 0 warnings。</li><li>网络：全部 200。</li><li>备注：早期缓存中曾出现一次 <code>favicon.ico</code> 404；补上 <code>favicon.ico</code> 后，新上下文不再出现。</li></ul>
+<h2>8. 已知限制</h2>
+<ul><li>Google Fonts 依赖网络；离线时回退到系统 serif/sans/mono/cursive，布局仍成立但字形不同。</li><li>订阅表单为演示，不发请求；成功状态为 700ms 本地模拟。</li><li>触摸拖拽在真实 iOS/Android 设备上未做手感测试；代码使用 Pointer Events + <code>touch-action:none</code>，逻辑上支持。</li><li>移动端导航依赖 JS 折叠；无 JS 时桌面导航可见，移动端折叠菜单不可展开（表单有 <code>&lt;noscript&gt;</code> 邮箱提示）。</li><li>仅测试 Chromium；Safari/Firefox 的 <code>clip-path</code> / <code>color</code> 行为未单独验证。</li><li>参考站 React 内部结构、精确移动端断点、Substack 流程未展开，报告中标记为 <code>unknown</code>。</li></ul>
+<h2>9. 工作区首页 / HTML 阅读版</h2>
+<ul><li><code>.ui-reverse/index.html</code> 已生成：0 console errors / 0 warnings。</li><li>首页列出站点、run/产品、状态、模型/时间、原始 Run ID，以及产品预览、报告、清单、产品、证据、模板卡链接。</li><li>库卡片现在链接 <strong>HTML 阅读版</strong>；模板卡/模式卡标题改为可读名称，并增加用途说明。</li><li><code>analysis/report.html</code>、<code>product/product.html</code>、<code>product/evidence/verification.html</code>、<code>library/templates/fieldnote-coffee.html</code>、<code>library/patterns/*/card.html</code> 均能正确显示 UTF-8 中文、表格、列表与代码块。</li><li>首页与阅读版都不再直接链接 <code>.md</code>；<code>.md</code> 保留为 agent 源文件，避免浏览器按错误编码打开成乱码。</li><li>验证：<code>workspace.py dashboard</code> + <code>workspace.py validate</code> 通过，0 warnings。</li></ul>
+<h2>10. 模式卡真实舞台 / Live components</h2>
+<ul><li>三个模式卡各自带 <code>demo/index.html</code> + <code>demo.css</code> + <code>demo.js</code>（marquee 无 JS）。</li><li>首页 <strong>真实效果 / Live components</strong> 用 3 个固定舞台 iframe 承载：<ul><li><code>draggable-tasting-tags/demo/index.html</code></li><li><code>paper-artifact-hover/demo/index.html</code></li><li><code>marquee-ribbon/demo/index.html</code></li></ul></li><li>模式卡阅读版在标题后嵌入同一舞台；Implementation 只保留文件指针和要点，不再放大段代码。</li><li>拖拽 demo 实测：+40/+20 → <code>--dx:40px, --dy:20px</code>；Tidy 重置 0。</li><li>首页 live stages：3 个；<code>.md</code> 链接数量：0；console 0 errors。</li><li>固定舞台高度：首页 live card 380px；阅读版 <code>clamp(320px, 38vw, 460px)</code>。</li></ul>
+<h2>11. 结论</h2>
+<p>所有 Preserve / Adapt 的 signature moments 均已实现；双语、响应式、键盘、触摸、reduced-motion、表单状态完整；控制台干净，网络全 200。可以进入 <code>verified</code> 状态并同步 library。</p>
+</main>
+</div>
+</body>
+</html>

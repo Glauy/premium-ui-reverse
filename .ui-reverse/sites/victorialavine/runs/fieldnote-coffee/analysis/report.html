@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victoria Lavine 首页逆向分析与发散产品报告 — RUN REPORT / 分析报告</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../../../dashboard/dashboard.css">
+</head>
+<body>
+<div class="reader-shell">
+<header class="reader-header">
+  <p class="dash-kicker">PREMIUM UI REVERSE / RUN REPORT / 分析报告</p>
+  <nav class="reader-nav" aria-label="阅读导航">
+    <a href="../../../../../index.html">← 返回工作区首页</a>
+  </nav>
+  <p class="reader-source">源文件：<code>report.md</code></p>
+</header>
+<main class="reader-content">
+<h1>Victoria Lavine 首页逆向分析与发散产品报告</h1>
+<blockquote><p><strong>参考站</strong>：https://www.victorialavine.com/<br><strong>Site</strong>：<code>victorialavine</code><br><strong>Run ID / 目录</strong>：<code>fieldnote-coffee</code>（产品名优先）<br><strong>原始 Run ID（时间戳-模型）</strong>：<code>20261209-004354-deepseek-v4-1-flash-a</code><br><strong>模型 / Agent / 变体 / Prompt</strong>：deepseek-v4.1-flash / opencode / A / v1<br><strong>采集时间</strong>：2026-12-09T00:43:54+08:00（视口 929 × 869，页面高度 7,845 px）<br><strong>报告生成</strong>：2026-12-09T03:06:43+08:00<br><strong>发散产品</strong>：Fieldnote Coffee Roasters / 田野笔记咖啡（虚构精品咖啡品牌）<br><strong>设计类型</strong>：playful paper-notebook / 田野笔记式剪贴簿，不是「克制的极简奢华」</p></blockquote>
+<hr>
+<h2>0. 结论先行</h2>
+<p>Victoria Lavine 首页的高质量不来自「粉色 + 手写体」这套表面符号，而来自四个更底层的决策：</p>
+<ol><li><strong>每个区块只有一个第一视觉重量</strong>，装饰围绕锚点分布；密度很高，但秩序清楚。</li><li><strong>纸不是背景，而是交互模型</strong>：贴纸、拍立得、书封、撕纸卡都遵守「被拿起 / 被放下」的物理逻辑。</li><li><strong>必须有一件东西可以被直接操纵</strong>：首屏 6 个可拖拽贴纸是整站最强的 signature moment，也是 8 维拆解最容易漏掉的部分。</li><li><strong>时间尺度是慢的、手作的</strong>：0.3s 弹性 hover、0.6s 入场旋转、67–437s 的跑马灯；它不是效率工具的时间感。</li></ol>
+<p>本次 run 把这套「可玩的纸品桌面」迁移到 <strong>精品咖啡烘焙 / 季节订阅</strong>：Fieldnote Coffee 的首页是一张烘焙师的田野笔记桌面，6 个风味标签可以拖动，豆袋像书一样站立，产地手记是一封信，杯测是撕纸票根，订阅是一张明信片。</p>
+<p>新页面保留的 5 个 signature moments：</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>ID</th><th>机制</th><th>新载体</th><th>保真度</th>
+</tr></thead><tbody>
+<tr><td>M1</td><td>可拖拽贴纸场</td><td>6 个可拖拽风味标签 + 中央批次卡</td><td><strong>Preserve</strong></td></tr>
+<tr><td>M2</td><td>纸片被拿起的 hover 物理</td><td>豆袋 / 拍立得 / 票根 / 订阅卡</td><td><strong>Preserve</strong></td></tr>
+<tr><td>M3</td><td>跑马灯缎带</td><td>产地事实 + 奖项/订阅人数两条缎带</td><td><strong>Preserve</strong></td></tr>
+<tr><td>M4</td><td>剪贴簿纸品系统</td><td>田野笔记纸品系统（奶油/牛皮/苔绿 + 咖啡渍 + 邮票）</td><td><strong>Preserve（系统逻辑）</strong></td></tr>
+<tr><td>M5</td><td>书封/拍立得层叠展示</td><td>豆袋 + 田野照片 + 售罄状态</td><td><strong>Adapt</strong></td></tr>
+</tbody></table></div>
+<p><strong>一句话判断</strong>：这不是把粉色剪贴簿换成咖啡色，而是把「作者的可玩书桌」翻译成「烘焙师的田野桌面」；内容、垂直领域、视觉符号全部更换，但直接操纵、纸品物理、层叠展示和慢时间尺度被完整保留。</p>
+<hr>
+<h2>1. 参考产品语境</h2>
+<h3>1.1 站点类型与业务目标</h3>
+<ul><li><strong>类型</strong>：romance / romcom 作者个人品牌站 + 图书营销单页；另有图书详情页、Book Clubs 子页面。</li><li><strong>业务目标</strong>：让读者记住作者人格与作品调性；引导进入图书详情、订阅 Substack、关注 Instagram、查看活动与联系代理。</li><li><strong>优化目标</strong>：注意力与情感连接优先，其次是作品发现和 newsletter / 社交转化。它不是电商目录，也不是 SaaS 转化页。</li></ul>
+<h3>1.2 目标用户与意图</h3>
+<ul><li>喜欢 romance / romcom 的读者，尤其是看重幽默、轻松、HE 氛围的人群。</li><li>出版、媒体、活动合作方。</li><li>用户意图：先感受「这个作者有趣、好接近」，再决定读哪本书、是否订阅、是否去活动。</li></ul>
+<h3>1.3 内容清单与角色</h3>
+<div class="md-table-wrap"><table><thead><tr>
+<th>区块</th><th>内容角色</th><th>具体内容</th>
+</tr></thead><tbody>
+<tr><td>Header</td><td>导航与品牌</td><td>Books / About / Newsletter / Events / Book Clubs / Contact；Logo</td></tr>
+<tr><td>Hero</td><td>作者人格、情绪承诺</td><td>中央拍立得、作者名、<code>Fall in love laughing</code>、6 个可拖拽贴纸</td></tr>
+<tr><td>Books</td><td>作品目录、购买/详情</td><td>两本书封面、书名、简介、Read More</td></tr>
+<tr><td>跑马灯</td><td>社会证明、分隔</td><td><code>INTERNATIONALLY BESTSELLING ROMANCE AUTHOR</code>、媒体推荐语</td></tr>
+<tr><td>About</td><td>作者故事、可信度、生活细节</td><td>人物照片、三段正文、Fun fact（阿拉斯加、驼鹿 Bullwinkle）</td></tr>
+<tr><td>Events</td><td>线下活动、签售、书友会</td><td>3 条活动，含日期、地点、说明、Learn More</td></tr>
+<tr><td>Contact</td><td>代理/媒体联系</td><td>代理邮箱、Instagram</td></tr>
+<tr><td>Newsletter</td><td>持续关系、转化</td><td><code>Victoria's Plotting Shed</code>、3 条 benefits、外链 Substack</td></tr>
+<tr><td>Footer</td><td>收尾</td><td>版权、制作 credit</td></tr>
+</tbody></table></div>
+<h3>1.4 转化路径</h3>
+<ol><li>被 hero 的剪贴簿氛围和作者人格吸引。</li><li>浏览两本书的封面与简介，进入图书详情页。</li><li>通过 newsletter / Instagram / 活动继续连接。</li><li>商务与媒体走代理邮箱。</li></ol>
+<h3>1.5 信任与说服</h3>
+<ul><li>社会证明：<code>Internationally bestselling</code>、Amazon / Harper&#x27;s Bazaar / 作者推荐语。</li><li>具体生活细节：猫、咖啡、阿拉斯加、家人、给驼鹿喂胡萝卜的 Fun fact。</li><li>专业信号：作品封面、活动信息、代理信息、媒体 logo/quote。</li><li>低压力语言：<code>No spam, just love stories. Unsubscribe anytime.</code>、<code>I don't bite</code>。</li></ul>
+<h3>1.6 语气与密度</h3>
+<ul><li><strong>语气</strong>：俏皮、亲密、浪漫喜剧、手作感、略微自嘲。</li><li><strong>密度</strong>：视觉元素密集，但靠中央 hero、清晰标题和分区维持秩序；是「编辑过的密集」，不是混乱。</li></ul>
+<h3>1.7 证据等级</h3>
+<ul><li><code>observed</code>：截图、DOM、styles.json、可访问性快照中直接可见的内容。</li><li><code>inferred</code>：设计意图、情绪效果、内容压力测试的推断。</li><li><code>unknown</code>：参考站未暴露的实现细节（如 React 组件结构、精确的移动端断点）；报告中不把它们写成测量。</li></ul>
+<hr>
+<h2>2. 八维专业拆解</h2>
+<h3>2.1 信息架构与视觉重量</h3>
+<p><strong>观察（observed）</strong></p>
+<ul><li>Hero 第一视觉重量：中央拍立得 + 作者名；6 个贴纸围绕，姓名块压住照片下缘。</li><li>Books 第一眼是两本封面；标题 &quot;THE BOOKS&quot; 是第二层；简介和 Read More 是第三层。</li><li>About 第一眼是人物照片与右侧书信体正文；Fun fact 是低权重旁注。</li><li>Events 第一眼是三条活动；日期、地点、说明形成纵向节奏。</li><li>Contact 第一眼是两张联系卡；Newsletter 第一眼是一张居中的纸片卡。</li><li>每个主区块只有一个明确锚点；装饰不与锚点争夺第一眼。</li></ul>
+<p><strong>设计意图（inferred）</strong></p>
+<ul><li>剪贴簿密度很高，如果没有单一锚点，页面会立刻变成素材堆。「一个大物件 + 一圈小物件」把密度转成可读层次。</li><li>姓名/书名/活动名承担「这是什么」；贴纸、胶带、手写体承担「这是什么感觉」。二者分工明确。</li></ul>
+<p><strong>灰度检验（inferred）</strong></p>
+<ul><li>去掉颜色后，Hero 靠字号与照片对比；Books 靠封面尺寸；About 靠人物照片与正文块；Events 靠日期方块与标题；Contact 靠卡片边界。层级仍然成立。</li><li>颜色主要承担情绪和品牌识别，不承担唯一的层级信号。</li></ul>
+<p><strong>风险（observed / inferred）</strong></p>
+<ul><li>首屏自由拖拽贴纸可以遮住中央姓名（参考站无边界/回弹），这是视觉重量系统的真实缺陷。</li><li>作品区只针对两本书的固定内容设计；更多作品会打破双列节奏。</li></ul>
+<h3>2.2 空间节奏与呼吸</h3>
+<p><strong>观察（observed）</strong></p>
+<ul><li>区块高度：Hero 686、Books 1,489、About 2,148、Events 1,456、Contact 832、Newsletter 786。</li><li>区块之间不是均匀间距：Books–About、About–Events 之间有跑马灯；Events–Contact 有节奏变化。</li><li>集群内部密度高（贴纸、胶带、照片、文字挤在一起），集群外部留白很大；页面在「密集桌面」与「空桌面」之间切换。</li><li>About 是全书最长区块（2,148 px），用照片、正文、Fun fact、跑马灯形成多次呼吸，而不是一次性倾倒信息。</li></ul>
+<p><strong>设计意图（inferred）</strong></p>
+<ul><li>留白不是平均分配的，而是作为「换气」：让读者在密集拼贴之后休息，再进入下一个密集区。</li><li>跑马灯是移动的留白/分隔带，既填充空隙，又不要求阅读。</li></ul>
+<p><strong>密度压力测试（inferred）</strong></p>
+<ul><li>内容密度提高约 30%：Books 的双封面会变三封面，Events 三条会变四条，About 正文会挤压 Fun fact；页面不会立刻「变便宜」，但会失去「每区一个锚点」的从容。</li><li>该设计适合「精选少量内容」的营销页，不适合无限滚动的目录页；它是一个被编排过的桌面，不是可扩展的 CMS 列表。</li></ul>
+<h3>2.3 对比精度</h3>
+<p><strong>观察（observed）</strong></p>
+<ul><li>主色是奶油/浅粉纸面，文字是深紫/近黑，强调色是亮粉/洋红。</li><li>标题使用高对比的装饰性展示字体；正文使用低对比的无衬线；标签使用小型大写/等宽气质。</li><li>装饰性贴纸、胶带、浅粉背景之间对比很弱，只负责质感；真正的信息对比集中在标题、姓名、日期、按钮上。</li><li>颜色比例大致是 80% 中性纸面 + 20% 粉色/紫色强调；强调色集中在品牌名、贴纸、链接和跑马灯。</li></ul>
+<p><strong>设计意图（inferred）</strong></p>
+<ul><li>这是「精确对比」而不是「通用强对比」：所有元素都高对比会吵闹，都低对比会糊掉。作者把对比预算花在少数锚点上。</li><li>深紫而不是纯黑，保持浪漫/手作的温度；亮粉作为情绪高光，只在少数位置出现。</li></ul>
+<p><strong>风险（observed）</strong></p>
+<ul><li>浅粉背景上的浅色小字（部分贴纸说明、辅助文字）对比不足，低亮度屏幕上可读性下降。</li><li>参考站没有明显的 focus 样式，键盘用户无法获得同等对比反馈。</li></ul>
+<h3>2.4 组件完整性与状态逻辑</h3>
+<p><strong>观察（observed）</strong></p>
+<ul><li>有状态设计的组件：贴纸（默认 / hover / dragging）、拍立得（默认 / hover）、书封（默认 / hover）、撕纸卡（默认 / hover）、导航链接（默认 / hover 下划线）、Logo（默认 / hover 回正）。</li><li>拖拽贴纸有 <code>grab</code> / <code>grabbing</code> 光标，拖放后位置保留。</li><li>没有观察到：<code>focus-visible</code>、<code>disabled</code>、<code>loading</code>、<code>error</code>、<code>empty</code>。</li><li>站内没有 <code>&lt;form&gt;</code>、modal、FAQ、scroll progress；Newsletter 直接外链 Substack。</li><li>Events 有一条 &quot;POSTPONED — New Date TBD&quot;，用文本表达状态，但没有对应的视觉状态组件。</li></ul>
+<p><strong>设计意图（inferred）</strong></p>
+<ul><li>网站是「浏览 + 外链转化」模型：读者不需要在站内完成复杂任务，所以表单/加载/错误状态不是重点。</li><li>作者把状态预算集中在「纸被拿起」的物理反馈上，这是品牌人格的一部分，而不是通用 UI 完整性。</li></ul>
+<p><strong>迁移判断（inferred）</strong></p>
+<ul><li>新产品如果要站内收集订阅，必须补齐 default / focus / error / loading / success；这是新产品形态带来的新要求，不是参考站的缺陷。</li><li>参考站 hover 丰富、focus 缺失，说明它优先服务鼠标用户；新产品应保留 hover 的物理感，同时把 focus 做成同一套「纸被拿起」的语言。</li></ul>
+<h3>2.5 微交互与时间维度</h3>
+<p><strong>观察（observed）</strong></p>
+<ul><li>贴纸入场：<code>sticker-rotate 0.6s ease-out forwards</code>，每个贴纸旋转到自己的角度（约 -12° 到 10°）。</li><li>贴纸 hover：<code>all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)</code>，阴影加深、旋转 6°、上移 8px、放大 1.05。</li><li>拍立得 hover：<code>transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out</code>，回正、放大 1.02、阴影加深。</li><li>书封 hover：<code>transform 0.3s</code>，外层旋转 2°、放大 1.05，内层封面保持 -6° 倾斜。</li><li>撕纸卡 hover：<code>filter 0.3s, rotate 0.3s, scale 0.3s</code>，抬起、旋转 1°、放大 1.05。</li><li>导航下划线：<code>width 0 → 100%, 0.3s</code>。</li><li>跑马灯：<code>linear infinite</code>，观察到的时长包括 67.35s、99.09s、329.78s、437.06s；文案重复以实现无缝循环。</li><li>没有 scroll-linked 动画、页面转场、自动播放视频。</li></ul>
+<p><strong>设计意图（inferred）</strong></p>
+<ul><li>时间尺度是「慢」的：0.3s hover 是手动物件的反应，0.6s 入场是手放置物件的过程，几十秒到几分钟的跑马灯是背景呼吸。</li><li>这不是效率型 SaaS 的 150–200ms 快反馈，而是「手作桌面」的时间感。移除动效后页面仍可读，但会从「可玩的桌面」退化成「一张海报」。</li></ul>
+<p><strong>风险（observed）</strong></p>
+<ul><li>没有 <code>prefers-reduced-motion</code> 回退；长时间跑马灯对前庭敏感用户不友好。</li><li>贴纸入场和 hover 的旋转幅度较大，移动端可能造成误触或视觉疲劳。</li></ul>
+<h3>2.6 内容—界面适配</h3>
+<p><strong>观察（observed）</strong></p>
+<ul><li>Books：两本书，每本有封面、书名、2–3 行简介、Read More；书名长度不同，卡片仍保持并排。</li><li>About：三段正文 + 一条 Fun fact；正文较长，放在右侧书信区域。</li><li>Events：三条活动，日期文本长度不同（<code>Feb 13-15, 2026</code>、<code>POSTPONED — New Date TBD</code>、<code>July 21, 2026</code>），布局仍能容纳。</li><li>Contact：两张卡，一张代理邮箱，一张 Instagram；信息量很少。</li><li>Newsletter：标题、说明、三条 benefits、外链按钮、no spam。</li><li>页面没有明显 truncation、overflow、empty state；内容是被精心挑选过的。</li></ul>
+<p><strong>设计意图（inferred）</strong></p>
+<ul><li>这是「编辑型」页面：作者先决定展示什么，再让设计围绕它生长；它不是为任意长度内容准备的模板。</li><li>活动卡的日期文本可以变化，说明作者为「延期/待定」留了文本空间，但没有做专门的 status 组件。</li></ul>
+<p><strong>真实内容压力测试（inferred）</strong></p>
+<ul><li>书名增加 30%：双列封面卡会变高，Read More 下移；简介增加到 6 行，卡片高度会失衡。</li><li>活动从 3 条增加到 8 条：纵向列表会变得很长，跑马灯的分隔节奏被稀释。</li><li>About 正文增加到 6 段：右侧书信会压过左侧照片，失去「照片 + 信件」的平衡。</li><li>结论：布局能承受「同类内容的小幅波动」，不能承受「内容模型的变化」。新产品需要为真实内容预留弹性。</li></ul>
+<h3>2.7 一致性与有意识的破例</h3>
+<p><strong>观察（observed）</strong></p>
+<ul><li>一致性：纸面、胶带、贴纸、拍立得、撕纸边、手写体、深紫/粉色，在全站反复出现；导航、按钮、卡片共享同一套「纸品」语言。</li><li>破例：<ul><li>跑马灯颜色和旋转角度在不同区块变化（粉色、紫色、横幅方向）。</li><li>Books 双列大图、Events 纵向列表、Contact 双卡、Newsletter 单卡；结构随内容角色变化。</li><li>Newsletter 明显更安静、更居中，是转化前的「停顿」。</li><li>About 用大面积人物照片和长文，节奏比 Books 慢。</li></ul></li><li>破例都有功能理由：分隔、转化、叙事节奏。</li></ul>
+<p><strong>设计意图（inferred）</strong></p>
+<ul><li>系统的一致性不在「每个区块长得一样」，而在「每个物件都像纸做的」。破例发生在信息角色变化时，而不是随机装饰。</li><li>这是「有意图的设计」和「模板化设计」的区别：模板追求统一，编辑型设计追求统一世界观下的节奏变化。</li></ul>
+<h3>2.8 品牌与情绪基调</h3>
+<p><strong>观察（observed）</strong></p>
+<ul><li>情绪关键词：俏皮、亲密、浪漫喜剧、手作、略微自嘲、欢迎感。</li><li>具体手段：<ul><li>视觉：横线纸、粉色、拍立得、贴纸、胶带、撕纸、手写体、跑马灯缎带。</li><li>内容：<code>Fall in love laughing</code>、<code>I don't bite</code>、<code>Victoria's Plotting Shed</code>、猫、咖啡、阿拉斯加、驼鹿 Bullwinkle、给驼鹿喂胡萝卜的 Fun fact。</li><li>交互：可拖拽贴纸、纸片被拿起、书封旋转、跑马灯缓慢移动。</li></ul></li><li>去掉 Logo 和品牌色后，语气仍可读：文案的幽默、具体生活细节、纸品交互共同构成人格。</li></ul>
+<p><strong>设计意图（inferred）</strong></p>
+<ul><li>作者的个人品牌不是「浪漫小说」这个品类，而是「一个会开玩笑、爱猫、爱咖啡、有点笨拙的作者朋友」。网站把这个朋友的书桌直接搬给读者。</li><li>情绪不是靠形容词堆出来的，而是靠可触摸的物件和具体的生活细节。这是最值得迁移的部分。</li></ul>
+<p><strong>风险（observed）</strong></p>
+<ul><li>强烈的粉色/剪贴簿风格会把品牌锁在 romcom 品类；换到严肃垂直领域需要换掉表面符号，保留「可触摸的桌面」底层逻辑。</li><li>参考站的移动端和 reduced-motion 缺失，会让这种情绪在部分用户那里变成障碍。</li></ul>
+<hr>
+<h2>3. Signature Experience Inventory</h2>
+<div class="md-table-wrap"><table><thead><tr>
+<th>ID</th><th>Pattern</th><th>Location</th><th>Trigger</th><th>Feedback / Behavior</th><th>Timing / Easing</th><th>Purpose</th><th>Decision</th>
+</tr></thead><tbody>
+<tr><td>S1</td><td>首屏可拖拽贴纸场</td><td>Hero</td><td>Pointer drag</td><td>6 个贴纸自由移动；<code>grab</code> / <code>grabbing</code>；松手位置保留</td><td>跟随指针；hover 0.3s 弹性</td><td>把作者主页变成可玩的剪贴簿</td><td><strong>Preserve</strong></td></tr>
+<tr><td>S2</td><td>贴纸 peel hover</td><td>Hero 贴纸</td><td>Hover</td><td>阴影加深、旋转 6°、上移 8px、放大 1.05</td><td>0.3s <code>cubic-bezier(.34,1.56,.64,1)</code></td><td>纸片物理感；奖励探索</td><td><strong>Preserve</strong></td></tr>
+<tr><td>S3</td><td>贴纸入场旋转</td><td>Hero 贴纸</td><td>Page load</td><td>每个贴纸从 0 旋转到自己的角度</td><td>0.6s ease-out forwards</td><td>手放置的、不完美的拼贴感</td><td><strong>Preserve</strong></td></tr>
+<tr><td>S4</td><td>跑马灯缎带</td><td>Books / About / Events / Contact</td><td>Continuous</td><td>重复文案横向滚动；复制内容无缝循环</td><td>67–437s linear infinite；部分旋转 2°</td><td>分隔、社会证明、节奏</td><td><strong>Preserve</strong></td></tr>
+<tr><td>S5</td><td>拍立得 hover</td><td>Hero / About</td><td>Hover</td><td>回正、放大 1.02、阴影加深</td><td>0.3s ease-in-out</td><td>照片被从桌上拿起</td><td><strong>Preserve</strong></td></tr>
+<tr><td>S6</td><td>撕纸卡 hover</td><td>Events / Contact / Newsletter</td><td>Hover</td><td>抬起、旋转 1°、放大 1.05；阴影加深</td><td>0.3s</td><td>纸品 affordance</td><td><strong>Preserve</strong></td></tr>
+<tr><td>S7</td><td>书封 hover</td><td>Books</td><td>Hover</td><td>外层旋转 2°、放大 1.05；内层封面保持 -6° 倾斜；六层阴影</td><td>0.3s</td><td>书本的厚度与物件感</td><td><strong>Preserve</strong></td></tr>
+<tr><td>S8</td><td>导航下划线</td><td>Header</td><td>Hover</td><td>粉色下划线 0 → 100%</td><td>0.3s</td><td>轻量方向反馈</td><td><strong>Adapt</strong></td></tr>
+<tr><td>S9</td><td>横线纸/胶带/撕纸/手写体系统</td><td>Whole page</td><td>Static</td><td>纸面、胶带、撕纸边、贴纸、swash 字体构成统一世界观</td><td>—</td><td>让高密度页面像「一个地方」</td><td><strong>Preserve（系统逻辑）</strong></td></tr>
+<tr><td>S10</td><td>Logo 回正</td><td>Header</td><td>Hover</td><td>Logo 从 -12° 回到 0°</td><td>0.3s</td><td>手作物件的轻量反馈</td><td><strong>Adapt</strong></td></tr>
+</tbody></table></div>
+<p><strong>判断规则</strong>：如果用户会向朋友描述「这个站哪里好玩」，它就应该进入这张表——即使 8 维拆解没有覆盖它。S1–S3 就是最典型的例子。</p>
+<hr>
+<h2>4. 决策原则（8 条）</h2>
+<h3>P1 — 每个主区块只允许一个第一视觉重量</h3>
+<p>先决定「读者第一眼必须看到什么」，其余元素只能围绕它分层。装饰可以很密，但不能与第二层争夺第一眼。</p>
+<ul><li>证据：Hero 的拍立得 + 姓名；Books 的两本封面；Events 的活动条目；Newsletter 的单张纸片卡。</li><li>禁止：在一个区块里同时放大标题、图片、按钮和装饰，让它们互相竞争。</li><li>Fieldnote：豆单区只让「当季豆子」当主角；风味标签是围绕物，不是第二个主角。</li></ul>
+<h3>P2 — 纸不是背景，而是交互模型</h3>
+<p>如果世界是纸做的，纸上的每个物件都必须遵守纸的物理：可以被拿起、倾斜、叠放、贴住、撕开；阴影、旋转、位移服务于「这是一张纸/一个物件」。</p>
+<ul><li>证据：拍立得回正、书封外层转内层斜、撕纸卡抬起、贴纸 peel。</li><li>禁止：在纸品世界里使用玻璃拟态、霓虹发光、3D 翻转等不属于该世界的材质语言。</li><li>Fieldnote：豆袋、拍立得、票根、订阅卡共享同一套「被拿起」的物理反馈。</li></ul>
+<h3>P3 — 必须有一件东西可以被直接操纵</h3>
+<p>高级感不只来自观看，还来自「我可以碰它」。至少有一个核心机制不是 hover，而是直接操纵：拖、拉、翻、排列、涂抹、撕。它必须承载品牌人格，而不是一个通用小游戏。</p>
+<ul><li>证据：首屏 6 个贴纸可以自由拖动，松手位置保留；这是用户最可能向朋友描述的机制。</li><li>禁止：只做自动动画，却没有用户可操纵的物件；也禁止把拖拽做成与内容无关的装饰。</li><li>Fieldnote：6 个风味标签可以拖动，把「茉莉 / 黄桃 / 佛手柑 / 可可 / 红茶 / 蜂蜜」摆成自己的这一杯。</li></ul>
+<h3>P4 — 动效的时间尺度要符合品类</h3>
+<p>动效的时长、缓动、幅度由品类的「时间感」决定。playful / 手作类可以慢、弹、带旋转；效率型工具应该快、克制、少位移。不要把所有项目压成 150–300ms。</p>
+<ul><li>证据：入场 0.6s；hover 0.3s 弹性；跑马灯 67–437s；没有 scroll-linked 动画。</li><li>禁止：为了「高级」而堆砌慢动作；也禁止为了「性能」把所有动效压成同一种快反馈。</li><li>Fieldnote：标签入场 0.6s、hover 0.3s、纸片 0.3s、跑马灯 42–55s、表单反馈 180ms；reduced-motion 下全部即时。</li></ul>
+<h3>P5 — 密度可以高，但节奏必须是编辑出来的</h3>
+<p>用「密集集群 + 大留白 + 分隔带」组织页面；每个集群内部可以很满，但集群之间必须换气。分隔带可以是跑马灯、色块、纸张变化、留白。</p>
+<ul><li>证据：区块高度差异很大（686–2,148 px）；Books / About / Events 之间用跑马灯换气。</li><li>禁止：每个区块都用同样的 padding、同样的卡片网格、同样的标题位置；这叫整齐，不叫节奏。</li><li>Fieldnote：豆单密集，产地手记更慢，杯测用票根节奏，订阅用大面积留白收束；两条不同颜色的跑马灯做换气。</li></ul>
+<h3>P6 — 字体分工承担品牌声音</h3>
+<p>至少三层字体角色：展示字体负责人格，正文字体负责阅读，标签/等宽字体负责信息与证据。手写体作为旁注，承担「作者本人写的」亲密感。</p>
+<ul><li>证据：装饰性展示字体 + 无衬线正文 + 小型大写/等宽标签 + 手写旁注。</li><li>禁止：用同一种字体承担所有角色；也禁止在一个页面里引入超过三种主要字体家族（手写旁注不计入主家族）。</li><li>Fieldnote：Fraunces + Work Sans + IBM Plex Mono + Caveat；中文 Noto Serif SC / Noto Sans SC。</li></ul>
+<h3>P7 — 转化要像邀请，不像催促</h3>
+<p>如果品牌人格是亲密、幽默、手作，转化区不能突然变成高压销售页。用「来信」「加入桌上」「留个位子」这类邀请式语言，用具体的信任细节替代夸张承诺。</p>
+<ul><li>证据：<code>Victoria's Plotting Shed</code>、<code>No spam, just love stories. Unsubscribe anytime.</code>、<code>I don't bite</code>；没有倒计时/退出弹窗。</li><li>禁止：在编辑型品牌站里加入倒计时、强制弹窗、虚假稀缺、夸张社会证明。</li><li>Fieldnote：「每月，一封来自产地的信」；信任细节是 1,284 位桌上客、随时暂停、每月第一个周四烘焙、只寄咖啡和信。</li></ul>
+<h3>P8 — 一致性在世界观，破例在信息角色</h3>
+<p>系统的一致性不是「每个区块长得一样」，而是「每个物件都属于同一个世界」。当信息角色变化时，允许结构、密度、颜色、节奏破例；破例必须有功能理由。</p>
+<ul><li>证据：全站共享纸品语言，但 Books 双列、Events 列表、Newsletter 单卡的结构完全不同；Newsletter 更安静、更居中。</li><li>禁止：为了统一把所有区块压成同一个模板；也禁止为了变化而随机换风格。</li><li>Fieldnote：全站共享田野笔记纸品语言；豆单是货架、产地手记是信件、杯测是票根、订阅是明信片。破例点是深绿色烘焙日志卡和牛皮纸订阅区。</li></ul>
+<hr>
+<h2>5. Signature Moments 与保留契约</h2>
+<h3>M1 — 首屏可拖拽贴纸场 → 可拖拽风味标签</h3>
+<p><strong>原始机制（observed）</strong></p>
+<ul><li>6 个贴纸围绕中央拍立得和作者名；<code>react-draggable</code> 自由拖动，无可见边界，<code>grab</code> / <code>grabbing</code>。</li><li>拖放后位置保留，不回弹。</li><li>hover：阴影加深、旋转 6°、上移 8px、放大 1.05，<code>0.3s cubic-bezier(.34,1.56,.64,1)</code>。</li><li>入场：每个贴纸以 <code>0.6s ease-out</code> 旋转到自己的角度（约 -12° 到 10°）。</li></ul>
+<p><strong>为什么有效（inferred）</strong></p>
+<ul><li>把「作者主页」从海报变成一张可以动手的桌面；访客不是在看作者，而是在作者的桌上玩。</li><li>低风险、高回报的互动：不需要注册、不需要理解规则，拖一下就有反馈。</li><li>建立 romcom 人格：不严肃、欢迎碰、允许把东西弄乱。</li></ul>
+<p><strong>必须保留</strong></p>
+<ul><li>直接操纵：用户可以用指针拖动物件，物件跟随指针。</li><li>抓取光标：<code>grab</code> / <code>grabbing</code> 明确告诉用户「这个可以拿」。</li><li>松手后的位置保留：桌面记得用户做过什么。</li><li>拿起/放下的物理反馈：hover 抬升、阴影加深、轻微旋转。</li><li>入场的手放置感：物件不是瞬间出现，而是旋转落位。</li></ul>
+<p><strong>新产品翻译</strong></p>
+<ul><li>6 个风味标签围绕中央「本季批次卡」：茉莉、黄桃、佛手柑、可可、红茶、蜂蜜。</li><li>标签是 die-cut 贴纸语言：白色模切边、纸纹、浅色底、手写/等宽混排。</li><li>中央卡是「LOT 07 / 古吉，埃塞俄比亚」的田野插画卡；标签默认位于卡片之上、标题之下，标题 <code>pointer-events:none</code> 且层级最高；hover/drag 时标签再提升到最上层。这样标签可以像贴纸一样压在照片上，但不会被卡片吞掉、也不会遮住标题。</li><li>提供「整理桌面 / Tidy the desk」重置按钮。</li></ul>
+<p><strong>回退与修正</strong></p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>场景</th><th>行为</th>
+</tr></thead><tbody>
+<tr><td>鼠标</td><td>指针拖动；hover 抬升；<code>grab</code> / <code>grabbing</code></td></tr>
+<tr><td>触摸</td><td>Pointer Events + <code>touch-action:none</code>；标签可拖，不阻断其他区域滚动</td></tr>
+<tr><td>键盘</td><td>标签可 Tab 聚焦；方向键 8px，Shift + 方向键 24px；Home 归位</td></tr>
+<tr><td>边界</td><td>拖拽被限制在 hero 桌面内，留 8px 安全边；不会被拖出屏幕</td></tr>
+<tr><td>遮挡</td><td>标签默认在卡片之上、标题之下；hover/focus/drag 时提升；标题 <code>pointer-events:none</code>，标签不会被卡片吞掉，标题始终可读</td></tr>
+<tr><td>重置</td><td>「整理桌面」一键回到初始位置；live region 播报</td></tr>
+<tr><td>reduced-motion</td><td>保留拖拽；取消入场旋转、hover 旋转/位移和回弹过渡；只保留阴影/描边反馈</td></tr>
+<tr><td>性能</td><td>只改 transform；不触发布局；pointermove 直接更新 CSS 变量</td></tr>
+<tr><td>可访问性</td><td><code>aria-label</code> 说明「可拖拽风味标签 + 方向键说明」；可见提示与 <code>aria-describedby</code> 关联</td></tr>
+</tbody></table></div>
+<p><strong>保真度：Preserve</strong>。交互语法完整保留；视觉载体从作者贴纸换成咖啡风味标签。</p>
+<hr>
+<h3>M2 — 纸片被拿起的 hover 物理 → 豆袋/拍立得/票根/订阅卡</h3>
+<p><strong>原始机制（observed）</strong></p>
+<ul><li>拍立得回正、放大 1.02、阴影加深，<code>0.3s ease-in-out</code>。</li><li>书封外层旋转 2°、放大 1.05，内层保持 -6° 倾斜，六层阴影。</li><li>撕纸卡抬起、旋转 1°、放大 1.05，阴影加深。</li><li>导航下划线 0→100%；Logo -12°→0°。</li></ul>
+<p><strong>为什么有效（inferred）</strong></p>
+<ul><li>不是「卡片放大」这种通用 hover，而是「一张纸被手指拿起来」的具体动作。</li><li>不同物件的动作不同（拍立得回正、书封旋转、撕纸卡抬起），但共享同一套物理逻辑，所以世界是统一的。</li><li>阴影是「纸离开桌面」的主要信号；旋转是「手放的」而不是「机器排的」。</li></ul>
+<p><strong>必须保留</strong></p>
+<ul><li>hover / focus 时物件离开桌面：上移/放大/阴影加深。</li><li>不同物件有不同的「拿起方式」，而不是所有卡片同一个 <code>translateY(-4px)</code>。</li><li>层叠物件的内层保持倾斜（书封语法）。</li><li><code>focus-visible</code> / <code>focus-within</code> 获得与 hover 同等的反馈。</li></ul>
+<p><strong>新产品翻译</strong></p>
+<ul><li>豆袋：hover 从 -2° 转到 2°、放大 1.04，六层阴影加深；内层标签保持 -4° 倾斜并轻微反向移动。</li><li>拍立得：hover 回正、放大 1.03、阴影加深；说明文字放在白框顶部，避免被下层照片压住。</li><li>撕纸票根：hover 抬起、旋转 0°、放大 1.02。</li><li>订阅明信片：hover 抬起 6px、放大 1.02；表单 focus 使用同一套纸品描边。</li></ul>
+<p><strong>回退与修正</strong></p>
+<ul><li><code>focus-within</code> 让键盘用户也能看到豆袋被拿起。</li><li>reduced-motion：取消位移/旋转，只保留阴影和描边变化。</li><li>移动端：保留 <code>:active</code> 按下反馈；不依赖 hover 才能理解内容。</li></ul>
+<p><strong>保真度：Preserve</strong>。物理语法保留，载体替换。</p>
+<hr>
+<h3>M3 — 跑马灯缎带 → 两条产地缎带</h3>
+<p><strong>原始机制（observed）</strong></p>
+<ul><li>重复文案，<code>linear infinite</code> 横向滚动；内容复制以实现无缝循环。</li><li>时长随内容长度变化：67.35s、99.09s、329.78s、437.06s。</li><li>用作 section 分隔、社会证明、节奏装置；部分缎带旋转 2°。</li><li>文案包括 <code>INTERNATIONALLY BESTSELLING ROMANCE AUTHOR</code>、媒体推荐语、<code>COFFEE ✦ CATS ✦ ROMCOMS ✦</code>。</li></ul>
+<p><strong>为什么有效（inferred）</strong></p>
+<ul><li>它是「移动的留白」：不需要阅读，但让页面保持呼吸。</li><li>重复短语是低成本社会证明；长时长让它像背景，而不是广告。</li><li>缎带的旋转和颜色变化给页面分段，比一条直线更符合剪贴簿世界。</li></ul>
+<p><strong>必须保留</strong></p>
+<ul><li>无缝循环的重复文案。</li><li>长时长、线性、不间断的运动感。</li><li>作为区块之间的节奏装置，而不是每个区块都出现。</li><li>可读性：文字要能看清，不能只是模糊的速度线。</li></ul>
+<p><strong>新产品翻译</strong></p>
+<ol><li>Hero 下方：深苔绿缎带，<code>单一产地 ✦ 季节豆单 ✦ 每周烘焙 ✦ 可追溯至农场</code>，旋转 -2°。</li><li>豆单之后：陶土色缎带，<code>2026 美食奖 ✦ 台北咖啡节编辑选择 ✦ 1,284 位订阅者 ✦ 48 小时发货</code>，旋转 1.5°。</li></ol>
+<p><strong>回退与修正</strong></p>
+<ul><li><code>prefers-reduced-motion</code>：停止动画，隐藏重复组，只显示一组静态文案；允许横向滚动阅读。</li><li>hover / focus-within 暂停。</li><li>只动画 <code>transform</code>；每组 4–6 个短语，复制一组。</li><li>容器 <code>aria-hidden="true"</code>；同样的信息在正文中可读。</li></ul>
+<p><strong>保真度：Preserve</strong>。节奏语法保留，文案/颜色/数量替换。</p>
+<hr>
+<h3>M4 — 剪贴簿纸品系统 → 田野笔记纸品系统</h3>
+<p><strong>原始机制（observed）</strong></p>
+<ul><li>横线纸背景、奶油/粉色纸面、胶带、撕纸边、贴纸、拍立得、手写体、swash/script 字体。</li><li>这些元素不是单独装饰，而是一套统一的世界观：每一件东西都像被放在同一张桌子上。</li><li>不同区块使用不同纸色/纸纹，但共享同一套边缘、阴影、旋转和层叠逻辑。</li></ul>
+<p><strong>为什么有效（inferred）</strong></p>
+<ul><li>让高密度页面仍然像「一个地方」，而不是「很多组件」。</li><li>纸品系统自带叙事：桌面、信件、照片、票根、贴纸，都是「人的生活痕迹」。</li><li>它是品牌人格的最大载体；去掉它，页面会变成普通的作者模板。</li></ul>
+<p><strong>必须保留</strong></p>
+<ul><li>统一的世界观：所有元素都属于同一张桌子/同一本笔记。</li><li>纸的物理逻辑：边缘、阴影、胶带、层叠、轻微不完美。</li><li>字体分工：展示/正文/标签/手写四层。</li><li>有意的破例：不同区块的纸色、密度、结构变化。</li></ul>
+<p><strong>新产品翻译</strong></p>
+<ul><li>纸面：奶油纸、牛皮纸、浅苔绿纸；横线/方格/空白纸三种纸纹。</li><li>纸品：胶带、撕纸边、拍立得、模切标签、邮票、咖啡渍、打孔、红色页边线。</li><li>字体：Fraunces + Work Sans + IBM Plex Mono + Caveat；中文 Noto Serif/Sans SC。</li><li>世界观：一个烘焙师的田野笔记本，里面夹着农场照片、杯测票根、烘焙日志和订阅明信片。</li><li>破例：深绿色烘焙日志卡（唯一深色块）、牛皮纸订阅区（唯一牛皮纸底）。</li></ul>
+<p><strong>回退与修正</strong></p>
+<ul><li>纸纹用 CSS 渐变 / SVG data URI，不依赖大图。</li><li>撕纸边用 <code>clip-path</code>，不依赖位图素材。</li><li>文字始终在纸面之上，装饰不遮挡阅读。</li><li>reduced-motion 不影响静态纸品，只影响运动。</li></ul>
+<p><strong>保真度：Preserve（系统逻辑）</strong>。替换所有具体素材，保留「同一张桌子」的世界观。</p>
+<hr>
+<h3>M5 — 书封/拍立得层叠展示 → 豆袋 + 田野照片 + 售罄状态</h3>
+<p><strong>原始机制（observed）</strong></p>
+<ul><li>书封以 -6° 倾斜站立，六层叠加阴影，hover 外层旋转 2°、放大 1.05，内层封面保持倾斜。</li><li>拍立得是白色相框 + 照片 + 手写说明，层叠放置在 About 区。</li><li>书封和拍立得都不是平面卡片，而是「立起来的物件」。</li></ul>
+<p><strong>为什么有效（inferred）</strong></p>
+<ul><li>倾斜和层叠阴影制造「厚度」和「位置」，让物件像真的可以拿起来。</li><li>内层保持倾斜是一个很细的物理信号：外层在动，内层还留在原位，像一本书的封面和书页。</li><li>让作品展示从「商品网格」变成「作者的书桌」。</li></ul>
+<p><strong>必须保留</strong></p>
+<ul><li>物件的倾斜站立姿态。</li><li>多层阴影制造的厚度。</li><li>hover 时外层动、内层保持倾斜的层次关系。</li><li>拍立得的白框 + 手写说明。</li></ul>
+<p><strong>新产品翻译</strong></p>
+<ul><li>豆袋以 -2° 站立，六层阴影；标签以 -4° 贴在袋面；hover 豆袋转 2°、放大 1.04，标签反向微调，保持「贴纸还在袋上」的层次。</li><li>拍立得白框 + 纸切插画 + Caveat 说明；说明放在白框顶部，hover 回正、放大 1.03。</li><li>「售罄」豆袋去饱和 + 双线印章，保留物件物理感，但明确不可购买。</li></ul>
+<p><strong>回退与修正</strong></p>
+<ul><li>豆袋用 CSS 形状 + 内联 SVG 插画，不依赖产品摄影；真实产品图可以直接替换 <code>.bag__label</code> 区域。</li><li>移动端减少阴影层数（性能），但保留倾斜和层次。</li><li>reduced-motion：去掉 hover 旋转/位移，保留阴影变化。</li></ul>
+<p><strong>保真度：Adapt</strong>。从「书封 + 拍立得」换成「豆袋 + 田野照片」，保留层叠、倾斜、内外层关系和六层阴影语法。</p>
+<hr>
+<h2>6. 新产品定义</h2>
+<h3>6.1 一句话定位</h3>
+<p>一家小批量烘焙商的「田野笔记桌面」：每季只烘两支豆子，把农场、海拔、处理法和风味做成可以动手翻看的纸品。</p>
+<h3>6.2 核心价值循环</h3>
+<p>被纸品桌面吸引 → 拖动风味标签探索本季豆子 → 读产地手记建立信任 → 加入订阅或预约杯测。</p>
+<h3>6.3 目标用户与场景</h3>
+<ul><li>25–40 岁城市家庭咖啡爱好者，愿意为可追溯性、设计和故事支付溢价。</li><li>刚入门手冲、想理解「风味」而不是只买「提神」的人。</li><li>咖啡馆/餐厅/办公室的批发合作方。</li><li>媒体、咖啡节策展方、活动合作方。</li></ul>
+<h3>6.4 与参考站的区别</h3>
+<div class="md-table-wrap"><table><thead><tr>
+<th>维度</th><th>参考站</th><th>Fieldnote</th>
+</tr></thead><tbody>
+<tr><td>垂直领域</td><td>浪漫喜剧作者 / 图书营销</td><td>精品咖啡烘焙 / 订阅</td></tr>
+<tr><td>品牌人格</td><td>爱猫、爱咖啡、爱开玩笑的 romcom 作者</td><td>会做田野笔记、对产地较真的烘焙师</td></tr>
+<tr><td>核心内容</td><td>作者、书、活动、代理</td><td>豆单、产地手记、杯测、订阅</td></tr>
+<tr><td>视觉世界</td><td>粉色剪贴簿、拍立得、作者照片</td><td>奶油/苔绿/陶土的田野笔记本、纸切插画、咖啡渍</td></tr>
+<tr><td>转化</td><td>外链 Substack、Instagram、代理邮箱</td><td>站内订阅表单、杯测邮件预约、批发邮箱</td></tr>
+<tr><td>交互载体</td><td>作者贴纸、书封、拍立得</td><td>风味标签、豆袋、田野照片、票根、订阅明信片</td></tr>
+</tbody></table></div>
+<h3>6.5 内容角色映射</h3>
+<div class="md-table-wrap"><table><thead><tr>
+<th>参考站区块</th><th>参考站角色</th><th>Fieldnote 区块</th><th>Fieldnote 角色</th>
+</tr></thead><tbody>
+<tr><td>Hero + 贴纸</td><td>作者人格、书名、情绪承诺</td><td>Hero + 风味标签</td><td>烘焙师人格、当季批次、可玩的风味探索</td></tr>
+<tr><td>Books</td><td>作品目录、购买/详情</td><td>The Lots / 本季豆单</td><td>季节豆单、订阅入口、售罄状态</td></tr>
+<tr><td>About</td><td>作者故事、可信度、生活细节</td><td>Field Notes / 产地手记</td><td>直接贸易、农场、海拔、处理法、烘焙师留笔</td></tr>
+<tr><td>Events</td><td>线下活动、签售、书友会</td><td>Cupping Table / 杯测桌</td><td>公开杯测、产地分享、手冲课</td></tr>
+<tr><td>Contact</td><td>代理/媒体联系</td><td>Contact / 联系</td><td>批发、媒体、问候</td></tr>
+<tr><td>Newsletter</td><td>持续关系、外链订阅</td><td>Brew Club / 订阅</td><td>月度订阅、产地信、冲煮卡</td></tr>
+<tr><td>跑马灯</td><td>畅销/媒体推荐/生活标签</td><td>跑马灯</td><td>产地事实、奖项、订阅人数、烘焙节奏</td></tr>
+<tr><td>Footer</td><td>版权、制作 credit</td><td>Footer</td><td>品牌、导航、虚构声明</td></tr>
+</tbody></table></div>
+<h3>6.6 机制迁移映射</h3>
+<div class="md-table-wrap"><table><thead><tr>
+<th>原机制</th><th>新位置</th><th>用户操纵/体验</th><th>新视觉语言</th><th>移动端</th><th>Reduced motion</th><th>保真度</th>
+</tr></thead><tbody>
+<tr><td>M1 可拖拽贴纸场</td><td>Hero 桌面</td><td>拖动 6 个风味标签；hover 拿起；松手保留；整理桌面重置</td><td>die-cut 风味贴纸 + 中央批次卡 + 田野插画</td><td>Pointer Events + <code>touch-action:none</code>；标签仍可拖；边界约束</td><td>保留拖拽；取消入场旋转/hover 旋转/回弹</td><td>Preserve</td></tr>
+<tr><td>M2 纸片 hover 物理</td><td>豆袋、拍立得、票根、订阅卡</td><td>hover/focus 时纸被拿起；豆袋内层标签反向微调</td><td>六层阴影、轻微旋转、模切边、胶带</td><td><code>:active</code> 按下反馈；不依赖 hover 阅读</td><td>取消位移/旋转，只保留阴影/描边</td><td>Preserve</td></tr>
+<tr><td>M3 跑马灯缎带</td><td>Hero 下方 + 豆单之后</td><td>观看缓慢滚动；hover 暂停</td><td>深苔绿缎带 + 陶土色缎带</td><td>保留滚动；字号可读</td><td>停止动画，隐藏重复组，允许横向滚动</td><td>Preserve</td></tr>
+<tr><td>M4 剪贴簿纸品系统</td><td>全站</td><td>感知「同一张田野桌面」</td><td>奶油/牛皮/苔绿纸 + 四层字体 + 纸切插画</td><td>减少阴影层数；纸纹不变；布局堆叠</td><td>静态纸品不变；只取消运动</td><td>Preserve（系统逻辑）</td></tr>
+<tr><td>M5 书封/拍立得层叠</td><td>豆单 + 产地手记</td><td>hover 豆袋；拍立得回正；售罄状态</td><td>豆袋 -2° 站立、六层阴影；白框拍立得</td><td>保留倾斜，减少阴影层数；拍立得改静态网格</td><td>取消 hover 旋转/位移，保留阴影</td><td>Adapt</td></tr>
+<tr><td>S8 导航下划线</td><td>Header</td><td>hover 时下划线 0→100%</td><td>手绘感短下划线，2px，陶土色</td><td>保留；移动端为点击态</td><td>即时显示</td><td>Adapt</td></tr>
+<tr><td>参考站无 reduced-motion / touch-action / 键盘拖拽 / 边界</td><td>Hero 标签</td><td>边界 clamp、方向键、Shift、Home、重置</td><td>同一套纸品语言</td><td>触摸可拖，不阻断滚动</td><td>保留直接操纵</td><td>Drop the flaw</td></tr>
+</tbody></table></div>
+<h3>6.7 为什么不是换皮</h3>
+<ul><li><strong>内容模型变了</strong>：从「作者 + 书 + 活动 + 代理」变成「豆单 + 产地 + 杯测 + 订阅」。</li><li><strong>视觉世界变了</strong>：从粉色/洋红的剪贴簿变成奶油/苔绿/陶土的田野笔记；从作者照片变成纸切插画和豆袋。</li><li><strong>交互对象变了</strong>：从作者贴纸/书封变成风味标签/豆袋/票根；但直接操纵、纸品物理、跑马灯节奏、层叠展示的语法保留。</li><li><strong>转化模型变了</strong>：从外链 Substack 变成站内订阅表单；因此补齐了参考站没有的表单状态。</li><li><strong>结构不是一一对应</strong>：新增烘焙日志和冲煮备忘，删掉「作者代理」这种只属于图书行业的角色。</li></ul>
+<hr>
+<h2>7. 设计 Token 系统</h2>
+<p>完整文件：<code>product/design/tokens.json</code>、<code>product/design/tokens.css</code>；构建副本：<code>product/build/tokens.css</code>。</p>
+<h3>7.1 颜色</h3>
+<div class="md-table-wrap"><table><thead><tr>
+<th>Token</th><th>值</th><th>用途</th>
+</tr></thead><tbody>
+<tr><td><code>--paper</code></td><td><code>#F3ECDD</code></td><td>主纸面</td></tr>
+<tr><td><code>--paper-2</code></td><td><code>#EADFCB</code></td><td>产地手记区纸面</td></tr>
+<tr><td><code>--paper-3</code></td><td><code>#E4D3B4</code></td><td>订阅区牛皮纸</td></tr>
+<tr><td><code>--surface</code></td><td><code>#FBF6EA</code></td><td>抬升纸面</td></tr>
+<tr><td><code>--surface-raised</code></td><td><code>#FFFDF8</code></td><td>拍立得/卡片白框</td></tr>
+<tr><td><code>--ink</code></td><td><code>#221F1A</code></td><td>主文字</td></tr>
+<tr><td><code>--ink-soft</code></td><td><code>#4F473C</code></td><td>正文</td></tr>
+<tr><td><code>--muted</code></td><td><code>#6B6154</code></td><td>辅助文字</td></tr>
+<tr><td><code>--moss</code></td><td><code>#2F4A38</code></td><td>品牌深绿/按钮</td></tr>
+<tr><td><code>--moss-deep</code></td><td><code>#1C2F24</code></td><td>烘焙日志/页脚</td></tr>
+<tr><td><code>--cream</code></td><td><code>#FFF8E8</code></td><td>深色底文字</td></tr>
+<tr><td><code>--clay</code></td><td><code>#A84830</code></td><td>强调/印章/链接</td></tr>
+<tr><td><code>--amber</code></td><td><code>#B97A2E</code></td><td>装饰</td></tr>
+<tr><td><code>--amber-soft</code></td><td><code>#E5C06A</code></td><td>标签/高亮</td></tr>
+<tr><td><code>--error</code></td><td><code>#A84830</code></td><td>表单错误</td></tr>
+<tr><td><code>--success</code></td><td><code>#2F4A38</code></td><td>表单成功</td></tr>
+</tbody></table></div>
+<p><strong>对比度抽检</strong>：ink/paper 13.96、ink-soft/paper 7.77、muted/paper 5.16、clay/paper 4.91、moss/paper 8.28、cream/moss 9.20、cream/clay 5.46、ink/amber-soft 9.45。<code>amber/paper</code> 为 3.03，只用于装饰，不用于正文。标签 <code>NOTE</code> 从 muted 改为 ink-soft，避免在浅色贴纸上低于 4.5。</p>
+<h3>7.2 字体</h3>
+<div class="md-table-wrap"><table><thead><tr>
+<th>角色</th><th>字体</th><th>用途</th>
+</tr></thead><tbody>
+<tr><td>Display</td><td>Fraunces + Noto Serif SC / Songti SC</td><td>品牌、区块标题、豆袋名、数字</td></tr>
+<tr><td>Body</td><td>Work Sans + Noto Sans SC / PingFang SC</td><td>正文、导航、按钮</td></tr>
+<tr><td>Mono</td><td>IBM Plex Mono</td><td>标签、日期、价格、证据、印章</td></tr>
+<tr><td>Hand</td><td>Caveat + Kaiti SC</td><td>手写旁注、冲煮备忘、活动说明</td></tr>
+</tbody></table></div>
+<p>字号：micro 0.62rem、xs 0.72rem、sm 0.82rem、base 1rem、md 1.125rem、lg 1.35rem、xl 1.75rem、2xl 2.25rem、3xl 3rem、display <code>clamp(2.4rem, 5.5vw, 4.6rem)</code>、hero <code>clamp(4.2rem, 12vw, 9.5rem)</code>。行高：tight 0.95、snug 1.15、normal 1.6、loose 1.8、rule 32px。字距：tight -0.04em、wide 0.08em、wider 0.16em、widest 0.22em。</p>
+<h3>7.3 间距 / 圆角 / 阴影</h3>
+<ul><li>基础单位 4px；4/8/12/16/24/32/48/64/96/128；区块 <code>clamp(4rem, 8vw, 7.5rem)</code>；容器 1240px。</li><li>圆角：2px / 6px / 12px / organic（<code>1.2rem 1.7rem 1.4rem 1.8rem / 1.6rem 1.3rem 1.8rem 1.4rem</code>）/ pill。</li><li>阴影：paper-1（轻）、paper-2（中）、paper-3（重）、bag（六层叠加）；focus 用 2px dashed clay + 4px offset。</li></ul>
+<h3>7.4 动效与交互</h3>
+<div class="md-table-wrap"><table><thead><tr>
+<th>Token</th><th>值</th><th>对应</th>
+</tr></thead><tbody>
+<tr><td><code>--dur-hover</code></td><td>300ms</td><td>纸片 hover / 标签 hover</td></tr>
+<tr><td><code>--dur-entrance</code></td><td>600ms</td><td>标签入场旋转</td></tr>
+<tr><td><code>--dur-settle</code></td><td>280ms</td><td>拖拽松手回弹</td></tr>
+<tr><td><code>--dur-form</code></td><td>180ms</td><td>表单/按钮反馈</td></tr>
+<tr><td><code>--ease-spring</code></td><td><code>cubic-bezier(0.34,1.56,0.64,1)</code></td><td>标签 hover / 回弹</td></tr>
+<tr><td><code>--ease-paper</code></td><td><code>cubic-bezier(0.22,0.61,0.36,1)</code></td><td>纸片/按钮</td></tr>
+<tr><td><code>--marquee-fast</code></td><td>42s</td><td>第一条缎带</td></tr>
+<tr><td><code>--marquee-slow</code></td><td>55s</td><td>第二条缎带</td></tr>
+<tr><td>拖拽步长</td><td>8px / Shift 24px</td><td>键盘</td></tr>
+<tr><td>安全边</td><td>8px</td><td>clamp</td></tr>
+</tbody></table></div>
+<h3>7.5 Token 与 signature moments 的对应</h3>
+<ul><li><code>--dur-entrance</code> / <code>--ease-paper</code> → M1 入场；</li><li><code>--dur-hover</code> / <code>--ease-spring</code> → M1 hover、M2 纸片；</li><li><code>--dur-settle</code> → M1 松手回弹；</li><li><code>--marquee-fast/slow</code> → M3；</li><li><code>--shadow-bag</code> / <code>--radius-organic</code> / paper 色 → M4/M5；</li><li><code>--dur-form</code> → 表单状态，不用纸品表演的时长。</li></ul>
+<hr>
+<h2>8. 实现说明</h2>
+<h3>8.1 文件结构</h3>
+<pre><code class="language-text">product/build/
+├── index.html          # 语义结构 + 内联 SVG 插画 + data-i18n 钩子
+├── tokens.css          # 设计 token（与 ../design/tokens.css 同步）
+├── tailwind.css        # Tailwind v4 构建产物（preflight + theme + 使用到的 utilities）
+├── styles.css          # 纸品世界、布局、signature moments、响应式、reduced-motion
+├── main.js             # i18n、拖拽、tabs、表单状态、移动端导航
+├── src/tailwind.css    # Tailwind 源文件，便于重建
+├── favicon.svg/.ico    # 品牌图标
+└── README.md           # 文件说明与重建命令</code></pre>
+<ul><li>Tailwind v4 用本地构建，不依赖运行时 CDN；<code>styles.css</code> 负责艺术指导与交互，Tailwind 负责 reset/主题/少量 utilities。这样既有 Tailwind 的基线，又保留纸品世界的可控性。</li><li>没有 React、没有第三方拖拽库；全部用 Pointer Events + CSS transform。</li></ul>
+<h3>8.2 交互实现</h3>
+<ul><li><strong>拖拽</strong>：pointerdown 记录起点，pointermove 更新 <code>--dx/--dy</code>，用 field rect + tag rect 做 8px 安全边 clamp；松手加 <code>is-settling</code> 做 280ms 回弹；pointer capture 保证拖出标签区域仍能收到事件。</li><li><strong>键盘</strong>：方向键 8px、Shift 24px、Home 归位；<code>aria-describedby</code> 指向可见提示；<code>live-region</code> 只在「整理桌面」时播报。</li><li><strong>层级</strong>：卡片 z3、标签 z5、标题 z6、hover/drag z7；标题 <code>pointer-events:none</code>，标签不会被卡片吞掉，也不会遮住标题。</li><li><strong>Tabs</strong>：<code>role=tablist</code> + <code>role=tab</code> + <code>role=tabpanel</code>；方向键/Home/End 切换；数值从 recipe 对象更新，并做 240ms 的 <code>value-pop</code>。</li><li><strong>表单</strong>：empty / invalid / loading / success；<code>aria-invalid</code>、<code>role=alert</code>、<code>role=status</code>；成功时 form 隐藏，成功块 <code>tabindex=-1</code> 并聚焦；演示表单不发请求。</li><li><strong>移动端导航</strong>：轻量 disclosure；<code>aria-expanded</code>、Escape 关闭、点击链接关闭、<code>aria-label</code> 随语言和开合状态更新。</li></ul>
+<h3>8.3 响应式</h3>
+<ul><li>断点：960px（导航折叠、origin/club 单列、events 单列、lots 2 列）、720px（hero 重排、lots 1 列、polaroid 2 列网格、plans 单列、contact 单列）、420px（hero 进一步压缩）。</li><li>Hero 移动端：标签从「卡片之下」改为「卡片之上、标题之下」；top 标签置于卡片上方，middle 标签压在照片上，bottom 标签置于卡片下缘；标签仍可拖拽，不会被裁切。</li><li>已测试视口：1440×900、1024×768、768×1024、390×844；768/1024 无横向溢出（<code>html, body { overflow-x: hidden }</code>，marquee 的旋转/缩放不再撑出滚动条）。</li><li>拍立得在移动端从绝对堆叠改为 2 列网格，第三张居中；说明仍在白框顶部，保持可读。</li></ul>
+<h3>8.4 可访问性</h3>
+<ul><li>语义：<code>header/nav/main/section/footer</code>、<code>aria-labelledby</code>、<code>figure/figcaption</code>、<code>fieldset/legend</code>。</li><li>Skip link：首个可聚焦元素，focus 时出现。</li><li>Focus：全局 <code>:focus-visible</code> 2px dashed clay；标签、按钮、链接、tab、radio、input 都有可见 focus；input 额外有 <code>outline</code>。</li><li>图片：所有装饰 SVG <code>aria-hidden</code>；文字信息在相邻的 caption/正文中；没有把关键信息只放在图里。</li><li>拖拽：标签是 <code>button</code>，有可读 <code>aria-label</code> 和说明；方向键/Home 可用；不是只能鼠标。</li><li>Tabs：完整的 tablist/tab/tabpanel 语义与键盘操作。</li><li>表单：label、<code>aria-describedby</code>、<code>role=alert</code>、<code>role=status</code>、<code>aria-invalid</code>；成功块聚焦。</li><li>Reduced motion：marquee 停止、重复组隐藏、标签入场取消、hover 位移/旋转取消、拖拽回弹取消；静态信息全部保留。</li></ul>
+<h3>8.5 双语策略</h3>
+<ul><li>默认检测：<code>localStorage</code> 优先，其次 <code>navigator.language</code>（<code>zh*</code> → 中文，其他 → 英文）。</li><li>切换：右上角 <code>EN / 中文</code>；选择写入 <code>localStorage</code>；失败时静默回退。</li><li>覆盖：可见文案、placeholder、aria-label、document title、meta description、错误/成功提示全部走 <code>data-i18n</code> / <code>data-i18n-aria</code> / <code>data-i18n-placeholder</code>，动态表单状态由 <code>renderFormState()</code> 重新渲染。</li><li>专名：品牌名、产地名、处理法、烘焙技术词保留原文；中文使用 Noto Serif/Sans SC，与拉丁字体形成同样的四层分工。</li><li>标题断行：中文长标题用 span 分组/<code>display-block</code>/<code>display-nowrap</code>，避免「只 / 是」「来 / 自」这种跨词断行；英文标题自然断行。</li><li>测试：切到英文后，除语言按钮的「中文」外，页面无 CJK 残留（0 个）；切回中文后标题、错误、成功文案全部恢复。</li></ul>
+<h3>8.6 性能与依赖</h3>
+<ul><li>无运行时 JS 框架；无拖拽库；CSS 动画只动 transform/opacity；拖拽只改 CSS 变量。</li><li>字体通过 Google Fonts 加载；已验证所有字体请求 200。纸纹/噪点用 CSS 渐变和 SVG data URI，不依赖大图。</li><li>表单为本地演示，700ms 模拟 loading；没有真实网络请求。</li><li>控制台：新开隔离上下文加载，0 errors / 0 warnings；网络请求全部 200（见 <code>product/evidence/console.txt</code>、<code>network.txt</code>）。</li></ul>
+<hr>
+<h2>9. 验证清单</h2>
+<ul><li><span class="md-check">☑</span> <strong>信息重量</strong>：每个主区块只有一个明确的第一视觉重量？Hero 是品牌+批次卡；Lots 是豆单；Notes 是信件+照片；Cupping 是三张票根；Club 是订阅明信片；Contact 是两张联系卡。</li><li><span class="md-check">☑</span> <strong>空间节奏</strong>：页面呼吸？密集集群（hero、豆单、手记）之间的跑马灯/纸色变化提供换气；订阅区用大面积牛皮纸留白收束。</li><li><span class="md-check">☑</span> <strong>对比</strong>：精确且符合品类？奶油/苔绿/陶土 + 深墨；关键文本对比 4.9–14；amber 只做装饰。</li><li><span class="md-check">☑</span> <strong>组件状态</strong>：核心交互有 default / hover / focus / active / disabled / loading / error / success？豆袋、票根、订阅卡、表单、tabs、语言按钮均覆盖。</li><li><span class="md-check">☑</span> <strong>动效</strong>：服务于状态或刻意愉悦？0.3s 纸品、0.6s 入场、42–55s 跑马灯；表单 180ms；reduced-motion 全部回退。</li><li><span class="md-check">☑</span> <strong>真实内容</strong>：插入真实长度内容仍成立？三支豆子、两段英文/中文信件、三条活动、三种订阅计划、两种语言都测试；长标题用 span 控制断行。</li><li><span class="md-check">☑</span> <strong>一致性与破例</strong>：系统连贯，破例有意图？深色烘焙日志、牛皮纸订阅区、两条不同颜色跑马灯都有信息角色理由。</li><li><span class="md-check">☑</span> <strong>情绪基调</strong>：去掉 logo/品牌色仍可读？文案（「一次只烘两支」「这不是饥饿营销，是烘焙机的容量」）、纸品交互、田野插画共同支撑。</li><li><span class="md-check">☑</span> <strong>整体印象</strong>：决策驱动而非 AI 模板？Hero 的可拖拽标签、豆袋层叠、顶部说明的拍立得、深色烘焙日志都是本产品独有的决策，不是通用组件堆叠。</li><li><span class="md-check">☑</span> <strong>产品语境</strong>：站点类型、受众、业务目标、内容模型、转化路径已理解。</li><li><span class="md-check">☑</span> <strong>体验清单</strong>：S1–S10 记录了具体触发、反馈、时间/easing，不只抽象原则。</li><li><span class="md-check">☑</span> <strong>Signature moments</strong>：5 个（M1–M5），含触发、反馈、时间/easing。</li><li><span class="md-check">☑</span> <strong>保留契约</strong>：每个 moment 标记 Preserve/Adapt/Replace/Drop 及理由；M1–M5 全部实现。</li><li><span class="md-check">☑</span> <strong>发散边界</strong>：内容/品牌完全更换，体验机制保留；不是换皮。</li><li><span class="md-check">☑</span> <strong>设计类型</strong>：尊重参考站的 playful maximalism，没有强行套「安静奢华」。</li><li><span class="md-check">☑</span> <strong>交互回退</strong>：触摸、键盘、reduced-motion 均已指定并实现。</li><li><span class="md-check">☑</span> <strong>Library card</strong>：模板卡完整、已索引、可复用。</li><li><span class="md-check">☑</span> <strong>没有通用交互凑数</strong>：没有 modal / FAQ / scroll progress；只加了产品真正需要的表单、tabs、杯测预约。</li><li><span class="md-check">☑</span> <strong>新鲜度</strong>：本 run 使用自己的 capture（20261209-004354）和自己的分析，没有复用其他 run。</li><li><span class="md-check">☑</span> <strong>分离</strong>：报告、产品、token、build、evidence 均在正确路径。</li><li><span class="md-check">☑</span> <strong>来源</strong>：模型、agent、变体、prompt 已记录。</li><li><span class="md-check">☑</span> <strong>代码结构</strong>：HTML / CSS / JS / tokens 分离；Tailwind 构建版；没有单体 HTML。</li><li><span class="md-check">☑</span> <strong>国际化</strong>：中英双语；可见文案、aria、placeholder、动态状态均覆盖；英文扫描 0 CJK 残留。</li></ul>
+<hr>
+<h2>10. 产物地图与证据</h2>
+<h3>10.1 本次 run</h3>
+<blockquote><p>工作区首页：<code>.ui-reverse/index.html</code>（由 <code>index.json</code> + <code>library/index.json</code> 生成，列出所有站点、run/产品、状态与产物链接；本次 run 可直接从首页跳转）。报告、清单、产品、证据与库卡片同时生成 <code>.html</code> 阅读版；首页链接 HTML，<code>.md</code> 保留为源文件。</p></blockquote>
+<pre><code class="language-text">.ui-reverse/sites/victorialavine/runs/fieldnote-coffee/
+├── run.md
+├── captures/20261209-004354/          # 首轮采集：截图、DOM、styles.json、a11y 快照
+├── work/
+│   ├── 00-intake.md
+│   ├── 01-product-context.md
+│   ├── 02-eight-dimensions.md
+│   ├── 03-experience-inventory.md
+│   ├── 04-principles.md
+│   ├── 05-signature-moments.md
+│   ├── 06-new-product.md
+│   ├── 07-translation-map.md
+│   └── decisions.md
+├── analysis/
+│   ├── report.md                      # 本文件
+│   └── checklist.md                   # 同上清单的独立版本
+└── product/
+    ├── product.md
+    ├── design/
+    │   ├── tokens.json
+    │   ├── tokens.css
+    │   └── translation-map.md
+    ├── build/
+    │   ├── index.html
+    │   ├── tokens.css
+    │   ├── tailwind.css
+    │   ├── styles.css
+    │   ├── main.js
+    │   ├── src/tailwind.css
+    │   ├── favicon.svg / favicon.ico
+    │   └── README.md
+    └── evidence/
+        ├── screenshots/
+        ├── console.txt
+        ├── network.txt
+        └── verification.md</code></pre>
+<h3>10.2 截图证据</h3>
+<div class="md-table-wrap"><table><thead><tr>
+<th>文件</th><th>内容</th>
+</tr></thead><tbody>
+<tr><td><code>screenshots/desktop-hero-zh.png</code></td><td>1440×900，中文 hero；可拖拽标签、批次卡、标题层级</td></tr>
+<tr><td><code>screenshots/desktop-full-zh.png</code></td><td>1440，全页中文；豆单、手记、杯测、订阅、联系</td></tr>
+<tr><td><code>screenshots/desktop-hero-en.png</code></td><td>1440，英文 hero；双语布局</td></tr>
+<tr><td><code>screenshots/mobile-hero-zh.png</code></td><td>390×844，中文 hero；标签压在照片上、标题仍可读</td></tr>
+<tr><td><code>screenshots/mobile-full-zh.png</code></td><td>390，全页中文</td></tr>
+<tr><td><code>screenshots/mobile-menu-zh.png</code></td><td>390，移动端菜单打开；<code>aria-expanded</code>/Escape</td></tr>
+<tr><td><code>screenshots/state-drag-zh.png</code></td><td>拖拽「茉莉」到批次卡上；标签可见、可继续抓取</td></tr>
+<tr><td><code>screenshots/state-bag-hover-zh.png</code></td><td>豆袋 hover；旋转/放大/阴影</td></tr>
+<tr><td><code>screenshots/state-tabs-aero-zh.png</code></td><td>冲煮备忘切到爱乐压；数值 16g/220g/88°C/1:45</td></tr>
+<tr><td><code>screenshots/state-form-error-zh.png</code></td><td>空邮箱错误；<code>aria-invalid</code>、红色描边</td></tr>
+<tr><td><code>screenshots/state-form-success-zh.png</code></td><td>订阅成功；form 隐藏、成功块显示</td></tr>
+<tr><td><code>screenshots/state-reduced-motion-zh.png</code></td><td>reduced-motion；marquee 停止、标签静态、信息完整</td></tr>
+</tbody></table></div>
+<h3>10.3 测试结果</h3>
+<div class="md-table-wrap"><table><thead><tr>
+<th>测试</th><th>结果</th>
+</tr></thead><tbody>
+<tr><td>拖拽位移</td><td>起始 (0,0) → 拖 +80/+40 → <code>--dx:80px, --dy:40px</code></td></tr>
+<tr><td>边界 clamp</td><td>向左上拖出 → tag left 130.5，field left 122.5 + 8 = 130.5；未越界</td></tr>
+<tr><td>重置</td><td>点击「整理桌面」→ <code>--dx:0, --dy:0</code></td></tr>
+<tr><td>键盘</td><td>ArrowRight +8，Shift+ArrowDown +24，Home 归零</td></tr>
+<tr><td>Tabs</td><td>点击爱乐压 → 16g / 220g / 88°C / 1:45；键盘 ArrowRight → <code>tab-aero</code>，End → <code>tab-press</code>（30g / 4:00）；<code>aria-labelledby</code> 更新</td></tr>
+<tr><td>表单 empty</td><td>中文「请输入邮箱。」；英文 &quot;Please enter an email.&quot;；<code>aria-invalid=true</code></td></tr>
+<tr><td>表单 invalid</td><td>中文「这个邮箱看起来不太对。」；英文 &quot;That email doesn&#x27;t look right.&quot;</td></tr>
+<tr><td>表单 loading</td><td>按钮 disabled，文案「正在加入… / Adding you…」</td></tr>
+<tr><td>表单 success</td><td>form 隐藏，成功块显示；聚焦；中英文均正确</td></tr>
+<tr><td>语言切换</td><td>英文扫描 0 个 CJK（排除语言按钮）；标题/meta/错误/成功均更新</td></tr>
+<tr><td>移动菜单</td><td><code>aria-expanded=true</code>，nav <code>is-open</code>；Escape 关闭；label 变「关闭菜单」</td></tr>
+<tr><td>Reduced motion</td><td>marquee <code>animation:none</code>；标签动画取消；标签仍可见；拖拽保留</td></tr>
+<tr><td>控制台</td><td>新隔离上下文 0 errors / 0 warnings</td></tr>
+<tr><td>网络</td><td>所有请求 200（本地 + Google Fonts）</td></tr>
+<tr><td>横向溢出</td><td>768/1024 <code>scrollWidth &lt;= innerWidth</code>；无横向滚动</td></tr>
+</tbody></table></div>
+<hr>
+<h2>11. 参考站缺陷与我们的修正</h2>
+<div class="md-table-wrap"><table><thead><tr>
+<th>参考站缺陷</th><th>影响</th><th>Fieldnote 的修正</th>
+</tr></thead><tbody>
+<tr><td>没有 <code>prefers-reduced-motion</code></td><td>前庭敏感用户被长时间跑马灯/旋转影响</td><td>marquee 停止、重复组隐藏、标签入场取消、hover 位移/旋转取消、拖拽回弹取消</td></tr>
+<tr><td>没有 <code>touch-action</code></td><td>移动端拖拽可能触发页面滚动/手势冲突</td><td>标签 <code>touch-action:none</code>；页面其他区域正常滚动</td></tr>
+<tr><td>拖拽贴纸不可键盘操作</td><td>键盘用户无法体验核心机制</td><td>标签可 Tab；方向键 8px / Shift 24px；Home 归位；可见提示 + aria-describedby</td></tr>
+<tr><td>自由拖拽可能遮住中央姓名</td><td>主信息被破坏</td><td>标题 <code>pointer-events:none</code> 且 z6；标签 z5；hover/drag z7；标签不会被卡片吞掉，也不会遮住标题</td></tr>
+<tr><td>没有边界/回弹</td><td>贴纸可能被拖出屏幕</td><td>8px 安全边 clamp；松手 280ms 回弹；重置按钮</td></tr>
+<tr><td>没有 focus-visible</td><td>键盘用户没有反馈</td><td>全局 dashed focus；标签/按钮/链接/input/tabs/radio 全部覆盖</td></tr>
+<tr><td>没有表单状态</td><td>无法站内转化</td><td>empty / invalid / loading / success + aria-invalid / role=alert / role=status</td></tr>
+<tr><td>缺少 disabled/empty</td><td>售罄/满员状态不明确</td><td>售罄豆袋去饱和 + 双线印章 + disabled 按钮；杯测「已满」按钮 + FULL 印章</td></tr>
+<tr><td>文本长度按固定内容设计</td><td>真实内容可能撑破</td><td>豆单/活动/订阅计划用 flex/grid + 断行控制；中英双语真实长度测试</td></tr>
+</tbody></table></div>
+<hr>
+<h2>12. 可复用资产</h2>
+<ul><li><strong>模板卡</strong>：<code>library/templates/fieldnote-coffee.md</code> — 本次 run 的完整模板/灵感卡。</li><li><strong>Pattern cards</strong>（跨 run 复用）：<ul><li><code>library/patterns/draggable-tasting-tags/card.md</code> — 可拖拽品鉴标签：直接操纵 + 键盘 + 边界 + 重置；<code>demo/index.html</code> 是可操作真实组件。</li><li><code>library/patterns/paper-artifact-hover/card.md</code> — 纸片被拿起的 hover/focus 物理；<code>demo/index.html</code> 是可操作真实组件。</li><li><code>library/patterns/marquee-ribbon/card.md</code> — 跑马灯缎带的节奏/社会证明/暂停/降级；<code>demo/index.html</code> 是可操作真实组件。</li></ul></li><li>每个 pattern card 带 <code>demo/index.html</code> + 本地 CSS/JS；工作区首页用固定舞台嵌入，卡片阅读版也在标题后嵌入。代码留在 <code>demo/</code>，卡片不放大段代码。</li><li><strong>可复用到其他垂直领域</strong>：<ul><li>自然酒：可拖拽风味轮标签 + 酒瓶层叠 + 酒庄来信。</li><li>独立香水：可拖拽香调标签 + 香水瓶层叠 + 调香师笔记。</li><li>手工巧克力：可拖拽风味标签 + 巧克力排块层叠 + 产地票据。</li><li>陶艺工作室：可拖拽釉色标签 + 器物层叠 + 窑炉日志。</li><li>独立书店：可拖拽主题标签 + 书封层叠 + 店长信（注意与参考站「书」太近，需换结构）。</li></ul></li></ul>
+<hr>
+<h2>13. 限制与后续</h2>
+<ul><li>本次分析沿用 run 的首轮 capture（2026-12-09T00:43:54+08:00），没有重新采集；如果参考站后续改版，应创建新 run，而不是修改本 run 的证据。</li><li>参考站的 React 组件结构、精确移动端断点、Substack 内部流程未展开；报告只标记为 <code>unknown</code>，不把推断写成测量。</li><li>Fieldnote 的产品文案、奖项、订阅人数、活动信息均为虚构演示内容；订阅表单不发真实请求。</li><li>移动端导航依赖 JS 折叠；无 JS 时桌面导航可见，移动端折叠菜单不可展开（表单提供 <code>&lt;noscript&gt;</code> 邮箱提示）。</li><li>后续可以做的实验：<ol><li>用真实咖啡产品图替换 <code>.bag__label</code> 的纸切插画，测试「实物图 + 纸品系统」是否仍然成立。</li><li>把「可拖拽标签」抽成独立 Web Component，在香水/自然酒/巧克力三个垂直领域做 A/B。</li><li>对移动端拖拽做真实触摸设备测试，观察 <code>touch-action:none</code> 与页面滚动的手感。</li><li>为 <code>prefers-contrast: more</code> 增加高对比纸品模式（当前只做了 AA 对比）。</li><li>如果未来要把订阅表单接真实后端，保持当前的 empty/invalid/loading/success 状态与双语错误文案。</li></ol></li></ul>
+<hr>
+<h2>14. 最终判断</h2>
+<p>Victoria Lavine 的可迁移价值不在「粉色剪贴簿」的表皮，而在 <strong>可触摸的纸品物理 + 直接操纵 + 编辑型节奏 + 慢时间尺度</strong>。Fieldnote Coffee 把这套逻辑放进了一个完全不同的垂直领域和内容模型：风味标签、豆袋、产地手记、杯测票根、订阅明信片。</p>
+<p>如果只看颜色和字体，新页面不像参考站；如果看「用户为什么觉得好玩、为什么愿意继续读、为什么相信这个品牌」，两者共享同一套决策质量。这就是本次 run 想要保留的「灵魂」。</p>
+</main>
+</div>
+</body>
+</html>

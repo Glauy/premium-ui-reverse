@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern Card — Scroll Spotlight Index — PATTERN / 模式卡</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../dashboard/dashboard.css">
+</head>
+<body>
+<div class="reader-shell">
+<header class="reader-header">
+  <p class="dash-kicker">PREMIUM UI REVERSE / PATTERN / 模式卡</p>
+  <nav class="reader-nav" aria-label="阅读导航">
+    <a href="../../../index.html">← 返回工作区首页</a>
+  </nav>
+  <p class="reader-source">源文件：<code>card.md</code></p>
+</header>
+<main class="reader-content">
+<h1>Pattern Card — Scroll Spotlight Index</h1>
+<section class="pattern-stage" aria-label="真实组件 Demo">
+  <div class="pattern-stage__bar">
+    <p class="dash-kicker">LIVE COMPONENT / 真实效果</p>
+    <a href="demo/index.html" target="_blank" rel="noreferrer noopener">Open standalone ↗</a>
+  </div>
+  <div class="pattern-stage__viewport">
+    <iframe src="demo/index.html" title="Pattern Card — Scroll Spotlight Index live demo" loading="lazy"></iframe>
+  </div>
+  <p class="pattern-stage__note">固定舞台中的真实组件；下方是规格与实现要点，完整代码在 <code>demo/</code> 里。</p>
+</section>
+<h2>Identity</h2>
+<ul><li><strong>Pattern ID</strong>：<code>scroll-spotlight-index</code></li><li><strong>Name</strong>：滚动聚光索引 / Scroll spotlight index</li><li><strong>Source site</strong>：Studio Loop — https://www.studioloop.com.br/</li><li><strong>Source run</strong>：<code>fumo-atelier</code></li><li><strong>Source product</strong>：FUMO — Olfactory Atelier</li><li><strong>Related signature moment</strong>：M2（滚动聚光 Cabinet）</li><li><strong>Tags</strong>：index, spotlight, typography, scroll-linked, hover, focus, dark</li><li><strong>Demo path</strong>：<code>library/patterns/scroll-spotlight-index/demo/index.html</code></li></ul>
+<h2>Live Demo</h2>
+<p><a href="demo/index.html">打开独立 Demo</a> — 面板内滚动；行会获得纸白聚光。</p>
+<h2>Problem / Intent</h2>
+<ul><li><strong>What user problem does this pattern solve?</strong> 一页要展示 5–8 个并列项（服务、香型、房型、章节），但不想做成卡片网格；需要让读者一项一项读，而不是一次扫完。</li><li><strong>Why does it feel good?</strong> 滚动变成聚光灯；只有一项获得完整对比，其余退到 32%；左右缩进造成横向节奏。它是“阅读顺序”的可视化。</li><li><strong>Where should it be used?</strong> 服务目录、香型/风味/房型、活动日程、课程目录、任何纵向索引页。</li><li><strong>Where should it not be used?</strong> 需要同时比较所有参数的工具页；需要多选或高频点击的菜单；移动端如果行太长会变成滚动负担。</li></ul>
+<h2>Interaction Spec</h2>
+<ul><li><strong>Trigger</strong>：面板滚动；hover / focus 覆盖。</li><li><strong>Feedback / behavior</strong>：一行变为纸白 + sap 编号 + notes 全显；其他行退到 32%；hover 也把该行设为当前。</li><li><strong>Timing / easing</strong>：450ms <code>cubic-bezier(.22,.61,.36,1)</code>；reduced motion 即时。</li><li><strong>States</strong>：default / active / hover / focus / reduced-motion。</li><li><strong>Constraints</strong>：一次只能有一个 active；行高要足够大，让滚动的聚光有戏剧性；必须补 hover/focus，否则触屏与键盘不可用。</li><li><strong>Input methods</strong>：mouse scroll / hover / keyboard focus / touch scroll。</li></ul>
+<h2>Implementation</h2>
+<ul><li><strong>HTML</strong>：<code>demo/index.html</code> — 5 行，含编号、标题、notes 与一个可聚焦 enquire 链接。</li><li><strong>CSS</strong>：<code>demo.css</code> — 12 栏缩进、32% 未激活、纸白激活、sap 下划线。</li><li><strong>JS</strong>：<code>demo.js</code> — 滚动时找最接近面板 44% 的行；hover/focus 覆盖。</li><li><strong>Dependencies</strong>：无。</li></ul>
+<h2>Adaptation</h2>
+<ul><li><strong>Mobile / touch</strong>：去掉缩进，标题换行；行高保持；用滚动或 tap 设置当前。</li><li><strong>Reduced motion</strong>：颜色过渡即时；聚光逻辑保留。</li><li><strong>Performance</strong>：仅 scroll 监听 + class 切换，无布局读取循环；滚动时 rAF 节流。</li><li><strong>Accessibility</strong>：行本身不是按钮时，必须让 enquire/link 可聚焦；若行可点，使用 button 并提供 <code>aria-expanded</code>/链接；不要只靠颜色。</li></ul>
+<h2>Use Cases</h2>
+<ul><li><strong>Suitable verticals / pages</strong>：香水、精品咖啡、酒店房型、课程、展览章节、服务目录。</li><li><strong>Variations</strong>：<ul><li>与 sticky 左侧小标题组合；</li><li>将 active 行右侧展开一张小卡；</li><li>用数字而非下划线作为强调；</li><li>浅色版本（纸底 + 墨激活）。</li></ul></li><li><strong>Related patterns</strong>：<code>diagonal-object-conveyor</code>、<code>print-fan-footer</code>。</li></ul>
+</main>
+</div>
+</body>
+</html>

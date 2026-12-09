@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marquee Ribbon — Live Demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main class="demo">
+  <header class="demo__head">
+    <span class="demo__kicker">PATTERN 03 / MARQUEE RIBBON</span>
+    <p class="demo__hint">Hover or Tab to pause / 悬停或 Tab 暂停</p>
+  </header>
+
+  <div class="ribbons">
+    <div class="ribbon ribbon--moss" tabindex="0" aria-label="产地跑马灯，聚焦可暂停">
+      <div class="ribbon__track">
+        <div class="ribbon__group">
+          <span>SINGLE ORIGIN</span><span class="sep">✦</span>
+          <span>SEASONAL LOTS</span><span class="sep">✦</span>
+          <span>ROASTED WEEKLY</span><span class="sep">✦</span>
+          <span>TRACEABLE TO THE FARM</span><span class="sep">✦</span>
+          <span>SINGLE ORIGIN</span><span class="sep">✦</span>
+          <span>SEASONAL LOTS</span><span class="sep">✦</span>
+        </div>
+        <div class="ribbon__group" aria-hidden="true">
+          <span>SINGLE ORIGIN</span><span class="sep">✦</span>
+          <span>SEASONAL LOTS</span><span class="sep">✦</span>
+          <span>ROASTED WEEKLY</span><span class="sep">✦</span>
+          <span>TRACEABLE TO THE FARM</span><span class="sep">✦</span>
+          <span>SINGLE ORIGIN</span><span class="sep">✦</span>
+          <span>SEASONAL LOTS</span><span class="sep">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ribbon ribbon--clay" tabindex="0" aria-label="奖项与订阅人数跑马灯，聚焦可暂停">
+      <div class="ribbon__track">
+        <div class="ribbon__group">
+          <span>GOOD FOOD AWARD 2026</span><span class="sep">✦</span>
+          <span>TAIPEI COFFEE FESTIVAL EDITORS' PICK</span><span class="sep">✦</span>
+          <span>1,284 BREW CLUB MEMBERS</span><span class="sep">✦</span>
+          <span>SHIPPED WITHIN 48 HOURS</span><span class="sep">✦</span>
+          <span>GOOD FOOD AWARD 2026</span><span class="sep">✦</span>
+        </div>
+        <div class="ribbon__group" aria-hidden="true">
+          <span>GOOD FOOD AWARD 2026</span><span class="sep">✦</span>
+          <span>TAIPEI COFFEE FESTIVAL EDITORS' PICK</span><span class="sep">✦</span>
+          <span>1,284 BREW CLUB MEMBERS</span><span class="sep">✦</span>
+          <span>SHIPPED WITHIN 48 HOURS</span><span class="sep">✦</span>
+          <span>GOOD FOOD AWARD 2026</span><span class="sep">✦</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="demo__note">两条缎带 = 两个节奏层：产地事实 + 社会证明。容器 <code>aria-hidden</code>，同样的信息在页面正文可读。</p>
+
+  <footer class="demo__foot">
+    <span class="demo__meta">CSS animation · linear infinite</span>
+    <span class="demo__meta">22s / 28s</span>
+  </footer>
+</main>
+</body>
+</html>

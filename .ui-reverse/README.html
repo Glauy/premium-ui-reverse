@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>premium-ui-reverse workspace — WORKSPACE README</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="dashboard/dashboard.css">
+</head>
+<body>
+<div class="reader-shell">
+<header class="reader-header">
+  <p class="dash-kicker">PREMIUM UI REVERSE / WORKSPACE README</p>
+  <nav class="reader-nav" aria-label="阅读导航">
+    <a href="index.html">← 返回工作区首页</a>
+  </nav>
+  <p class="reader-source">源文件：<code>README.md</code></p>
+</header>
+<main class="reader-content">
+<h1>premium-ui-reverse workspace</h1>
+<p>This directory is the only persistent write area for website analysis. Keep the skill directory itself read-only during a run.</p>
+<h2>Model</h2>
+<ul><li>A <strong>site</strong> is one reference website. It is only a stable grouping.</li><li>A <strong>run</strong> is one complete execution: fresh analysis + one diverged product.</li><li>Every run re-analyzes the site. Different models, agents, prompts, or reruns</li></ul>
+<p>are separate runs; do not reuse another run&#x27;s report or signature moments.</p>
+<ul><li>The <strong>library</strong> holds one template card per run and cross-run pattern cards.</li></ul>
+<h2>Structure</h2>
+<pre><code class="language-text">.ui-reverse/
+├── README.md
+├── config.json
+├── index.json
+├── index.html                         # workspace dashboard (open this first)
+├── dashboard/
+│   ├── dashboard.css
+│   └── dashboard.js
+├── sites/
+│   └── &lt;site-slug&gt;/
+│       ├── site.md
+│       └── runs/
+│           ├── README.md              # run comparison table
+│           └── &lt;product-slug&gt;/        # one complete execution (product name first)
+│               ├── run.md             # product name/model/agent/prompt/created/status
+│               ├── source/            # immutable input evidence for this run
+│               │   ├── original/
+│               │   ├── derived/
+│               │   └── manifest.json
+│               ├── captures/          # this run's browser evidence
+│               │   └── &lt;YYYYMMDD-HHMMSS&gt;/
+│               ├── work/              # this run's analysis notes: 00-07
+│               ├── analysis/          # this run's Chinese report + checklist
+│               └── product/           # this run's diverged product
+│                   ├── product.md
+│                   ├── design/        # tokens + translation map
+│                   ├── build/         # standalone HTML/CSS/JS
+│                   └── evidence/      # screenshots + verification
+├── library/
+│   ├── index.json
+│   ├── templates/                     # one card per run
+│   └── patterns/                      # cross-run UX/UI pattern cards + demos
+└── archive/                           # old runs, never silent deletes</code></pre>
+<h2>Dashboard</h2>
+<p>Open <code>index.html</code> for a workspace overview: every site, run, product, report, preview, evidence link, template card, and pattern card. Markdown artifacts get generated <code>.html</code> reader pages; pattern demos (<code>demo/index.html</code>) are embedded in fixed live stages. The dashboard links readers and real demos; <code>.md</code> remains the source of truth. Rebuild it with:</p>
+<pre><code class="language-bash">python scripts/workspace.py dashboard --root .</code></pre>
+<p>It is generated from <code>index.json</code> + <code>library/index.json</code>; do not edit it by hand.</p>
+<h2>Rules</h2>
+<ul><li>Each run is self-contained: source, captures, work, analysis, product, and</li></ul>
+<p>evidence all live under <code>sites/&lt;site&gt;/runs/&lt;product-slug&gt;/</code>.</p>
+<ul><li>Raw source files in <code>source/original/</code> are immutable. Put transformations in</li></ul>
+<p><code>source/derived/</code> and record them in <code>source/manifest.json</code>.</p>
+<ul><li>Every browser capture gets a new <code>captures/&lt;YYYYMMDD-HHMMSS&gt;/</code> directory.</li></ul>
+<p>Never overwrite an earlier capture.</p>
+<ul><li><code>index.json</code> is the single source of truth for site/run status;</li></ul>
+<p><code>library/index.json</code> is the single source of truth for the library catalog.</p>
+<ul><li>Run status: initialized → captured → analyzed → designed → built → verified</li></ul>
+<p>→ archived.</p>
+<ul><li>Use kebab-case IDs. Site IDs name the reference site itself, not a page</li></ul>
+<p>suffix: use <code>victorialavine</code>, not <code>victorialavine-home</code>; put the page scope in <code>site.md</code>. Run IDs/directories: product name first, e.g. <code>fieldnote-coffee</code>; append <code>-2</code>, a date, or a variant only when needed. Timestamp, model, agent, variant, prompt, and original ID live in <code>run.md</code> and <code>index.json</code>.</p>
+<ul><li>If a decision only exists in chat, write it to the run&#x27;s <code>work/decisions.md</code></li></ul>
+<p>or <code>run.md</code>; otherwise it did not happen.</p>
+</main>
+</div>
+</body>
+</html>

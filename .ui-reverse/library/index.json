@@ -1,0 +1,48 @@
+{
+  "version": 3,
+  "updated_at": "2026-12-10T03:28:40+08:00",
+  "templates": [
+    {
+      "id": "fieldnote-coffee",
+      "title": "Template / Inspiration Library Card — Fieldnote Coffee",
+      "path": "library/templates/fieldnote-coffee.md"
+    },
+    {
+      "id": "fumo-atelier",
+      "title": "Template / Inspiration Library Card — FUMO",
+      "path": "library/templates/fumo-atelier.md"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "diagonal-object-conveyor",
+      "title": "Pattern Card — Diagonal Object Conveyor",
+      "path": "library/patterns/diagonal-object-conveyor/card.md"
+    },
+    {
+      "id": "draggable-tasting-tags",
+      "title": "Pattern Card — Draggable Tasting Tags",
+      "path": "library/patterns/draggable-tasting-tags/card.md"
+    },
+    {
+      "id": "marquee-ribbon",
+      "title": "Pattern Card — Marquee Ribbon",
+      "path": "library/patterns/marquee-ribbon/card.md"
+    },
+    {
+      "id": "paper-artifact-hover",
+      "title": "Pattern Card — Paper Artifact Hover",
+      "path": "library/patterns/paper-artifact-hover/card.md"
+    },
+    {
+      "id": "print-fan-footer",
+      "title": "Pattern Card — Print Fan Footer",
+      "path": "library/patterns/print-fan-footer/card.md"
+    },
+    {
+      "id": "scroll-spotlight-index",
+      "title": "Pattern Card — Scroll Spotlight Index",
+      "path": "library/patterns/scroll-spotlight-index/card.md"
+    }
+  ]
+}

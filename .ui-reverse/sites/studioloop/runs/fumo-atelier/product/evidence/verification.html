@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification — FUMO build — EVIDENCE / 验证证据</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../../../../dashboard/dashboard.css">
+</head>
+<body>
+<div class="reader-shell">
+<header class="reader-header">
+  <p class="dash-kicker">PREMIUM UI REVERSE / EVIDENCE / 验证证据</p>
+  <nav class="reader-nav" aria-label="阅读导航">
+    <a href="../../../../../../index.html">← 返回工作区首页</a>
+  </nav>
+  <p class="reader-source">源文件：<code>verification.md</code></p>
+</header>
+<main class="reader-content">
+<h1>Verification — FUMO build</h1>
+<ul><li>Run: <code>studioloop / fumo-atelier</code></li><li>Date: 2026-12-09</li><li>Build path: <code>product/build/</code></li><li>Served at <code>http://localhost:8123/</code> via <code>python -m http.server</code></li><li>Browser: Chromium via Playwright MCP</li><li>Desktop: 1440×900 · Mobile: 390×844</li></ul>
+<h2>Result summary</h2>
+<div class="md-table-wrap"><table><thead><tr>
+<th>Check</th><th>Result</th>
+</tr></thead><tbody>
+<tr><td>Console errors</td><td>0</td></tr>
+<tr><td>Console warnings</td><td>0</td></tr>
+<tr><td>Page-level horizontal overflow</td><td>None (scrollWidth 1425 at 1440; 390 at 390)</td></tr>
+<tr><td>Network failures</td><td>0; all local files and Google Fonts 200</td></tr>
+<tr><td>i18n keys</td><td>112 / 112 present in both EN and ZH</td></tr>
+<tr><td>Duplicate IDs</td><td>0</td></tr>
+<tr><td>Form invalid state</td><td>pass (<code>aria-invalid="true"</code>, error message)</td></tr>
+<tr><td>Form success state</td><td>pass (success message, input cleared)</td></tr>
+<tr><td>Mobile menu</td><td>pass (opens, focus moves to close, Tab trap, Esc closes, focus returns)</td></tr>
+<tr><td>Drag conveyor</td><td>pass (synthetic pointer drag changed offset; resumes auto)</td></tr>
+<tr><td>Fieldwork rail click</td><td>pass (label 04 → card 04, copy updates)</td></tr>
+<tr><td>Fieldwork mobile index</td><td>pass (active 06 reflects current card)</td></tr>
+<tr><td>Header hide/show + inversion</td><td>pass (scroll up shows header; section theme sets paper/ink)</td></tr>
+<tr><td>Reduced motion</td><td>pass (no auto conveyor, marquee static, fieldwork 6-card grid)</td></tr>
+</tbody></table></div>
+<h2>Evidence index</h2>
+<div class="md-table-wrap"><table><thead><tr>
+<th>File</th><th>State</th>
+</tr></thead><tbody>
+<tr><td><code>screenshots/desktop-01-hero-en.png</code></td><td>Hero, auto conveyor, English</td></tr>
+<tr><td><code>screenshots/desktop-02-cabinet-en.png</code></td><td>Cabinet spotlight, active 01</td></tr>
+<tr><td><code>screenshots/desktop-03-manifesto-en.png</code></td><td>Annotated manifesto + process</td></tr>
+<tr><td><code>screenshots/desktop-04-fieldwork-01-en.png</code></td><td>Fieldwork active 01</td></tr>
+<tr><td><code>screenshots/desktop-05-fieldwork-04-en.png</code></td><td>Fieldwork active 04 (click)</td></tr>
+<tr><td><code>screenshots/desktop-06-cta-en.png</code></td><td>CTA + newsletter, clean reveal</td></tr>
+<tr><td><code>screenshots/desktop-07-newsletter-success-en.png</code></td><td>Newsletter success</td></tr>
+<tr><td><code>screenshots/desktop-08-footer-en.png</code></td><td>Print fan footer, fixed reveal</td></tr>
+<tr><td><code>screenshots/desktop-09-hero-zh.png</code></td><td>Hero Chinese</td></tr>
+<tr><td><code>screenshots/desktop-10-reduced-fieldwork.png</code></td><td>Reduced motion static six-card grid</td></tr>
+<tr><td><code>screenshots/mobile-01-hero-zh.png</code></td><td>Mobile hero Chinese</td></tr>
+<tr><td><code>screenshots/mobile-02-cabinet-zh.png</code></td><td>Mobile cabinet, spotlight 02</td></tr>
+<tr><td><code>screenshots/mobile-03-manifesto-zh.png</code></td><td>Mobile manifesto + process</td></tr>
+<tr><td><code>screenshots/mobile-04-fieldwork-zh.png</code></td><td>Mobile fieldwork + 01–06 index</td></tr>
+<tr><td><code>screenshots/mobile-05-cta-zh.png</code></td><td>Mobile CTA</td></tr>
+<tr><td><code>screenshots/mobile-06-footer-zh.png</code></td><td>Mobile footer + scallop + 3 prints</td></tr>
+<tr><td><code>screenshots/mobile-07-menu-zh.png</code></td><td>Full-screen menu</td></tr>
+</tbody></table></div>
+<h2>Console / network</h2>
+<ul><li><code>console.txt</code>: <code>Total messages: 0 (Errors: 0, Warnings: 0)</code>.</li><li><code>network.txt</code>: all HTML, CSS, JS, favicon and Google Fonts requests returned 200. No image/video requests because the build is CSS/SVG only.</li></ul>
+<h2>Interaction notes</h2>
+<ul><li>The hero conveyor uses 4 duplicate sets (32 SVG objects) and cycles one set width; drag horizontally to stir. This avoids the empty phase a 2-set rail would have at loop wrap.</li><li>Fieldwork uses CSS sticky + scroll progress; the active project and rail highlight update on scroll; labels, mobile index, and prev/next map to scroll positions.</li><li>Header colour inversion is driven by <code>data-theme</code> sections; fixed footer is dark and is included.</li><li>Menu uses a focus trap and returns focus; body scroll locked.</li><li>Form validation is local; success is demonstrative.</li></ul>
+<h2>Reduced motion verification</h2>
+<p>Emulated <code>prefers-reduced-motion: reduce</code> at 1440×900:</p>
+<ul><li><code>.fw</code> height collapses to 960px (static grid); all six <code>.specimen</code> elements are <code>position: relative</code>, <code>opacity: 1</code>.</li><li>Conveyor transform stops; marquee animation off; CTA lines and scribble complete; dot field static.</li><li>Footer stays in flow on mobile; desktop fixed footer still reveals because it is layout, not motion.</li></ul>
+<h2>Known gaps</h2>
+<ul><li>Real touch hardware not tested; synthetic pointer events used.</li><li>Google Fonts network dependency; system fallbacks declared.</li><li>Fictional contact details and demo form; no backend.</li><li>No Safari/Firefox screenshot pass in this run.</li></ul>
+</main>
+</div>
+</body>
+</html>

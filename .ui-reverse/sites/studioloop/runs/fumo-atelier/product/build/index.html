@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FUMO — Scent is a place you can wear</title>
+  <meta name="description" content="FUMO is a small Lisbon olfactory atelier composing smoke, resin and salt into wearable places. Explore the Cabinet, Fieldwork and private scent sessions.">
+  <meta name="theme-color" content="#171a15">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="FUMO — Scent is a place you can wear">
+  <meta property="og:description" content="A Lisbon olfactory atelier: smoke, resin and salt, bottled slowly.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="tailwind.css">
+  <link rel="stylesheet" href="tokens.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=11">
+
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+  </script>
+  <script src="main.js?v=11" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 4v15M5 13l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <path d="M12 20V5M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 48 48">
+      <path d="M24 2c1.6 11.4 8.6 18.4 20 20-11.4 1.6-18.4 8.6-20 20-1.6-11.4-8.6-18.4-20-20 11.4-1.6 18.4-8.6 20-20Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="17" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M11 15.5h14M11 20.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="17" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path d="m12.5 12.5 11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-bottle" viewBox="0 0 120 240">
+      <rect x="38" y="8" width="44" height="22" rx="5" fill="currentColor" opacity=".92"/>
+      <rect x="44" y="29" width="32" height="16" rx="3" fill="currentColor" opacity=".55"/>
+      <path d="M30 45h60c5 0 9 4 9 9v160c0 9-7 16-16 16H37c-9 0-16-7-16-16V54c0-5 4-9 9-9Z" fill="var(--paper)" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M30 86h60v112c0 6-5 11-11 11H41c-6 0-11-5-11-11V86Z" fill="var(--liquid, var(--bottle-smoke))" opacity=".9"/>
+      <rect x="38" y="104" width="44" height="66" rx="2" fill="var(--paper)" opacity=".94"/>
+      <text x="60" y="122" text-anchor="middle" font-size="9" font-family="IBM Plex Mono, monospace" letter-spacing="1.4" fill="currentColor">FUMO</text>
+      <text x="60" y="142" text-anchor="middle" font-size="7.5" font-family="Instrument Serif, serif" fill="currentColor">smoke, salt</text>
+      <text x="60" y="152" text-anchor="middle" font-size="7.5" font-family="Instrument Serif, serif" fill="currentColor">&amp; skin</text>
+      <text x="60" y="166" text-anchor="middle" font-size="5.5" font-family="IBM Plex Mono, monospace" letter-spacing=".8" fill="currentColor">ED. 04</text>
+    </symbol>
+  </svg>
+
+  <header class="site-header is-inverted" data-header>
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="FUMO — home">
+        <svg class="brand-loop" viewBox="0 0 46 30" aria-hidden="true">
+          <path d="M6 22c-3-7 4-15 11-12 6 2.5 2 11 8 12 6 1 8-8 4-12-3-3-8-2-10 2-2 5 2 10 8 10 7 0 10-8 7-13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-word">FUMO</span>
+        <span class="brand-sup">°</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#cabinet" data-i18n="nav.cabinet">Cabinet</a>
+        <a href="#fieldwork" data-i18n="nav.fieldwork">Fieldwork</a>
+        <a href="#atelier" data-i18n="nav.atelier">Atelier</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language">
+          <span data-lang-en>EN</span><span class="lang-sep">/</span><span data-lang-zh>中</span>
+        </button>
+        <a class="btn btn--small btn--header" href="mailto:studio@fumo.example?subject=Private%20scent%20session" data-i18n="cta.bookShort">Book a session</a>
+        <button class="menu-toggle" type="button" data-menu-open aria-label="Open menu" aria-controls="menu" aria-expanded="false">
+          <svg aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-labelledby="menu-title" hidden>
+    <div class="menu-head">
+      <span class="menu-eyebrow" data-i18n="menu.label">[ MENU ]</span>
+      <button class="menu-close" type="button" data-menu-close aria-label="Close menu">
+        <svg aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <nav class="menu-nav" aria-label="Mobile">
+      <a href="#cabinet"><span class="menu-num">01</span><span data-i18n="nav.cabinet">Cabinet</span></a>
+      <a href="#fieldwork" class="menu-serif"><span class="menu-num">02</span><span data-i18n="nav.fieldwork">Fieldwork</span></a>
+      <a href="#atelier"><span class="menu-num">03</span><span data-i18n="nav.atelier">Atelier</span></a>
+      <a href="#contact" class="menu-serif"><span class="menu-num">04</span><span data-i18n="nav.contact">Contact</span></a>
+    </nav>
+    <div class="menu-foot">
+      <a href="mailto:studio@fumo.example">studio@fumo.example</a>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language">
+        <span data-lang-en>EN</span><span class="lang-sep">/</span><span data-lang-zh>中</span>
+      </button>
+      <p id="menu-title" class="sr-only">FUMO menu</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" data-theme="dark">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-meta">
+        <p data-i18n="hero.metaLeft">Olfactory atelier — Lisbon</p>
+        <p data-i18n="hero.metaCenter">[ from Lisbon to everywhere ]</p>
+        <p>2026</p>
+      </div>
+
+      <div class="hero-conveyor" data-conveyor aria-label="An interactive still life of FUMO objects. Drag to stir.">
+        <div class="conveyor-track" data-conveyor-track>
+          <div class="scent-object" style="--i:0; --liquid: var(--bottle-smoke);">
+            <svg viewBox="0 0 200 340" aria-hidden="true">
+              <defs>
+                <linearGradient id="glass1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e9e4d4" stop-opacity=".55"/>
+                  <stop offset=".45" stop-color="#4e5344" stop-opacity=".2"/>
+                  <stop offset="1" stop-color="#161b14" stop-opacity=".85"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="102" cy="326" rx="72" ry="12" fill="#090b08" opacity=".35"/>
+              <rect x="66" y="22" width="68" height="34" rx="7" fill="#2b2f22"/>
+              <rect x="74" y="56" width="52" height="22" rx="4" fill="#4a4e3b"/>
+              <path d="M52 78h96c8 0 14 6 14 14v215c0 12-9 21-21 21H59c-12 0-21-9-21-21V92c0-8 6-14 14-14Z" fill="url(#glass1)" stroke="#0e120c" stroke-width="2"/>
+              <path d="M52 118h96v181c0 8-6 14-14 14H66c-8 0-14-6-14-14V118Z" fill="#394030" opacity=".9"/>
+              <rect x="66" y="146" width="68" height="88" rx="2" fill="#efe9d7"/>
+              <text x="100" y="169" text-anchor="middle" font-size="13" font-family="Archivo, sans-serif" font-weight="700" letter-spacing="3" fill="#1a1c16">FUMO</text>
+              <text x="100" y="194" text-anchor="middle" font-size="12" font-family="Instrument Serif, serif" fill="#1a1c16">smoke, salt</text>
+              <text x="100" y="208" text-anchor="middle" font-size="12" font-family="Instrument Serif, serif" fill="#1a1c16">&amp; skin</text>
+              <text x="100" y="224" text-anchor="middle" font-size="7" font-family="IBM Plex Mono, monospace" letter-spacing="1.6" fill="#1a1c16">ED. 04 / 50 ML</text>
+              <path d="M61 96v210" stroke="#f3efe2" stroke-opacity=".28" stroke-width="3"/>
+            </svg>
+          </div>
+
+          <div class="scent-object" style="--i:1; --liquid: var(--bottle-salt);">
+            <svg viewBox="0 0 220 290" aria-hidden="true">
+              <defs>
+                <linearGradient id="p2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f6f1e1"/>
+                  <stop offset="1" stop-color="#ded5c0"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="112" cy="276" rx="82" ry="9" fill="#090b08" opacity=".32"/>
+              <g transform="rotate(-3 112 150)">
+                <rect x="18" y="20" width="184" height="252" rx="4" fill="url(#p2)" stroke="#2a2c22" stroke-width="1"/>
+                <ellipse cx="74" cy="118" rx="46" ry="58" fill="#c9cf9e" opacity=".62"/>
+                <ellipse cx="74" cy="118" rx="33" ry="42" fill="#aab36a" opacity=".44"/>
+                <ellipse cx="74" cy="118" rx="20" ry="26" fill="#7f8b44" opacity=".38"/>
+                <path d="M22 188h176" stroke="#2a2c22" stroke-opacity=".28"/>
+                <text x="34" y="48" font-size="11" font-family="IBM Plex Mono, monospace" letter-spacing="1.8" fill="#1a1c16">FUMO / TEST BLOTTER</text>
+                <text x="34" y="78" font-size="26" font-family="Instrument Serif, serif" fill="#1a1c16">No. 04</text>
+                <text x="34" y="214" font-size="8.5" font-family="IBM Plex Mono, monospace" letter-spacing="1.2" fill="#1a1c16">CISTUS · SEA SALT · IRIS · MUSK</text>
+                <text x="34" y="234" font-size="8.5" font-family="IBM Plex Mono, monospace" letter-spacing="1.2" fill="#1a1c16">FORMULA F-011 / 12.09.2026</text>
+                <path d="M132 44c22 10 32 26 25 41-6 12-25 8-24 21 1 11 18 13 22 25" fill="none" stroke="#7f8b44" stroke-width="1.2" opacity=".6"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="scent-object" style="--i:2;">
+            <svg viewBox="0 0 250 240" aria-hidden="true">
+              <defs>
+                <linearGradient id="resin" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e8a35a"/>
+                  <stop offset=".4" stop-color="#a9581f"/>
+                  <stop offset="1" stop-color="#57250e"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="128" cy="216" rx="86" ry="14" fill="#090b08" opacity=".33"/>
+              <path d="M54 148c-10-28 3-62 29-77 23-13 62-15 87 12 23 25 27 63 6 88-19 23-54 33-83 22-22-8-32-24-39-45Z" fill="url(#resin)" stroke="#3b1b0b" stroke-width="1.4"/>
+              <path d="M80 112c12-18 36-28 57-23 16 4 27 15 30 29" fill="none" stroke="#ffd29a" stroke-opacity=".55" stroke-width="3"/>
+              <path d="M162 126c12 24 7 48-12 61" fill="none" stroke="#4a1d0a" stroke-opacity=".55" stroke-width="1.4"/>
+              <g transform="rotate(11 168 172)">
+                <path d="M146 162h49v26h-49z" fill="#efe8d4" stroke="#2a2c22" stroke-width=".8"/>
+                <text x="152" y="177" font-size="7" font-family="IBM Plex Mono, monospace" letter-spacing="1" fill="#1a1c16">CISTUS</text>
+                <text x="152" y="185" font-size="6" font-family="IBM Plex Mono, monospace" fill="#1a1c16">ALGARVE / 2025</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="scent-object" style="--i:3;">
+            <svg viewBox="0 0 240 270" aria-hidden="true">
+              <ellipse cx="124" cy="250" rx="82" ry="11" fill="#090b08" opacity=".34"/>
+              <path d="M58 78h122v144H58z" fill="#d6f05a" stroke="#1a1c16" stroke-width="1.4"/>
+              <path d="M58 78h122v26H58z" fill="#1a1c16"/>
+              <text x="72" y="97" font-size="10" font-family="IBM Plex Mono, monospace" letter-spacing="2.4" fill="#d6f05a">FUMO MATCHES</text>
+              <text x="72" y="139" font-size="19" font-family="Instrument Serif, serif" fill="#1a1c16">Safety matches</text>
+              <text x="72" y="159" font-size="19" font-family="Instrument Serif, serif" font-style="italic" fill="#1a1c16">for slow rooms</text>
+              <text x="72" y="194" font-size="7.5" font-family="IBM Plex Mono, monospace" letter-spacing="1.4" fill="#1a1c16">LISBOA · 48 STICKS</text>
+              <path d="M154 62c8-10 18-18 29-23" stroke="#6f5134" stroke-width="4" stroke-linecap="round"/>
+              <path d="M183 39c8-3 15-1 18 5-7 3-15 2-18-5Z" fill="#b65a2a"/>
+              <path d="M58 222h122v22H58z" fill="#1a1c16" opacity=".18"/>
+            </svg>
+          </div>
+
+          <div class="scent-object" style="--i:4;">
+            <svg viewBox="0 0 260 220" aria-hidden="true">
+              <ellipse cx="132" cy="200" rx="94" ry="12" fill="#090b08" opacity=".3"/>
+              <path d="M32 64c22-25 61-36 96-24 31 10 55 36 58 66-26 23-64 31-99 22-33-8-56-33-55-64Z" fill="#e7dfca"/>
+              <path d="M42 94c28 20 62 27 96 19 19-5 36-13 50-25" fill="none" stroke="#1a1c16" stroke-opacity=".2" stroke-width="1.4"/>
+              <path d="M55 112c24 14 54 19 81 13 17-4 32-10 44-19" fill="none" stroke="#1a1c16" stroke-opacity=".14" stroke-width="1.2"/>
+              <path d="M30 64c20 20 44 33 68 40" fill="none" stroke="#fffdf4" stroke-opacity=".55" stroke-width="3"/>
+              <g transform="rotate(-14 198 54)">
+                <rect x="178" y="30" width="42" height="26" rx="2" fill="#1a1c16"/>
+                <text x="185" y="47" font-size="7" font-family="IBM Plex Mono, monospace" letter-spacing="1" fill="#f2eee2">LINEN</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="scent-object" style="--i:5;">
+            <svg viewBox="0 0 240 300" aria-hidden="true">
+              <defs>
+                <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e8cc8e"/>
+                  <stop offset=".45" stop-color="#b3863b"/>
+                  <stop offset="1" stop-color="#6d4b1b"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="122" cy="278" rx="80" ry="11" fill="#090b08" opacity=".3"/>
+              <path d="M74 52h92l44 104H30L74 52Z" fill="url(#brass)" stroke="#4d3513" stroke-width="1.2"/>
+              <ellipse cx="120" cy="52" rx="46" ry="14" fill="#d8b76e" stroke="#6d4b1b" stroke-width="1.2"/>
+              <path d="M109 156h22v42h-22z" fill="#a77a34"/>
+              <path d="M90 198h60c0 18-13 31-30 31s-30-13-30-31Z" fill="#8f6426"/>
+              <path d="M122 240c0 22 3 34 8 44" fill="none" stroke="#d6f05a" stroke-width="2" stroke-linecap="round"/>
+              <path d="M130 284c5 0 7-4 4-7" fill="none" stroke="#d6f05a" stroke-width="2" stroke-linecap="round"/>
+              <text x="120" y="100" text-anchor="middle" font-size="8" font-family="IBM Plex Mono, monospace" letter-spacing="1.4" fill="#2b210f">FUMO / ATELIER</text>
+              <text x="120" y="118" text-anchor="middle" font-size="7" font-family="IBM Plex Mono, monospace" letter-spacing="1" fill="#2b210f">BRASS FUNNEL No. 3</text>
+            </svg>
+          </div>
+
+          <div class="scent-object" style="--i:6;">
+            <svg viewBox="0 0 240 220" aria-hidden="true">
+              <ellipse cx="120" cy="202" rx="80" ry="11" fill="#090b08" opacity=".32"/>
+              <circle cx="120" cy="104" r="82" fill="#2a2d21" stroke="#10130f" stroke-width="2"/>
+              <circle cx="120" cy="104" r="72" fill="none" stroke="#f2eee2" stroke-opacity=".2"/>
+              <circle cx="120" cy="104" r="59" fill="#d6f05a"/>
+              <text x="120" y="92" text-anchor="middle" font-size="20" font-family="Archivo, sans-serif" font-weight="700" letter-spacing="3" fill="#1a1c16">FUMO</text>
+              <text x="120" y="110" text-anchor="middle" font-size="11" font-family="Instrument Serif, serif" font-style="italic" fill="#1a1c16">salt salve</text>
+              <text x="120" y="128" text-anchor="middle" font-size="6.5" font-family="IBM Plex Mono, monospace" letter-spacing="1.4" fill="#1a1c16">30 ML / LISBOA</text>
+              <path d="M54 188c20-24 44-36 66-36s46 12 66 36" fill="none" stroke="#f2eee2" stroke-opacity=".2"/>
+            </svg>
+          </div>
+
+          <div class="scent-object" style="--i:7;">
+            <svg viewBox="0 0 250 210" aria-hidden="true">
+              <ellipse cx="128" cy="194" rx="88" ry="10" fill="#090b08" opacity=".3"/>
+              <g transform="rotate(2 125 100)">
+                <rect x="30" y="22" width="190" height="158" rx="2" fill="#eee8d8" stroke="#2b2d23" stroke-width="1"/>
+                <path d="M30 128h190" stroke="#2b2d23" stroke-opacity=".22"/>
+                <path d="M46 128c14-22 28-33 43-33 17 0 27 15 44 15 18 0 26-20 45-20 15 0 25 9 42 38" fill="none" stroke="#52553f" stroke-opacity=".32" stroke-width="1.4"/>
+                <text x="46" y="50" font-size="8" font-family="IBM Plex Mono, monospace" letter-spacing="1.8" fill="#1a1c16">A PLACE YOU CAN WEAR</text>
+                <text x="46" y="82" font-size="30" font-family="Instrument Serif, serif" font-style="italic" fill="#1a1c16">Scent is a place</text>
+                <text x="46" y="110" font-size="30" font-family="Instrument Serif, serif" font-style="italic" fill="#1a1c16">you can wear.</text>
+                <text x="46" y="156" font-size="7.5" font-family="IBM Plex Mono, monospace" letter-spacing="1.3" fill="#1a1c16">FUMO — POSTCARD 01 / LISBON</text>
+                <rect x="172" y="36" width="28" height="34" fill="#d6f05a"/>
+                <path d="M177 43l8 8m0-8-8 8" stroke="#1a1c16" stroke-width="1"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-ring" aria-hidden="true">
+        <svg viewBox="0 0 900 700">
+          <path class="hero-ring-line" pathLength="1" d="M122 430C22 298 232 96 400 210c112 76 66 250-74 276-146 28-230-122-118-214 118-97 360-92 464 42 90 116 26 256-112 268-124 11-214-82-136-172 88-102 320-64 382 64" />
+          <path class="hero-ring-line hero-ring-line--thin" pathLength="1" d="M158 470C60 340 260 150 405 268c94 76 54 208-66 232-122 24-192-86-102-168 91-83 284-78 376 30 74 88 20 200-90 214" />
+        </svg>
+      </div>
+
+      <p class="hero-side hero-side--left" data-i18n="hero.sideLeft">[ FUMO — ED. 04 ]</p>
+      <p class="hero-side hero-side--right" data-i18n="hero.sideRight">smoke, salt &amp; skin</p>
+
+      <div class="hero-copy">
+        <p class="hero-kicker" data-i18n="hero.kicker">[ EAU DE PARFUM / EXTRAIT — LISBON ]</p>
+        <h1 class="hero-title">
+          <span class="line"><span data-i18n="hero.title1">Scent is a place</span></span>
+          <span class="line"><span><em data-i18n="hero.title2">you can wear.</em></span></span>
+        </h1>
+        <p class="hero-sub" data-i18n="hero.sub">Scents composed from smoke, resin and salt. Bottled slowly, by hand, above the Tagus.</p>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn--accent" href="#cabinet"><span data-i18n="hero.explore">Explore the Cabinet</span><svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+        <a class="link-arrow" href="mailto:studio@fumo.example?subject=Private%20scent%20session" data-i18n="hero.book">Book a private session</a>
+      </div>
+      <p class="hero-drag" data-i18n="hero.drag">( drag to stir )</p>
+    </section>
+
+    <!-- CABINET -->
+    <section class="cabinet" id="cabinet" data-theme="dark">
+      <div class="shell">
+        <div class="sec-head sec-head--dark">
+          <p class="meta" data-i18n="cabinet.label">[ THE CABINET — 05 DIRECTIONS ]</p>
+          <p class="sec-index">( 01 )</p>
+        </div>
+        <div class="cabinet-intro">
+          <h2 class="cabinet-heading" data-i18n="cabinet.heading">Five directions.<br><em>Choose a weather.</em></h2>
+          <p class="cabinet-lead" data-i18n="cabinet.lead">Five directions. Each one a place to live in for a while.</p>
+        </div>
+
+        <div class="cabinet-list" data-spotlight>
+          <article class="cabinet-row r1" data-cabinet-row data-index="0">
+            <span class="cabinet-num">(01)</span>
+            <div class="cabinet-main">
+              <h3 class="cabinet-title" data-i18n-html="cab.row1.name">Wearable <em>Smoke</em></h3>
+              <div class="cabinet-detail">
+                <p data-i18n="cab.row1.notes">frankincense / black tea / worn leather</p>
+                <p data-i18n="cab.row1.spec">Eau de parfum · 50 ml</p>
+                <p class="cabinet-price">€140 <span class="status" data-i18n="cab.instock">in stock</span></p>
+                <a class="cabinet-enquire" href="mailto:studio@fumo.example?subject=Enquiry%20—%20Wearable%20Smoke"><span data-i18n="cab.enquire">Enquire</span> ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="cabinet-row r2" data-cabinet-row data-index="1">
+            <span class="cabinet-num">(02)</span>
+            <div class="cabinet-main">
+              <h3 class="cabinet-title" data-i18n-html="cab.row2.name">Resin &amp; <em>Skin</em></h3>
+              <div class="cabinet-detail">
+                <p data-i18n="cab.row2.notes">labdanum / orris / warm musk</p>
+                <p data-i18n="cab.row2.spec">Extrait · 30 ml</p>
+                <p class="cabinet-price">€185 <span class="status" data-i18n="cab.lowstock">low stock</span></p>
+                <a class="cabinet-enquire" href="mailto:studio@fumo.example?subject=Enquiry%20—%20Resin%20%26%20Skin"><span data-i18n="cab.enquire">Enquire</span> ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="cabinet-row r3" data-cabinet-row data-index="2">
+            <span class="cabinet-num">(03)</span>
+            <div class="cabinet-main">
+              <h3 class="cabinet-title" data-i18n-html="cab.row3.name">Green &amp; <em>Bitter</em></h3>
+              <div class="cabinet-detail">
+                <p data-i18n="cab.row3.notes">fig leaf / petitgrain / angelica</p>
+                <p data-i18n="cab.row3.spec">Eau de parfum · 50 ml</p>
+                <p class="cabinet-price">€140 <span class="status" data-i18n="cab.instock">in stock</span></p>
+                <a class="cabinet-enquire" href="mailto:studio@fumo.example?subject=Enquiry%20—%20Green%20%26%20Bitter"><span data-i18n="cab.enquire">Enquire</span> ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="cabinet-row r4" data-cabinet-row data-index="3">
+            <span class="cabinet-num">(04)</span>
+            <div class="cabinet-main">
+              <h3 class="cabinet-title" data-i18n-html="cab.row4.name">Rooms &amp; <em>Rituals</em></h3>
+              <div class="cabinet-detail">
+                <p data-i18n="cab.row4.notes">cedar / incense / salt air</p>
+                <p data-i18n="cab.row4.spec">Home scent · 200 ml</p>
+                <p class="cabinet-price">€95 <span class="status" data-i18n="cab.instock">in stock</span></p>
+                <a class="cabinet-enquire" href="mailto:studio@fumo.example?subject=Enquiry%20—%20Rooms%20%26%20Rituals"><span data-i18n="cab.enquire">Enquire</span> ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="cabinet-row r5" data-cabinet-row data-index="4">
+            <span class="cabinet-num">(05)</span>
+            <div class="cabinet-main">
+              <h3 class="cabinet-title" data-i18n-html="cab.row5.name"><em>Bespoke</em></h3>
+              <div class="cabinet-detail">
+                <p data-i18n="cab.row5.notes">a scent composed with you</p>
+                <p data-i18n="cab.row5.spec">By appointment</p>
+                <p class="cabinet-price" data-i18n="cab.row5.price">from €1,200 <span class="status" data-i18n="cab.waitlist">waitlist</span></p>
+                <a class="cabinet-enquire" href="mailto:studio@fumo.example?subject=Enquiry%20—%20Bespoke"><span data-i18n="cab.enquire">Enquire</span> ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="cabinet-help"><span data-i18n="cabinet.help">Not sure where to begin?</span> <a class="link-arrow" href="mailto:studio@fumo.example?subject=20-minute%20scent%20consultation" data-i18n="cabinet.helpLink">Book a 20-minute scent consultation</a>.</p>
+      </div>
+    </section>
+
+    <!-- ATELIER -->
+    <section class="atelier" id="atelier" data-theme="light">
+      <div class="shell">
+        <div class="sec-head">
+          <p class="meta" data-i18n="atelier.label">[ THE ATELIER ]</p>
+          <p class="sec-index">( 02 )</p>
+        </div>
+        <h2 class="sr-only">The atelier — making air remember</h2>
+
+        <div class="manifesto-stage reveal" data-dot-stage>
+          <svg class="dotfield" viewBox="0 0 1000 620" aria-hidden="true">
+            <g class="dot" style="--i:0"><circle cx="88" cy="94" r="10"/></g>
+            <g class="dot" style="--i:1"><circle cx="144" cy="128" r="7"/></g>
+            <g class="dot" style="--i:2"><circle cx="67" cy="264" r="8"/></g>
+            <g class="dot" style="--i:3"><circle cx="134" cy="420" r="11"/></g>
+            <g class="dot" style="--i:4"><circle cx="238" cy="506" r="8"/></g>
+            <g class="dot" style="--i:5"><circle cx="368" cy="92" r="9"/></g>
+            <g class="dot" style="--i:6"><circle cx="436" cy="60" r="6"/></g>
+            <g class="dot" style="--i:7"><circle cx="512" cy="140" r="8"/></g>
+            <g class="dot" style="--i:8"><circle cx="606" cy="86" r="10"/></g>
+            <g class="dot" style="--i:9"><circle cx="688" cy="150" r="7"/></g>
+            <g class="dot" style="--i:10"><circle cx="792" cy="108" r="9"/></g>
+            <g class="dot" style="--i:11"><circle cx="886" cy="206" r="8"/></g>
+            <g class="dot" style="--i:12"><circle cx="932" cy="342" r="11"/></g>
+            <g class="dot" style="--i:13"><circle cx="854" cy="458" r="7"/></g>
+            <g class="dot" style="--i:14"><circle cx="732" cy="520" r="9"/></g>
+            <g class="dot" style="--i:15"><circle cx="598" cy="472" r="6"/></g>
+            <g class="dot" style="--i:16"><circle cx="452" cy="534" r="8"/></g>
+            <g class="dot" style="--i:17"><circle cx="314" cy="460" r="7"/></g>
+            <g class="dot" style="--i:18"><circle cx="214" cy="344" r="6"/></g>
+            <g class="dot" style="--i:19"><circle cx="548" cy="318" r="6"/></g>
+            <g class="dot" style="--i:20"><circle cx="764" cy="338" r="5"/></g>
+          </svg>
+
+          <p class="manifesto">
+            <span class="mf-strong" data-i18n="atelier.statement1">A small atelier with one obsession: making air remember.</span>
+            <span class="mf-muted" data-i18n="atelier.statement2">We work with smoke, resin and salt — materials that behave like weather. Every formula is composed slowly, by nose and by hand, in a room above the Tagus.</span>
+          </p>
+
+          <p class="margin-note mn1">[ <span data-i18n="atelier.note1">nose: Inês Vaz</span> ]</p>
+          <p class="margin-note mn2">est. 2019 · Lisbon</p>
+          <p class="margin-note mn3">( <span data-i18n="atelier.note3">small batches</span> )</p>
+          <p class="margin-note mn4">( <span data-i18n="atelier.note4">formulas archived by hand</span> )</p>
+        </div>
+
+        <div class="process reveal">
+          <div class="process-step">
+            <span class="process-num">01</span>
+            <h3 data-i18n="process.1.title">Source</h3>
+            <p data-i18n="process.1.text">Each material is traced to a grower, a co-op or a shore. We buy small, and we buy the same lots twice.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-num">02</span>
+            <h3 data-i18n="process.2.title">Macerate</h3>
+            <p data-i18n="process.2.text">Six weeks in the dark. No heat, no shortcuts — just alcohol, resin and time doing their slow work.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-num">03</span>
+            <h3 data-i18n="process.3.title">Bottle</h3>
+            <p data-i18n="process.3.text">Filtered by hand, filled in batches of 42, labelled and stamped at the same table where the formulas begin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIELDWORK -->
+    <section class="fieldwork" id="fieldwork" data-theme="light">
+      <div class="shell fw-intro">
+        <div class="sec-head">
+          <p class="meta" data-i18n="fieldwork.label">[ FIELDWORK — SCENT COMMISSIONS ]</p>
+          <p class="sec-index">( 03 )</p>
+        </div>
+        <h2 class="fw-heading">Places,<br><em data-i18n="fieldwork.headingEm">bottled.</em></h2>
+        <p class="fw-lead" data-i18n="fieldwork.lead">Six rooms, six weathers. Each formula begins with a place and a question: what should this air remember?</p>
+      </div>
+
+      <div class="fw" data-fw>
+        <div class="fw-sticky" data-fw-sticky>
+          <div class="fw-stage" data-fw-stage>
+            <!-- 01 -->
+            <article class="specimen spec--1" data-specimen data-index="0"
+                     data-title-key="fw1.title" data-client-key="fw1.client" data-year="2025"
+                     data-brief-key="fw1.brief" data-notes-key="fw1.notes" data-outcome-key="fw1.outcome">
+              <div class="specimen-paper">
+                <header class="specimen-head"><span>FUMO — FIELD NOTE 01</span><span>SINTRA · 2025</span></header>
+                <div class="specimen-art">
+                  <span class="specimen-wash"></span>
+                  <span class="specimen-rings"></span>
+                  <svg class="vial" viewBox="0 0 140 260" aria-hidden="true">
+                    <ellipse cx="70" cy="248" rx="38" ry="6" fill="#000" opacity=".16"/>
+                    <rect x="54" y="16" width="32" height="18" rx="3" fill="#2b2d22"/>
+                    <path d="M46 34h48c5 0 9 4 9 9v184c0 8-7 15-15 15H52c-8 0-15-7-15-15V43c0-5 4-9 9-9Z" fill="#f7f1df" fill-opacity=".5" stroke="#1a1c16" stroke-width="1.6"/>
+                    <path d="M46 74h48v146c0 5-4 9-9 9H55c-5 0-9-4-9-9V74Z" fill="var(--liquid)" opacity=".82"/>
+                    <rect x="53" y="96" width="34" height="52" fill="#f2eee2" opacity=".9"/>
+                    <text x="70" y="112" text-anchor="middle" font-size="8" font-family="IBM Plex Mono, monospace" letter-spacing="1" fill="#1a1c16">FUMO</text>
+                    <text x="70" y="126" text-anchor="middle" font-size="7" font-family="Instrument Serif, serif" fill="#1a1c16">field</text>
+                    <text x="70" y="136" text-anchor="middle" font-size="7" font-family="Instrument Serif, serif" fill="#1a1c16">edition</text>
+                  </svg>
+                  <span class="specimen-stamp">FUMO<br>LISBOA</span>
+                  <span class="specimen-tape"></span>
+                </div>
+                <div class="specimen-copy">
+                  <p class="specimen-type" data-i18n="fw1.type">PRIVATE HOUSE · SCENT IDENTITY</p>
+                  <h3 class="specimen-title" data-i18n="fw1.title">Casa da Pedra</h3>
+                  <p class="specimen-brief" data-i18n="fw1.brief">A house that smells of cold stone and warm resin.</p>
+                  <p class="specimen-notes" data-i18n="fw1.notes">CISTUS / FIG WOOD / WET LIMESTONE</p>
+                  <footer class="specimen-foot"><span>FORMULA F-011</span><span>42 BOTTLES</span></footer>
+                </div>
+              </div>
+            </article>
+            <!-- 02 -->
+            <article class="specimen spec--2" data-specimen data-index="1"
+                     data-title-key="fw2.title" data-client-key="fw2.client" data-year="2024"
+                     data-brief-key="fw2.brief" data-notes-key="fw2.notes" data-outcome-key="fw2.outcome">
+              <div class="specimen-paper">
+                <header class="specimen-head"><span>FUMO — FIELD NOTE 02</span><span>LISBOA · 2024</span></header>
+                <div class="specimen-art">
+                  <span class="specimen-wash"></span>
+                  <span class="specimen-rings"></span>
+                  <svg class="vial" viewBox="0 0 140 260" aria-hidden="true">
+                    <ellipse cx="70" cy="248" rx="38" ry="6" fill="#000" opacity=".16"/>
+                    <rect x="54" y="16" width="32" height="18" rx="3" fill="#3a403c"/>
+                    <path d="M46 34h48c5 0 9 4 9 9v184c0 8-7 15-15 15H52c-8 0-15-7-15-15V43c0-5 4-9 9-9Z" fill="#f7f1df" fill-opacity=".5" stroke="#1a1c16" stroke-width="1.6"/>
+                    <path d="M46 74h48v146c0 5-4 9-9 9H55c-5 0-9-4-9-9V74Z" fill="var(--liquid)" opacity=".82"/>
+                    <rect x="53" y="96" width="34" height="52" fill="#f2eee2" opacity=".9"/>
+                    <text x="70" y="112" text-anchor="middle" font-size="8" font-family="IBM Plex Mono, monospace" letter-spacing="1" fill="#1a1c16">FUMO</text>
+                    <text x="70" y="126" text-anchor="middle" font-size="7" font-family="Instrument Serif, serif" fill="#1a1c16">field</text>
+                    <text x="70" y="136" text-anchor="middle" font-size="7" font-family="Instrument Serif, serif" fill="#1a1c16">edition</text>
+                  </svg>
+                  <span class="specimen-stamp">SAL<br>LISBOA</span>
+                  <span class="specimen-tape"></span>
+                </div>
+                <div class="specimen-copy">
+                  <p class="specimen-type" data-i18n="fw2.type">MUSEUM · AMBIENT SCENT</p>
+                  <h3 class="specimen-title" data-i18n="fw2.title">Museu do Sal</h3>
+                  <p class="specimen-brief" data-i18n="fw2.brief">Salt air, paper, and a mineral hush.</p>
+                  <p class="specimen-notes" data-i18n="fw2.notes">SEA SALT / IMMORTELLE / GRAPHITE</p>
+                  <footer class="specimen-foot"><span>FORMULA F-009</span><span>70 DIFFUSERS</span></footer>
+                </div>
+              </div>
+            </article>
+            <!-- 03 -->
+            <article class="specimen spec--3" data-specimen data-index="2"
+                     data-title-key="fw3.title" data-client-key="fw3.client" data-year="2024"
+                     data-brief-key="fw3.brief" data-notes-key="fw3.notes" data-outcome-key="fw3.outcome">
+              <div class="specimen-paper">
+                <header class="specimen-head"><span>FUMO — FIELD NOTE 03</span><span>PARIS · 2024</span></header>
+                <div class="specimen-art">
+                  <span class="specimen-wash"></span>
+                  <span class="specimen-rings"></span>
+                  <svg class="vial" viewBox="0 0 140 260" aria-hidden="true">
+                    <ellipse cx="70" cy="248" rx="38" ry="6" fill="#000" opacity=".16"/>
+                    <rect x="54" y="16" width="32" height="18" rx="3" fill="#26251f"/>
+                    <path d="M46 34h48c5 0 9 4 9 9v184c0 8-7 15-15 15H52c-8 0-15-7-15-15V43c0-5 4-9 9-9Z" fill="#f7f1df" fill-opacity=".5" stroke="#1a1c16" stroke-width="1.6"/>
+                    <path d="M46 74h48v146c0 5-4 9-9 9H55c-5 0-9-4-9-9V74Z" fill="var(--liquid)" opacity=".82"/>
+                    <rect x="53" y="96" width="34" height="52" fill="#f2eee2" opacity=".9"/>
+                    <text x="70" y="112" text-anchor="middle" font-size="8" font-family="IBM Plex Mono, monospace" letter-spacing="1" fill="#1a1c16">FUMO</text>
+                    <text x="70" y="126" text-anchor="middle" font-size="7" font-family="Instrument Serif, serif" fill="#1a1c16">field</text>
+                    <text x="70" y="136" text-anchor="middle" font-size="7" font-family="Instrument Serif, serif" fill="#1a1c16">edition</text>
+                  </svg>
+                  <span class="specimen-stamp">04<br>PARIS</span>
+                  <span class="specimen-tape"></span>
+                </div>
+                <div class="specimen-copy">
+                  <p class="specimen-type" data-i18n="fw3.type">FASHION STUDIO · SIGNATURE SCENT</p>
+                  <h3 class="specimen-title" data-i18n="fw3.title">Atelier No. 4</h3>
+                  <p class="specimen-brief" data-i18n="fw3.brief">Smoke on silk, a trace of iris.</p>
+                  <p class="specimen-notes" data-i18n="fw3.notes">IRIS ROOT / INCENSE / SILK MUSK</p>
+                  <footer class="specimen-foot"><span>FORMULA F-014</span><span>28 BOTTLES</span></footer>
+                </div>
+              </div>
+            </article>
+            <!-- 04 -->
+            <article class="specimen spec--4" data-specimen data-index="3"
+                     data-title-key="fw4.title" data-client-key="fw4.client" data-year="2023"
+                     data-brief-key="fw4.brief" data-notes-key="fw4.notes" data-outcome-key="fw4.outcome">
+              <div class="specimen-paper">
+                <header class="specimen-head"><span>FUMO — FIELD NOTE 04</span><span>DOURO · 2023</span></header>
+                <div class="specimen-art">
+                  <span class="specimen-wash"></span>
+                  <span class="specimen-rings"></span>
+                  <svg class="vial" viewBox="0 0 140 260" aria-hidden="true">
+                    <ellipse cx="70" cy="248" rx="38" ry="6" fill="#000" opacity=".16"/>
+                    <rect x="54" y="16" width="32" height="18" rx="3" fill="#2b241c"/>
+                    <path d="M46 34h48c5 0 9 4 9 9v184c0 8-7 15-15 15H52c-8 0-15-7-15-15V43c0-5 4-9 9-9Z" fill="#f7f1df" fill-opacity=".5" stroke="#1a1c16" stroke-width="1.6"/>
+                    <path d="M46 74h48v146c0 5-4 9-9 9H55c-5 0-9-4-9-9V74Z" fill="var(--liquid)" opacity=".82"/>
+                    <rect x="53" y="96" width="34" height="52" fill="#f2eee2" opacity=".9"/>
+                    <text x="70" y="112" text-anchor="middle" font-size="8" font-family="IBM Plex Mono, monospace" letter-spacing="1" fill="#1a1c16">FUMO</text>
+                    <text x="70" y="126" text-anchor="middle" font-size="7" font-family="Instrument Serif, serif" fill="#1a1c16">field</text>
+                    <text x="70" y="136" text-anchor="middle" font-size="7" font-family="Instrument Serif, serif" fill="#1a1c16">edition</text>
+                  </svg>
+                  <span class="specimen-stamp">FUMO<br>DOURO</span>
+                  <span class="specimen-tape"></span>
+                </div>
+                <div class="specimen-copy">
+                  <p class="specimen-type" data-i18n="fw4.type">RESTAURANT · ROOM &amp; TABLE</p>
+                  <h3 class="specimen-title" data-i18n="fw4.title">Quinta do Fumo</h3>
+                  <p class="specimen-brief" data-i18n="fw4.brief">Vine smoke, black pepper, old barrels.</p>
+                  <p class="specimen-notes" data-i18n="fw4.notes">VINE ASH / BLACK PEPPER / OAK</p>
+                  <footer class="specimen-foot"><span>FORMULA F-006</span><span>120 CANDLES</span></footer>
+                </div>
+              </div>
+            </article>
+            <!-- 05 -->
+            <article class="specimen spec--5" data-specimen data-index="4"
+                     data-title-key="fw5.title" data-client-key="fw5.client" data-year="2023"
+                     data-brief-key="fw5.brief" data-notes-key="fw5.notes" data-outcome-key="fw5.outcome">
+              <div class="specimen-paper">
+                <header class="specimen-head"><span>FUMO — FIELD NOTE 05</span><span>PORTO · 2023</span></header>
+                <div class="specimen-art">
+                  <span class="specimen-wash"></span>
+                  <span class="specimen-rings"></span>
+                  <svg class="vial" viewBox="0 0 140 260" aria-hidden="true">
+                    <ellipse cx="70" cy="248" rx="38" ry="6" fill="#000" opacity=".16"/>
+                    <rect x="54" y="16" width="32" height="18" rx="3" fill="#303428"/>
+                    <path d="M46 34h48c5 0 9 4 9 9v184c0 8-7 15-15 15H52c-8 0-15-7-15-15V43c0-5 4-9 9-9Z" fill="#f7f1df" fill-opacity=".5" stroke="#1a1c16" stroke-width="1.6"/>
+                    <path d="M46 74h48v146c0 5-4 9-9 9H55c-5 0-9-4-9-9V74Z" fill="var(--liquid)" opacity=".82"/>
+                    <rect x="53" y="96" width="34" height="52" fill="#f2eee2" opacity=".9"/>
+                    <text x="70" y="112" text-anchor="middle" font-size="8" font-family="IBM Plex Mono, monospace" letter-spacing="1" fill="#1a1c16">FUMO</text>
+                    <text x="70" y="126" text-anchor="middle" font-size="7" font-family="Instrument Serif, serif" fill="#1a1c16">field</text>
+                    <text x="70" y="136" text-anchor="middle" font-size="7" font-family="Instrument Serif, serif" fill="#1a1c16">edition</text>
+                  </svg>
+                  <span class="specimen-stamp">VERDE<br>PORTO</span>
+                  <span class="specimen-tape"></span>
+                </div>
+                <div class="specimen-copy">
+                  <p class="specimen-type" data-i18n="fw5.type">LIBRARY · QUIET ATMOSPHERE</p>
+                  <h3 class="specimen-title" data-i18n="fw5.title">Biblioteca Verde</h3>
+                  <p class="specimen-brief" data-i18n="fw5.brief">Green light through paper, dust and vetiver.</p>
+                  <p class="specimen-notes" data-i18n="fw5.notes">VETIVER / HAY / GREEN TEA</p>
+                  <footer class="specimen-foot"><span>FORMULA F-008</span><span>36 BOTTLES</span></footer>
+                </div>
+              </div>
+            </article>
+            <!-- 06 -->
+            <article class="specimen spec--6" data-specimen data-index="5"
+                     data-title-key="fw6.title" data-client-key="fw6.client" data-year="2022"
+                     data-brief-key="fw6.brief" data-notes-key="fw6.notes" data-outcome-key="fw6.outcome">
+              <div class="specimen-paper">
+                <header class="specimen-head"><span>FUMO — FIELD NOTE 06</span><span>LISBOA · 2022</span></header>
+                <div class="specimen-art">
+                  <span class="specimen-wash"></span>
+                  <span class="specimen-rings"></span>
+                  <svg class="vial" viewBox="0 0 140 260" aria-hidden="true">
+                    <ellipse cx="70" cy="248" rx="38" ry="6" fill="#000" opacity=".16"/>
+                    <rect x="54" y="16" width="32" height="18" rx="3" fill="#33403f"/>
+                    <path d="M46 34h48c5 0 9 4 9 9v184c0 8-7 15-15 15H52c-8 0-15-7-15-15V43c0-5 4-9 9-9Z" fill="#f7f1df" fill-opacity=".5" stroke="#1a1c16" stroke-width="1.6"/>
+                    <path d="M46 74h48v146c0 5-4 9-9 9H55c-5 0-9-4-9-9V74Z" fill="var(--liquid)" opacity=".82"/>
+                    <rect x="53" y="96" width="34" height="52" fill="#f2eee2" opacity=".9"/>
+                    <text x="70" y="112" text-anchor="middle" font-size="8" font-family="IBM Plex Mono, monospace" letter-spacing="1" fill="#1a1c16">FUMO</text>
+                    <text x="70" y="126" text-anchor="middle" font-size="7" font-family="Instrument Serif, serif" fill="#1a1c16">field</text>
+                    <text x="70" y="136" text-anchor="middle" font-size="7" font-family="Instrument Serif, serif" fill="#1a1c16">edition</text>
+                  </svg>
+                  <span class="specimen-stamp">ATL<br>LISBOA</span>
+                  <span class="specimen-tape"></span>
+                </div>
+                <div class="specimen-copy">
+                  <p class="specimen-type" data-i18n="fw6.type">ARTS PAVILION · PUBLIC ROOMS</p>
+                  <h3 class="specimen-title" data-i18n="fw6.title">Pavilhão Atlântico</h3>
+                  <p class="specimen-brief" data-i18n="fw6.brief">A sea-facing room, bright and mineral.</p>
+                  <p class="specimen-notes" data-i18n="fw6.notes">AMBERGRIS / SEA SALT / WHITE FLOWERS</p>
+                  <footer class="specimen-foot"><span>FORMULA F-003</span><span>500 SACHETS</span></footer>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="fw-info">
+            <p class="fw-counter"><span data-fw-index>01</span> <span class="fw-of">/ 06</span></p>
+            <h3 class="fw-title" data-fw-title>Casa da Pedra</h3>
+            <p class="fw-brief" data-fw-outcome>A house that smells of cold stone and warm resin.</p>
+            <dl class="fw-meta">
+              <div><dt data-i18n="fw.client">Client</dt><dd data-fw-client>Private house</dd></div>
+              <div><dt data-i18n="fw.year">Year</dt><dd data-fw-year>2025</dd></div>
+              <div><dt data-i18n="fw.notes">Notes</dt><dd data-fw-notes>CISTUS / FIG WOOD / WET LIMESTONE</dd></div>
+            </dl>
+            <div class="fw-controls">
+              <button type="button" data-fw-prev aria-label="Previous field note"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+              <button type="button" data-fw-next aria-label="Next field note"><svg aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+            </div>
+            <a class="fw-cta link-arrow" href="mailto:studio@fumo.example?subject=Space%20scent%20commission" data-i18n="fieldwork.cta">Brief us on a space</a>
+          </div>
+
+          <p class="fw-caption" data-i18n="fieldwork.pinnedLabel">[ FIELD NOTES — 06 COMMISSIONS ]</p>
+          <p class="fw-hint" data-i18n="fieldwork.hint">Scroll to move through the field notes</p>
+
+          <div class="fw-mobile-nav" data-fw-mobile-nav aria-label="Field notes">
+            <button type="button" class="is-active" data-mobile-target="0" aria-label="Field note 01">01</button>
+            <button type="button" data-mobile-target="1" aria-label="Field note 02">02</button>
+            <button type="button" data-mobile-target="2" aria-label="Field note 03">03</button>
+            <button type="button" data-mobile-target="3" aria-label="Field note 04">04</button>
+            <button type="button" data-mobile-target="4" aria-label="Field note 05">05</button>
+            <button type="button" data-mobile-target="5" aria-label="Field note 06">06</button>
+          </div>
+
+          <div class="fw-rail-wrap">
+            <div class="fw-rail" data-fw-rail>
+              <div class="fw-slot"><button class="fw-label is-active" type="button" data-fw-label data-target="0"><span>01</span> Casa da Pedra</button></div>
+              <div class="fw-slot"><button class="fw-label" type="button" data-fw-label data-target="1"><span>02</span> Museu do Sal</button></div>
+              <div class="fw-slot"><button class="fw-label" type="button" data-fw-label data-target="2"><span>03</span> Atelier No. 4</button></div>
+              <div class="fw-slot"><button class="fw-label" type="button" data-fw-label data-target="3"><span>04</span> Quinta do Fumo</button></div>
+              <div class="fw-slot"><button class="fw-label" type="button" data-fw-label data-target="4"><span>05</span> Biblioteca Verde</button></div>
+              <div class="fw-slot"><button class="fw-label" type="button" data-fw-label data-target="5"><span>06</span> Pavilhão Atlântico</button></div>
+            </div>
+          </div>
+          <div class="fw-progress" aria-hidden="true"><span data-fw-progress></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATERIALS MARQUEE -->
+    <section class="materials" data-theme="light" aria-label="Raw materials">
+      <p class="materials-label meta"><span data-i18n="materials.label">[ MATERIALS, TRACED ]</span><span data-i18n="materials.note">small lots · same growers · no synthetics for the sake of it</span></p>
+      <div class="marquee" data-marquee>
+        <div class="marquee-track">
+          <div class="marquee-set">
+            <span>FRANKINCENSE</span><i aria-hidden="true">✳</i><span>LABDANUM</span><i aria-hidden="true">✳</i><span>IRIS ROOT</span><i aria-hidden="true">✳</i><span>VETIVER</span><i aria-hidden="true">✳</i><span>SEA SALT</span><i aria-hidden="true">✳</i><span>SICHUAN PEPPER</span><i aria-hidden="true">✳</i><span>CISTUS</span><i aria-hidden="true">✳</i><span>HAY</span><i aria-hidden="true">✳</i><span>AMBERGRIS</span><i aria-hidden="true">✳</i><span>FIG LEAF</span><i aria-hidden="true">✳</i>
+          </div>
+          <div class="marquee-set" aria-hidden="true">
+            <span>FRANKINCENSE</span><i>✳</i><span>LABDANUM</span><i>✳</i><span>IRIS ROOT</span><i>✳</i><span>VETIVER</span><i>✳</i><span>SEA SALT</span><i>✳</i><span>SICHUAN PEPPER</span><i>✳</i><span>CISTUS</span><i>✳</i><span>HAY</span><i>✳</i><span>AMBERGRIS</span><i>✳</i><span>FIG LEAF</span><i>✳</i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="session" data-theme="light">
+      <div class="shell cta-shell">
+        <div class="cta-halo" aria-hidden="true"></div>
+        <div class="cta-stickers" aria-hidden="true">
+          <svg class="sticker sticker--blotter" viewBox="0 0 150 220">
+            <rect x="12" y="14" width="126" height="192" rx="3" fill="#f6f1e2" stroke="#1a1c16" stroke-width="1.2"/>
+            <ellipse cx="76" cy="105" rx="35" ry="42" fill="#83904f" opacity=".45"/>
+            <text x="26" y="42" font-size="7" font-family="IBM Plex Mono, monospace" letter-spacing="1.2" fill="#1a1c16">FUMO / No. 04</text>
+            <text x="26" y="176" font-size="7" font-family="IBM Plex Mono, monospace" letter-spacing="1" fill="#1a1c16">CISTUS · SALT · IRIS</text>
+          </svg>
+          <svg class="sticker sticker--nose" viewBox="0 0 180 140">
+            <path d="M40 35c-8 34-2 56 12 64 11 6 26 3 41-2 10-3 19 2 21 10 2 9-6 15-17 17" fill="none" stroke="#1a1c16" stroke-width="3" stroke-linecap="round"/>
+            <path d="M66 66c8 7 19 9 28 4M104 95c8 3 16 4 23 3" fill="none" stroke="#1a1c16" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M147 28c8 8 8 20 0 28M160 20c13 13 13 32 0 45" fill="none" stroke="#1a1c16" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span class="sticker sticker--star"><svg viewBox="0 0 48 48"><use href="#i-spark"/></svg></span>
+        </div>
+
+        <p class="meta cta-eyebrow" data-i18n="cta.label">[ PRIVATE SCENT SESSION ]</p>
+        <div class="cta-reveal" data-cta>
+          <h2 class="cta-title">
+            <span class="cta-line"><span class="cta-line-inner"><span data-i18n-html="cta.line1">Let's <strong>make</strong></span></span></span>
+            <span class="cta-line"><span class="cta-line-inner"><span data-i18n-html="cta.line2"><em>something</em> worth</span></span></span>
+            <span class="cta-line cta-line--last"><span class="cta-line-inner"><span class="cta-word"><span data-i18n="cta.line3">lingering</span><svg class="scribble" viewBox="0 0 760 260" aria-hidden="true"><path class="scribble-path" pathLength="1" d="M18 150c52-87 132-112 184-58 43 45-5 117-71 95-78-26-6-135 128-117 102 14 200 58 248 42 36-12 26-58-10-51-42 8-26 91 55 105 42 7 83-10 167-27"/></svg></span></span></span>
+          </h2>
+        </div>
+
+        <p class="cta-sub" data-i18n="cta.sub">Ninety minutes, one nose, a table of blotters. We leave with a direction — sometimes a formula.</p>
+        <div class="cta-actions">
+          <a class="btn btn--accent" href="mailto:studio@fumo.example?subject=Private%20scent%20session"><span data-i18n="cta.primary">Book a private session</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="link-arrow" href="#newsletter" data-i18n="cta.secondary">Your next signature starts with a blotter</a>
+        </div>
+        <p class="cta-note" data-i18n="cta.note">Sessions in Lisbon or by video. English, Portuguese or Chinese.</p>
+      </div>
+
+      <aside class="journal" id="newsletter">
+        <div class="journal-head">
+          <svg class="journal-spark" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-spark"/></svg>
+          <p class="meta" data-i18n="journal.label">[ SCENT JOURNAL ]</p>
+        </div>
+        <h3 class="journal-title" data-i18n="journal.title">Notes from the atelier, once a month.</h3>
+        <p class="journal-body" data-i18n="journal.body">Formulas, field notes and first access to small batches.</p>
+        <form class="journal-form" data-newsletter novalidate>
+          <label class="sr-only" for="journal-email" data-i18n="journal.labelField">Email address</label>
+          <input id="journal-email" name="email" type="email" autocomplete="email" required aria-describedby="journal-msg"
+                 data-i18n-placeholder="journal.placeholder" placeholder="Your email">
+          <button type="submit" aria-label="Join the scent journal"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="form-msg" id="journal-msg" data-form-msg role="status" aria-live="polite"></p>
+        </form>
+        <p class="journal-privacy" data-i18n="journal.privacy">One letter a month. No noise. Unsubscribe anytime.</p>
+      </aside>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+    <footer class="site-footer" id="contact" data-theme="dark">
+      <div class="scallop" aria-hidden="true">
+        <svg viewBox="0 0 1440 26" preserveAspectRatio="none">
+          <defs>
+            <pattern id="scallopPattern" width="48" height="26" patternUnits="userSpaceOnUse">
+              <path d="M0 26V0h48v26c0-13.3-10.7-24-24-24S0 12.7 0 26Z" fill="var(--paper)"/>
+            </pattern>
+          </defs>
+          <rect width="1440" height="26" fill="url(#scallopPattern)"/>
+        </svg>
+      </div>
+
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-contact">
+            <p class="meta footer-label" data-i18n="footer.label">[ CONTACT ]</p>
+            <a class="footer-email" href="mailto:studio@fumo.example">studio@fumo.example <span aria-hidden="true">↗</span></a>
+            <a class="footer-phone" href="tel:+351210000000">+351 21 000 0000</a>
+            <p class="footer-address" data-i18n="footer.address">Rua das Janelas Verdes 42, Lisboa</p>
+          </div>
+
+          <div class="footer-journal">
+            <p class="footer-copy" data-i18n="footer.journal">Get first access to new formulas, field notes and studio stories.</p>
+            <button class="btn btn--paper" type="button" data-journal-jump><span data-i18n="footer.join">Join the scent journal</span><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+          </div>
+
+          <div class="footer-mark">
+            <p class="footer-word">FUMO<span>°</span></p>
+            <p class="footer-tag" data-i18n="footer.tag">SCENTS. ROOMS. STORIES.</p>
+            <p class="footer-ruler">[ <span data-i18n="footer.ruler">from Lisbon to everywhere</span> ]</p>
+            <p class="footer-year">2026</p>
+          </div>
+        </div>
+
+        <div class="fan" aria-hidden="true">
+          <div class="print print--1">
+            <p class="print-eyebrow">FUMO / No. 04</p>
+            <p class="print-big">Smoke,<br>salt &amp;<br>skin</p>
+            <p class="print-small">EAU DE PARFUM<br>50 ML / LISBOA</p>
+            <span class="print-dot"></span>
+          </div>
+          <div class="print print--2">
+            <p class="print-eyebrow">FORMULA F-011</p>
+            <div class="formula-lines">
+              <span style="width:78%"></span><span style="width:56%"></span><span style="width:88%"></span><span style="width:42%"></span><span style="width:72%"></span><span style="width:63%"></span><span style="width:34%"></span><span style="width:81%"></span>
+            </div>
+            <p class="print-note">CISTUS — 12.4<br>SEA SALT — 3.1<br>IRIS — 8.0<br>MUSK — 1.6</p>
+            <div class="print-stamp">FUMO<br>MACERATED 42 DAYS</div>
+          </div>
+          <div class="print print--3">
+            <p class="print-eyebrow">FUMO MATCHES</p>
+            <p class="print-big">Safety<br>matches</p>
+            <p class="print-small">FOR SLOW ROOMS<br>LISBOA · 48 STICKS</p>
+            <svg class="match" viewBox="0 0 80 120" aria-hidden="true"><path d="M18 112 58 16" stroke="#1a1c16" stroke-width="5" stroke-linecap="round"/><path d="M57 18c8-9 17-9 22-2-6 8-15 10-22 2Z" fill="#9c4a2b"/></svg>
+          </div>
+          <div class="print print--4">
+            <p class="print-eyebrow">SPECIMEN / 07</p>
+            <p class="print-italic">Cistus<br>ladaniferus</p>
+            <svg class="leaf" viewBox="0 0 160 180" aria-hidden="true">
+              <path d="M78 168c-4-48-8-91-2-132" fill="none" stroke="#4b5438" stroke-width="1.4"/>
+              <path d="M76 88C48 84 32 68 28 44c24 0 44 16 48 44ZM80 118c26-4 42-20 46-46-24 0-42 16-46 46ZM74 56c-16-8-24-22-22-40 16 4 24 18 22 40ZM82 148c22-2 37-14 42-36-22-2-36 12-42 36Z" fill="#68744a" fill-opacity=".55" stroke="#3f472f" stroke-width="1"/>
+            </svg>
+            <p class="print-small">ALGARVE / HARVEST 2025<br>PRESSED 09.05.26</p>
+          </div>
+          <div class="print print--5">
+            <p class="print-eyebrow">LABEL PROOF / 03</p>
+            <div class="proof-labels">
+              <span>FUMO<br>No. 01</span><span>FUMO<br>No. 03</span><span>FUMO<br>No. 04</span>
+            </div>
+            <p class="print-note">APPROVED — INÊS<br>PANTONE 388 / BLACK<br>LISBOA, 2026</p>
+            <div class="crop-mark tl"></div><div class="crop-mark tr"></div><div class="crop-mark bl"></div><div class="crop-mark br"></div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span data-i18n="footer.rights">© 2026 FUMO — demo site</span>
+          <span data-i18n="footer.credit">Built with CSS, SVG and no photography</span>
+          <span>LISBON · 38.7°N, 9.1°W</span>
+        </div>
+      </div>
+    </footer>
+
+  <div class="sr-only" data-live-region aria-live="polite"></div>
+</body>
+</html>

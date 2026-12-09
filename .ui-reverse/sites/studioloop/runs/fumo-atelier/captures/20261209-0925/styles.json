@@ -1,0 +1,67 @@
+{
+  "colors": {
+    "hero_dark": "#2c180f",
+    "paper": "#F7F6F0",
+    "ink": "#2b190f",
+    "accent_orange": "#fe3d06",
+    "accent_lilac": "#bfbef5",
+    "dim_on_dark": "#63544b",
+    "inactive_ink": "rgba(43,25,15,0.3)",
+    "button_paper": "#f5f3ee",
+    "footer_text": "#f2f0eb",
+    "menu_shade": "#37383? (observed dark neutral, exact value not retained)"
+  },
+  "typography": {
+    "families": {
+      "sans": "neoFormaSans (custom variable font)",
+      "serif": "neoFormaSerif (custom variable font, italic available)",
+      "script": "LateCinemaScript",
+      "icons": "neoFormaIcons"
+    },
+    "sizes_observed": {
+      "meta": "13–14.45px, uppercase, tracked",
+      "nav": "16px",
+      "service_number_desktop": "24px",
+      "service_title_desktop": "64px / 106.2px, -1.9px tracking",
+      "service_title_mobile": "32px / tight, -1px",
+      "manifesto_desktop": "40px / 65px",
+      "manifesto_mobile": "26px / 35.1px",
+      "work_label": "1.4vw / 1.8vw (≈20px at 1440)",
+      "cta_desktop": "102.48px / 1.02, -2.6px",
+      "cta_mobile": "47px / 1, -1.3px",
+      "footer_meta": "10–13.4px"
+    },
+    "mixing_pattern": "grotesque sans base; serif italic for one word per statement; underline inside one word per service title; uppercase mono-ish meta labels in [ brackets ]"
+  },
+  "spacing": {
+    "page_gutter": "28px mobile / 32px desktop",
+    "section_padding": "~64px mobile, 192px top for work logos",
+    "row_height_services": "106.2px line-height desktop; 32px titles mobile",
+    "work_gallery_padding": "40px 32px 0"
+  },
+  "radius": {
+    "work_media": "0.6vw",
+    "footer_prints": "9px",
+    "pills": "999px"
+  },
+  "shadows": {
+    "footer_print": "-26px 44px 45px rgba(0,0,0,0.49)"
+  },
+  "motion": {
+    "hero_conveyor": "continuous, ≈285px/s diagonal (285,195) step; object rotation ≈28° per step",
+    "services_color": "500ms transition-colors",
+    "header_hide_show": "350ms ease-out transform",
+    "client_marquee": "46s linear infinite",
+    "logos_opacity": "0.38",
+    "cta_reveal": "line-by-line clip-path reveal on scroll; underline scale; Lottie scribble loop",
+    "work_pin": "GSAP ScrollTrigger; desktop 5760px section height for 9 projects; mobile 5194px",
+    "smooth_scroll": "Lenis"
+  },
+  "z_index": {
+    "page": "10",
+    "grain": "40",
+    "header": "50",
+    "custom_loop_doodle": "50",
+    "footer_modal": "1200"
+  }
+}

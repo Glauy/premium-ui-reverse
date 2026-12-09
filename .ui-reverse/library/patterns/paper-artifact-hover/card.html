@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern Card — Paper Artifact Hover — PATTERN / 模式卡</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../dashboard/dashboard.css">
+</head>
+<body>
+<div class="reader-shell">
+<header class="reader-header">
+  <p class="dash-kicker">PREMIUM UI REVERSE / PATTERN / 模式卡</p>
+  <nav class="reader-nav" aria-label="阅读导航">
+    <a href="../../../index.html">← 返回工作区首页</a>
+  </nav>
+  <p class="reader-source">源文件：<code>card.md</code></p>
+</header>
+<main class="reader-content">
+<h1>Pattern Card — Paper Artifact Hover</h1>
+<section class="pattern-stage" aria-label="真实组件 Demo">
+  <div class="pattern-stage__bar">
+    <p class="dash-kicker">LIVE COMPONENT / 真实效果</p>
+    <a href="demo/index.html" target="_blank" rel="noreferrer noopener">Open standalone ↗</a>
+  </div>
+  <div class="pattern-stage__viewport">
+    <iframe src="demo/index.html" title="Pattern Card — Paper Artifact Hover live demo" loading="lazy"></iframe>
+  </div>
+  <p class="pattern-stage__note">固定舞台中的真实组件；下方是规格与实现要点，完整代码在 <code>demo/</code> 里。</p>
+</section>
+<h2>Identity</h2>
+<ul><li><strong>Pattern ID</strong>：<code>paper-artifact-hover</code></li><li><strong>Name</strong>：纸片被拿起的 hover 物理 / Paper artifact hover</li><li><strong>Source site</strong>：Victoria Lavine — https://www.victorialavine.com/</li><li><strong>Source run</strong>：<code>fieldnote-coffee</code></li><li><strong>Source product</strong>：Fieldnote Coffee Roasters / 田野笔记咖啡</li><li><strong>Related signature moment</strong>：M2（纸片 hover 物理）、M5（层叠展示）</li><li><strong>Tags</strong>：hover, paper, shadow, rotation, focus-visible, reduced-motion</li><li><strong>Demo path</strong>：<code>library/patterns/paper-artifact-hover/demo/index.html</code></li></ul>
+<h2>Live Demo</h2>
+<p><a href="demo/index.html">打开独立 Demo</a> — 真实 hover / 键盘聚焦组件；阅读版会把它嵌入固定舞台。</p>
+<h2>Problem / Intent</h2>
+<ul><li><strong>What user problem does this pattern solve?</strong> 让静态的卡片/封面/照片看起来像可以拿起来的物件，增加探索欲和品牌质感。</li><li><strong>Why does it feel good?</strong> 它不是通用「卡片放大」，而是「纸被手指拿起来」的具体动作：阴影加深、轻微旋转、上移/放大。不同物件的动作不同，但共享同一套物理逻辑。</li><li><strong>Where should it be used?</strong> 纸品、出版物、手作、烘焙、活动票根、拍立得、任何「有厚度」的物件。</li><li><strong>Where should it not be used?</strong> 高频操作的工具型 UI、需要精确点击的小控件、移动端没有 hover 的场景（需要 <code>:active</code> 替代）。</li></ul>
+<h2>Interaction Spec</h2>
+<ul><li><strong>Trigger</strong>：hover / focus-within / focus-visible。</li><li><strong>Feedback / behavior</strong>：<ul><li>拍立得：回正、放大 1.02–1.03、阴影加深。</li><li>书封/豆袋：外层旋转 1–2°、放大 1.04–1.05、六层阴影；内层标签保持 -4°~-6° 倾斜并反向微调。</li><li>撕纸卡/票根：抬起 6px、旋转 0°、放大 1.02。</li><li><code>focus-within</code> 让键盘用户获得同等反馈。</li></ul></li><li><strong>Timing / easing</strong>：300ms ease-in-out / <code>cubic-bezier(.22,.61,.36,1)</code>；阴影同步。</li><li><strong>States</strong>：default / hover / focus-within / active / disabled / sold-out。</li><li><strong>Constraints</strong>：不要让所有卡片用同一个 <code>translateY(-4px)</code>；不同物件要有不同的「拿起方式」；不要用超出纸品世界的材质语言。</li><li><strong>Input methods</strong>：mouse hover；keyboard focus-within；touch <code>:active</code>。</li></ul>
+<h2>Implementation</h2>
+<ul><li><strong>HTML</strong>：<code>demo/index.html</code> — 豆袋、拍立得、票根；每个物件 <code>tabindex="0"</code>。</li><li><strong>CSS</strong>：<code>demo/demo.css</code> — 外层旋转/位移，内层标签反向微调；300ms ease-in-out；reduced-motion 静态。</li><li><strong>JS</strong>：无；纯 CSS <code>:hover</code> / <code>:focus-visible</code>。</li><li><strong>Dependencies</strong>：无。</li></ul>
+<blockquote><p>真实效果优先：完整代码在 <code>demo/</code> 的三个文件里，卡片只保留实现要点。</p></blockquote>
+<h2>Adaptation</h2>
+<ul><li><strong>Mobile / touch</strong>：没有 hover；用 <code>:active</code> 提供按下反馈（轻微 scale / 阴影变化），不依赖 hover 才能理解内容。</li><li><strong>Reduced motion</strong>：取消位移/旋转，只保留阴影/描边变化；保留可读性。</li><li><strong>Performance</strong>：只动 transform / box-shadow / filter；六层阴影在移动端可减到 3 层。</li><li><strong>Accessibility</strong>：<code>focus-within</code> 等价于 hover；装饰性图 <code>aria-hidden</code>；不要用 hover 隐藏关键信息。</li></ul>
+<h2>Use Cases</h2>
+<ul><li><strong>Suitable verticals / pages</strong>：纸品品牌、出版社、独立书店、手作烘焙、咖啡、活动票根、婚礼请柬、香水/酒类包装。</li><li><strong>Variations</strong>：<ul><li>拍立得：回正 + 白框 + 顶部手写说明；</li><li>豆袋/书封：外层转、内层斜；</li><li>票根：抬起 + 撕纸边；</li><li>订阅卡：抬起 + 蜡封。</li></ul></li><li><strong>Related patterns</strong>：<code>draggable-tasting-tags</code>、<code>marquee-ribbon</code>。</li></ul>
+</main>
+</div>
+</body>
+</html>

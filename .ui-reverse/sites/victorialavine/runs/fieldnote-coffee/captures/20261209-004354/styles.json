@@ -1,0 +1,57 @@
+{
+  "evidence_level": "observed",
+  "sticker_field": {
+    "library": "react-draggable",
+    "count": 6,
+    "cursor": "grab / grabbing",
+    "bounds": "none observed",
+    "drop_persistence": true,
+    "hover": {
+      "filter": "drop-shadow(var(--drop-shadow-2xl))",
+      "transform": "rotate(6deg) translateY(-8px) scale(1.05)",
+      "transition": "all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)"
+    },
+    "entrance": {
+      "animation": "sticker-rotate 0.6s ease-out forwards",
+      "rotation_range": "-12deg to 10deg"
+    }
+  },
+  "marquee": {
+    "animation": "linear infinite marquee",
+    "duration_seconds_observed": [99.09, 437.06, 67.35, 329.78],
+    "content": "duplicated for seamless loop",
+    "primary_ribbon_rotation": "2deg"
+  },
+  "polaroid": {
+    "hover": {
+      "transform": "rotate(0) scale(1.02)",
+      "shadow": "var(--shadow-xl)",
+      "transition": "transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out"
+    }
+  },
+  "torn_paper": {
+    "hover": {
+      "filter": "drop-shadow(var(--drop-shadow-xl))",
+      "rotate": "1deg",
+      "scale": "1.05",
+      "transition": "filter 0.3s, rotate 0.3s, scale 0.3s"
+    }
+  },
+  "book_cover": {
+    "base_rotation": "-6deg",
+    "hover": {
+      "transform": "rotate(2deg) scale(1.05)",
+      "transition": "transform 0.3s"
+    },
+    "shadow": "six stacked shadow layers"
+  },
+  "navigation": {
+    "underline": "width 0 -> 100%, 0.3s",
+    "logo": "rotate -12deg -> 0"
+  },
+  "reference_flaws": [
+    "no prefers-reduced-motion fallback",
+    "no touch-action handling",
+    "draggable stickers are not keyboard accessible"
+  ]
+}

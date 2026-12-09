@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldnote Coffee Roasters / 田野笔记咖啡 — PRODUCT / 产品定义</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../../../dashboard/dashboard.css">
+</head>
+<body>
+<div class="reader-shell">
+<header class="reader-header">
+  <p class="dash-kicker">PREMIUM UI REVERSE / PRODUCT / 产品定义</p>
+  <nav class="reader-nav" aria-label="阅读导航">
+    <a href="../../../../../index.html">← 返回工作区首页</a>
+  </nav>
+  <p class="reader-source">源文件：<code>product.md</code></p>
+</header>
+<main class="reader-content">
+<h1>Fieldnote Coffee Roasters / 田野笔记咖啡</h1>
+<blockquote><p>一个为本次 run 发散出来的虚构精品咖啡品牌。参考站：Victoria Lavine（romance / romcom 作者品牌站）。产品形态：完整可滚动的双语单页 + 站内订阅表单 + 杯测邮件预约。</p></blockquote>
+<h2>一句话</h2>
+<p>一家小批量烘焙商的「田野笔记桌面」：每季只烘两支豆子，把农场、海拔、处理法和风味做成可以动手翻看的纸品。</p>
+<h2>定位</h2>
+<ul><li><strong>品类</strong>：specialty coffee / 季节豆单 / 咖啡订阅</li><li><strong>价格带</strong>：NT$ 450–520 / 200g；订阅 NT$ 520/月起</li><li><strong>差异点</strong>：不是「又一个精品咖啡电商」，而是把「产地笔记」做成可触摸的桌面体验；风味标签可以拖动，豆袋像书一样站立，订阅是一封来自产地的信。</li><li><strong>品牌语气</strong>：温暖、具体、略微自嘲；像一个会认真记笔记、也会把咖啡渍留在纸上的烘焙师。</li></ul>
+<h2>目标用户</h2>
+<ul><li>25–40 岁城市家庭咖啡爱好者，愿意为可追溯性、设计和故事支付溢价。</li><li>刚入门手冲、想理解「风味」而不是只买「提神」的人。</li><li>咖啡馆/餐厅/办公室的批发合作方。</li><li>媒体、咖啡节策展方、活动合作方。</li></ul>
+<h2>核心价值循环</h2>
+<ol><li><strong>注意</strong>：首屏是一张田野桌面，6 个风味标签围绕本季批次卡。</li><li><strong>动手</strong>：拖动标签，拼出自己的这一杯；hover 时标签被拿起。</li><li><strong>理解</strong>：下滑看三支豆子，理解花香/甜感/低因的差异。</li><li><strong>信任</strong>：产地手记、拍立得、烘焙日志、直接贸易数字建立可信度。</li><li><strong>行动</strong>：加入订阅，或预约一场杯测；批发/媒体走独立邮箱。</li></ol>
+<h2>页面结构</h2>
+<div class="md-table-wrap"><table><thead><tr>
+<th>区块</th><th>内容角色</th><th>主要交互</th>
+</tr></thead><tbody>
+<tr><td>Header</td><td>品牌、导航、订阅入口、语言切换</td><td>导航下划线、移动端 disclosure、EN/中文</td></tr>
+<tr><td>Hero</td><td>烘焙师人格、当季批次、可玩的风味探索</td><td>6 个可拖拽风味标签、hover 拿起、整理桌面</td></tr>
+<tr><td>The Lots</td><td>季节豆单、订阅入口、售罄状态</td><td>豆袋 hover/focus 拿起、订阅 CTA、disabled 状态</td></tr>
+<tr><td>Field Notes</td><td>直接贸易、农场、海拔、处理法、烘焙师留笔</td><td>拍立得 hover、深色烘焙日志、冲煮备忘 tabs</td></tr>
+<tr><td>Cupping Table</td><td>公开杯测、产地分享、手冲课</td><td>撕纸票根 hover、邮件预约、已满状态</td></tr>
+<tr><td>Brew Club</td><td>月度订阅、产地信、冲煮卡</td><td>计划选择、email 表单、error/loading/success</td></tr>
+<tr><td>Contact</td><td>批发、媒体、问候</td><td>邮件链接、Instagram</td></tr>
+<tr><td>Footer</td><td>品牌、导航、虚构声明</td><td>回到顶部</td></tr>
+</tbody></table></div>
+<h2>内容模型</h2>
+<ul><li><strong>豆单</strong>：3 支（Guji Sunrise / La Palma / Night Shift），每支含产地、处理法、海拔、风味、描述、价格、状态。</li><li><strong>产地手记</strong>：2 段正文 + 1 段手写引子 + 4 个信任数字 + 3 张拍立得 + 1 张烘焙日志 + 1 张冲煮备忘。</li><li><strong>杯测</strong>：3 场（2 场可约、1 场已满），每场含日期、时间、地点、名额、描述、预约方式。</li><li><strong>订阅</strong>：3 个计划（月度/双月/季度）+ email 表单 + 信任细节。</li><li><strong>联系</strong>：2 张卡（批发、媒体/问候）+ Instagram。</li><li><strong>语言</strong>：中英双语，所有文案、placeholder、aria-label、错误/成功提示均本地化。</li></ul>
+<h2>转化与信任</h2>
+<ul><li>主转化：订阅表单；次转化：杯测邮件预约；第三：批发/媒体邮件。</li><li>信任装置：<ul><li>具体数字：12 个合作农场、3 个产地、48 小时烘焙到发货、100% 可追溯。</li><li>具体细节：古吉 1,950m、水洗、12.07 烘焙、每周四烘焙。</li><li>低压力语言：随时暂停、只寄咖啡和信、不发广告。</li><li>社会证明：1,284 位订阅者、2026 美食奖、台北咖啡节编辑选择（虚构）。</li></ul></li><li>不做：倒计时、强制弹窗、虚假稀缺、夸大承诺。</li></ul>
+<h2>设计方向</h2>
+<ul><li><strong>世界观</strong>：烘焙师的田野笔记本。奶油纸、牛皮纸、苔绿、陶土、咖啡渍、胶带、撕纸、邮票、拍立得、模切标签。</li><li><strong>字体</strong>：Fraunces（展示）+ Work Sans（正文）+ IBM Plex Mono（标签/证据）+ Caveat（手写旁注）；中文 Noto Serif SC / Noto Sans SC。</li><li><strong>色彩</strong>：奶油纸 <code>#F3ECDD</code>、墨色 <code>#221F1A</code>、苔绿 <code>#2F4A38</code>、陶土 <code>#A84830</code>、琥珀 <code>#B97A2E</code>、牛皮 <code>#E4D3B4</code>。</li><li><strong>动效</strong>：0.3s 纸品 hover、0.6s 标签入场、42–55s 跑马灯；表单反馈 180ms；全部支持 reduced-motion。</li><li><strong>破例</strong>：唯一的深色烘焙日志卡、唯一的牛皮纸订阅区。</li></ul>
+<h2>不复制参考站的缺陷</h2>
+<ul><li>参考站没有 <code>prefers-reduced-motion</code>、<code>touch-action</code>、键盘拖拽、拖拽边界。</li><li>Fieldnote 补齐：边界 clamp、方向键/Shift/Home、<code>touch-action:none</code>、重置按钮、标签层级（卡片之上、标题之下）、reduced-motion 静态回退、focus-visible 与 hover 等价、表单完整状态。</li><li>参考站的自由拖拽可能遮住中央姓名；Fieldnote 让标签始终可抓取，标题保持最上层可读；hover/drag 时标签提升，避免被卡片吞掉。</li></ul>
+<h2>成功标准</h2>
+<ul><li>10 秒内能说出：小批量、可追溯、按季烘焙的咖啡品牌。</li><li>至少拖动一个风味标签，并能说出标签与豆子的关系。</li><li>三支豆子角色清晰：花香（Guji）、甜感（La Palma）、低因（Night Shift）。</li><li>订阅表单的 error / loading / success 状态完整，语气一致。</li><li>移动端可拖、可读、可提交；reduced-motion 下信息不丢失。</li><li>页面像「一个被认真编排的田野桌面」，而不是「粉色剪贴簿换成咖啡色」。</li></ul>
+</main>
+</div>
+</body>
+</html>

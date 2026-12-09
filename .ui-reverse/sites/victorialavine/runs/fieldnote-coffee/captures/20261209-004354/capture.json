@@ -1,0 +1,20 @@
+{
+  "url": "https://www.victorialavine.com/",
+  "title": "Victoria Lavine | Internationally Bestselling Romance Author",
+  "captured_at": "2026-12-09T00:43:54+08:00",
+  "tool": "Playwright MCP",
+  "viewport": {
+    "width": 929,
+    "height": 869,
+    "dpr": 1
+  },
+  "page_height": 7845,
+  "language": "en",
+  "theme": "light",
+  "screenshots": [
+    "screenshots/hero-desktop.png",
+    "screenshots/full-page-desktop.png"
+  ],
+  "accessibility_snapshot": "accessibility-snapshot.yml",
+  "notes": "Initial desktop capture. The draggable hero stickers were confirmed with a manual drag; the dropped position persists."
+}

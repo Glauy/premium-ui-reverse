@@ -1,0 +1,149 @@
+/* ============================================================
+   Fieldnote Coffee â€?design tokens
+   Canonical copy: product/design/tokens.css
+   Build copy:     product/build/tokens.css
+   ============================================================ */
+
+:root {
+  /* Color â€?paper world */
+  --paper: #f3ecdd;
+  --paper-2: #eadfcb;
+  --paper-3: #e4d3b4;
+  --surface: #fbf6ea;
+  --surface-raised: #fffdf8;
+  --ink: #221f1a;
+  --ink-soft: #4f473c;
+  --muted: #6b6154;
+  --line: rgba(34, 31, 26, 0.14);
+  --line-strong: rgba(34, 31, 26, 0.28);
+
+  /* Color â€?brand */
+  --moss: #2f4a38;
+  --moss-2: #3e5c46;
+  --moss-deep: #1c2f24;
+  --cream: #fff8e8;
+  --clay: #a84830;
+  --clay-bright: #c05a3e;
+  --amber: #b97a2e;
+  --amber-soft: #e5c06a;
+  --sky: #35596b;
+  --error: #a84830;
+  --success: #2f4a38;
+
+  /* Tag palettes */
+  --tag-jasmine-bg: #efead9;
+  --tag-jasmine-tint: #d9d2b7;
+  --tag-jasmine-ink: #4d5a3a;
+  --tag-peach-bg: #f6ddcb;
+  --tag-peach-tint: #efc1a6;
+  --tag-peach-ink: #9a4b2e;
+  --tag-bergamot-bg: #f1e5c8;
+  --tag-bergamot-tint: #e3c879;
+  --tag-bergamot-ink: #7a5a19;
+  --tag-cocoa-bg: #eadbcb;
+  --tag-cocoa-tint: #c9a484;
+  --tag-cocoa-ink: #5b3a29;
+  --tag-blacktea-bg: #e4e0d2;
+  --tag-blacktea-tint: #c9c2a8;
+  --tag-blacktea-ink: #4f4a34;
+  --tag-honey-bg: #f5e3b8;
+  --tag-honey-tint: #e5c06a;
+  --tag-honey-ink: #7c5a13;
+
+  /* Type */
+  --font-display: "Fraunces", "Noto Serif SC", "Songti SC", serif;
+  --font-body: "Work Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --font-hand: "Caveat", "Kaiti SC", cursive;
+
+  --text-micro: 0.62rem;
+  --text-xs: 0.72rem;
+  --text-sm: 0.82rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.35rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3rem;
+  --text-display: clamp(2.4rem, 5.5vw, 4.6rem);
+  --text-hero: clamp(4.2rem, 12vw, 9.5rem);
+
+  --leading-tight: 0.95;
+  --leading-snug: 1.15;
+  --leading-normal: 1.6;
+  --leading-loose: 1.8;
+  --leading-rule: 32px;
+
+  --tracking-tight: -0.04em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+  --tracking-wider: 0.16em;
+  --tracking-widest: 0.22em;
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --section-pad: clamp(4rem, 8vw, 7.5rem);
+  --container: 1240px;
+
+  /* Radius */
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-organic: 1.2rem 1.7rem 1.4rem 1.8rem / 1.6rem 1.3rem 1.8rem 1.4rem;
+  --radius-pill: 999px;
+
+  /* Shadow */
+  --shadow-paper-1: 0 1px 0 rgba(34, 31, 26, 0.08), 0 10px 22px -18px rgba(34, 31, 26, 0.35);
+  --shadow-paper-2: 0 2px 0 rgba(34, 31, 26, 0.08), 0 18px 32px -22px rgba(34, 31, 26, 0.4);
+  --shadow-paper-3: 0 3px 0 rgba(34, 31, 26, 0.08), 0 28px 50px -30px rgba(34, 31, 26, 0.45);
+  --shadow-bag:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 2px 0 rgba(0, 0, 0, 0.12),
+    0 6px 10px -4px rgba(34, 31, 26, 0.4),
+    0 18px 22px -12px rgba(34, 31, 26, 0.35),
+    0 30px 40px -24px rgba(34, 31, 26, 0.35),
+    0 48px 60px -40px rgba(34, 31, 26, 0.3);
+  --shadow-focus: 0 0 0 2px var(--paper), 0 0 0 5px var(--clay);
+
+  /* Motion */
+  --dur-form: 180ms;
+  --dur-hover: 300ms;
+  --dur-settle: 280ms;
+  --dur-entrance: 600ms;
+  --ease-paper: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out: ease-in-out;
+  --marquee-fast: 42s;
+  --marquee-slow: 55s;
+
+  /* Interaction */
+  --tag-hover-rotate: 6deg;
+  --tag-hover-lift: -8px;
+  --tag-hover-scale: 1.05;
+  --paper-hover-lift: -6px;
+  --paper-hover-scale: 1.02;
+  --bag-hover-rotate: 2deg;
+  --bag-hover-scale: 1.04;
+  --drag-step: 8px;
+  --drag-step-shift: 24px;
+  --drag-safe-edge: 8px;
+
+  /* Z */
+  --z-base: 0;
+  --z-paper: 2;
+  --z-card: 3;
+  --z-tag: 5;
+  --z-title: 6;
+  --z-overlay: 7;
+  --z-header: 50;
+  --z-grain: 9999;
+}

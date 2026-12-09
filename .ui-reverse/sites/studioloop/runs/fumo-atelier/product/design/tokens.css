@@ -1,0 +1,89 @@
+/* FUMO — design tokens
+   Derived from work/04-principles.md and work/05-signature-moments.md, not copied values. */
+
+:root {
+  /* Color — smoke-black + paper + sap accent */
+  --bg-dark: #171a15;
+  --bg-dark-2: #20241b;
+  --paper: #f2eee2;
+  --paper-2: #e7e0cf;
+  --ink: #1a1c16;
+  --ink-muted: #5b5f50;
+  --ink-soft: rgba(26, 28, 22, 0.38);
+  --line-dark: rgba(242, 238, 226, 0.18);
+  --line-light: rgba(26, 28, 22, 0.16);
+  --accent: #d6f05a;
+  --accent-deep: #b4d134;
+  --accent-ink: #2a3308;
+  --dim-on-dark: #7e8372;
+  --footer: #10130f;
+  --footer-text: #f2eee2;
+
+  --bottle-amber: #b65a2a;
+  --bottle-smoke: #6a6f5c;
+  --bottle-salt: #d8d3b8;
+  --bottle-green: #617a3f;
+  --bottle-rose: #9c5b52;
+  --bottle-mineral: #4a6770;
+
+  /* Type */
+  --font-sans: "Archivo", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", "Noto Serif SC", Georgia, serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans SC", ui-monospace, monospace;
+
+  --text-meta: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lead: clamp(1.15rem, 1.5vw, 1.45rem);
+  --text-h3: clamp(1.5rem, 2.4vw, 2rem);
+  --display-sm: clamp(2.1rem, 3.6vw, 3.2rem);
+  --display-md: clamp(2.8rem, 5.8vw, 4.9rem);
+  --display-lg: clamp(3.2rem, 7.4vw, 6.6rem);
+  --display-xl: clamp(4rem, 10.5vw, 9.2rem);
+
+  --track-display: -0.035em;
+  --track-heading: -0.025em;
+  --track-meta: 0.08em;
+
+  /* Space */
+  --gutter: clamp(1.5rem, 2.4vw, 2.5rem);
+  --section-y: clamp(5rem, 9vw, 9rem);
+  --stack-sm: 0.75rem;
+  --stack-md: 1.5rem;
+  --stack-lg: 3rem;
+
+  /* Radius */
+  --radius-xs: 2px;
+  --radius-card: 10px;
+  --radius-pill: 999px;
+
+  /* Shadow */
+  --shadow-print-1: 0 1px 0 rgba(26, 28, 22, 0.08), 0 10px 24px -18px rgba(26, 28, 22, 0.45);
+  --shadow-print-2: 0 2px 0 rgba(26, 28, 22, 0.08), 0 24px 48px -30px rgba(26, 28, 22, 0.55);
+  --shadow-fan: -22px 36px 46px rgba(0, 0, 0, 0.42);
+
+  /* Motion */
+  --ease-print: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --dur-fast: 180ms;
+  --dur-mid: 450ms;
+  --dur-slow: 900ms;
+  --draw: 1800ms;
+  --header-dur: 350ms;
+
+  /* Interaction */
+  --conveyor-speed: 42px; /* px per second */
+  --marquee-duration: 64s;
+  --spotlight-line: 45vh;
+  --rail-rotate: -90deg;
+  --rail-ease: 650ms var(--ease-print);
+  --fan-lift: -10px;
+  --dot-stagger: 40ms;
+}
+
+html[lang="zh-Hans"],
+html:lang(zh) {
+  --track-display: -0.01em;
+  --track-heading: -0.01em;
+}

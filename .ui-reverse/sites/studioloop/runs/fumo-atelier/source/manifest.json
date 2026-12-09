@@ -1,0 +1,188 @@
+﻿{
+    "site":  "studioloop",
+    "run":  "fumo-atelier",
+    "model":  "deepseek-v4.1-flash",
+    "agent":  "opencode",
+    "url":  "https://www.studioloop.com.br/",
+    "title":  "Studio Loop",
+    "created_at":  "2026-12-09T09:25:00+08:00",
+    "capture_dir":  "sites/studioloop/runs/fumo-atelier/captures/20261209-0925",
+    "files":  [
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/desktop-00-hero.png",
+                      "sha256":  "186AD6D5BBEFA53E4192568417B34CDEFE8B8CA1E12982CB6678EA0AC302C053",
+                      "bytes":  565153,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/desktop-01-services.png",
+                      "sha256":  "91EEBF3C7A7D31B5F18DAF28823710030AD85B321DAEA5EF14A85BF688E873DB",
+                      "bytes":  106721,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/desktop-01b-services-active.png",
+                      "sha256":  "7F1E9E435E691AC176F82548AAAC0CD9A2F4D8E9D4EF03F140C42E8761DBC80E",
+                      "bytes":  80857,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/desktop-02-manifesto.png",
+                      "sha256":  "64BC87BBCF06D4EEDF65C7D7E8C4D54746811F5AD0F007B29A0E55DA8F9FE150",
+                      "bytes":  96534,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/desktop-03-manifesto-end.png",
+                      "sha256":  "D4214B98AD964EB798E48210DAA9BDD8F3F3123E4881D6680BE7DACCE7EC2F72",
+                      "bytes":  234965,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/desktop-04-work-food52.png",
+                      "sha256":  "D41763AC6A622F3DFC2D08C9B56DAC11A2B04268D0BB147605F9AD4838D065AE",
+                      "bytes":  507635,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/desktop-05-work-macys.png",
+                      "sha256":  "8AEA4A72E82C4CEB0DA4825852436F70045009FD4E24ABDB1661E54150F10D3A",
+                      "bytes":  744556,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/desktop-06-work-paramount.png",
+                      "sha256":  "9BA0B93F1EA94B3B727B14CACE7B45C2B79C2A7A1CCA5AE817282F0C2AD1B8E9",
+                      "bytes":  504010,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/desktop-07-work-universal.png",
+                      "sha256":  "BCDD63535E9036767EA27D15FDBB954B4B548A1552E245D7927F34DD9F07D6EE",
+                      "bytes":  315239,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/desktop-08-work-rexona.png",
+                      "sha256":  "3560091BAD4259248A87E16EFB6096F93A84A4843CFAD031A4B733F70729AB36",
+                      "bytes":  440863,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/desktop-09-work-tiktok.png",
+                      "sha256":  "5B754BBBEE867AFA90EAC01CE1A4193C066A6A6E10D1BF813537B0E074DB27FA",
+                      "bytes":  479959,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/desktop-10-logos-cta.png",
+                      "sha256":  "5C801CFEDF986FFCD98786AA0490E18373B8FCE3AE16605B71031B8C9BB29494",
+                      "bytes":  158454,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/desktop-11-cta-newsletter.png",
+                      "sha256":  "69F6A64F431B4555D192DE80E792362376B708225DD100EAFAEF176190DF3171",
+                      "bytes":  447426,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/desktop-12-footer-fan.png",
+                      "sha256":  "B14308E003B3C792AAFF3DDA64621B06450EAEA3BB8428031356F2ECB8CE75EA",
+                      "bytes":  731813,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/desktop-hero-t0.png",
+                      "sha256":  "D2D33C03460A798D01D8DDC65D0E69204542E25A070155BDCE04384A83157A29",
+                      "bytes":  503793,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/desktop-hero-t1.png",
+                      "sha256":  "EC617A3B56A737509848AA96AFC5DD96D951B4782F0A1CE9C822542815ECDB30",
+                      "bytes":  536209,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/mobile-00-hero.png",
+                      "sha256":  "0176C5E7CD14C50231D7FF942ED8769A10C6C5DF220870FD102E38D138582B5A",
+                      "bytes":  18340,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/mobile-01-services.png",
+                      "sha256":  "5EC7A45643AE8D1197ED09A28FF1209CBEBB95E42258B3C30B49ECC96A564550",
+                      "bytes":  31855,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/mobile-02-manifesto.png",
+                      "sha256":  "8C6C5D2ECBD2AF0BFEB40266F38760D564C7B6C136321EB5434555543EEC21F6",
+                      "bytes":  57559,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/mobile-03-work.png",
+                      "sha256":  "F7627EB56F0031A1B62B8F27C8D5F793B0E124F855C5D3C2F7C782ED97E714C2",
+                      "bytes":  174123,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/mobile-04-work-2.png",
+                      "sha256":  "5E3023EB7C46E00652A5B764CEEB0E9E1108FE7EE0CDB8140AD0882FCCB35B60",
+                      "bytes":  140209,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/mobile-05-cta.png",
+                      "sha256":  "CCA48FF939FDA90C93EBAF30147121D2EA402B57493BFEA51311119330831DB5",
+                      "bytes":  59602,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/mobile-06-footer.png",
+                      "sha256":  "881D3EC7BEA47AC91810D614E8A497457056BC1C221DCE34F154CAD9D857923D",
+                      "bytes":  81560,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "screenshot",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/captures/20261209-0925/screenshots/mobile-07-menu.png",
+                      "sha256":  "C95BC21E13045767EF767F5B68A2565D5A2E958B79E475F80251D3AE2CD2B73A",
+                      "bytes":  26688,
+                      "source":  "Playwright MCP viewport screenshot"
+                  },
+                  {
+                      "kind":  "html",
+                      "path":  ".ui-reverse/sites/studioloop/runs/fumo-atelier/source/original/page.html",
+                      "sha256":  "D2705007045FC68DEFE28948D12AB040E7B41D812B25229E83B4AA4D34FBE4F5",
+                      "bytes":  184710,
+                      "source":  "webfetch raw HTML (single line)"
+                  }
+              ],
+    "notes":  "Raw evidence is immutable. Future captures use a new timestamp directory."
+}

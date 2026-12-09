@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draggable Tasting Tags — Live Demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main class="demo" id="demo">
+  <header class="demo__head">
+    <span class="demo__kicker">PATTERN 01 / DRAGGABLE TAGS</span>
+    <p class="demo__hint" id="hint">拖动标签 / Drag the tags</p>
+  </header>
+
+  <div class="field" id="field">
+    <p class="field__word" aria-hidden="true">TASTE<br>THE<br>FIELD</p>
+
+    <div class="lot" aria-hidden="true">
+      <span class="lot__tape"></span>
+      <div class="lot__art">
+        <svg viewBox="0 0 160 130" focusable="false">
+          <rect width="160" height="130" fill="#e8d8b8"/>
+          <circle cx="118" cy="34" r="26" fill="#d79a4a"/>
+          <path d="M0 82 34 52 62 80 92 44 124 78 160 58V130H0Z" fill="#7d8a6c"/>
+          <path d="M0 102 34 84 64 104 96 78 128 100 160 88V130H0Z" fill="#3f5744"/>
+          <path d="M34 116q0-16 10-23M38 104q-7-2-9-8M42 97q7-3 9-9" fill="none" stroke="#2f4a38" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="34" cy="113" r="2.6" fill="#a84830"/><circle cx="44" cy="104" r="2.4" fill="#a84830"/>
+          <rect x="102" y="86" width="24" height="18" fill="#f3ecdd"/>
+          <path d="M99 86 114 74 129 86Z" fill="#a84830"/>
+        </svg>
+      </div>
+      <p class="lot__eyebrow">GUJI, ETHIOPIA</p>
+      <p class="lot__title">SUNRISE</p>
+      <p class="lot__meta">WASHED · 1,950 M</p>
+    </div>
+
+    <div class="tags" id="tags">
+      <button class="tag tag--jasmine" type="button" aria-label="可拖拽风味标签：茉莉。用方向键移动，按 Home 归位。" aria-describedby="hint">
+        <span class="tag__dot"></span><span class="tag__copy"><span class="tag__name">茉莉</span><span class="tag__meta">NOTE 01</span></span>
+      </button>
+      <button class="tag tag--peach" type="button" aria-label="可拖拽风味标签：黄桃。用方向键移动，按 Home 归位。" aria-describedby="hint">
+        <span class="tag__dot"></span><span class="tag__copy"><span class="tag__name">黄桃</span><span class="tag__meta">NOTE 02</span></span>
+      </button>
+      <button class="tag tag--bergamot" type="button" aria-label="可拖拽风味标签：佛手柑。用方向键移动，按 Home 归位。" aria-describedby="hint">
+        <span class="tag__dot"></span><span class="tag__copy"><span class="tag__name">佛手柑</span><span class="tag__meta">NOTE 03</span></span>
+      </button>
+      <button class="tag tag--cocoa" type="button" aria-label="可拖拽风味标签：可可。用方向键移动，按 Home 归位。" aria-describedby="hint">
+        <span class="tag__dot"></span><span class="tag__copy"><span class="tag__name">可可</span><span class="tag__meta">NOTE 04</span></span>
+      </button>
+    </div>
+  </div>
+
+  <footer class="demo__foot">
+    <button class="tidy" id="tidy" type="button">整理桌面 / Tidy</button>
+    <span class="demo__meta">grab · drag · keyboard</span>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+  </footer>
+</main>
+<script src="demo.js"></script>
+</body>
+</html>

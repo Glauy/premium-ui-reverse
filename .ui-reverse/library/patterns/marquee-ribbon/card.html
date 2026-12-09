@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern Card — Marquee Ribbon — PATTERN / 模式卡</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../dashboard/dashboard.css">
+</head>
+<body>
+<div class="reader-shell">
+<header class="reader-header">
+  <p class="dash-kicker">PREMIUM UI REVERSE / PATTERN / 模式卡</p>
+  <nav class="reader-nav" aria-label="阅读导航">
+    <a href="../../../index.html">← 返回工作区首页</a>
+  </nav>
+  <p class="reader-source">源文件：<code>card.md</code></p>
+</header>
+<main class="reader-content">
+<h1>Pattern Card — Marquee Ribbon</h1>
+<section class="pattern-stage" aria-label="真实组件 Demo">
+  <div class="pattern-stage__bar">
+    <p class="dash-kicker">LIVE COMPONENT / 真实效果</p>
+    <a href="demo/index.html" target="_blank" rel="noreferrer noopener">Open standalone ↗</a>
+  </div>
+  <div class="pattern-stage__viewport">
+    <iframe src="demo/index.html" title="Pattern Card — Marquee Ribbon live demo" loading="lazy"></iframe>
+  </div>
+  <p class="pattern-stage__note">固定舞台中的真实组件；下方是规格与实现要点，完整代码在 <code>demo/</code> 里。</p>
+</section>
+<h2>Identity</h2>
+<ul><li><strong>Pattern ID</strong>：<code>marquee-ribbon</code></li><li><strong>Name</strong>：跑马灯缎带 / Marquee ribbon</li><li><strong>Source site</strong>：Victoria Lavine — https://www.victorialavine.com/</li><li><strong>Source run</strong>：<code>fieldnote-coffee</code></li><li><strong>Source product</strong>：Fieldnote Coffee Roasters / 田野笔记咖啡</li><li><strong>Related signature moment</strong>：M3（跑马灯缎带）</li><li><strong>Tags</strong>：marquee, rhythm, social-proof, divider, reduced-motion, aria-hidden</li><li><strong>Demo path</strong>：<code>library/patterns/marquee-ribbon/demo/index.html</code></li></ul>
+<h2>Live Demo</h2>
+<p><a href="demo/index.html">打开独立 Demo</a> — 真实滚动缎带；阅读版会把它嵌入固定舞台。</p>
+<h2>Problem / Intent</h2>
+<ul><li><strong>What user problem does this pattern solve?</strong> 在长页面里提供节奏、分隔和社会证明，同时不要求用户阅读；它是「移动的留白」。</li><li><strong>Why does it feel good?</strong> 重复短语 + 缓慢线性运动像背景呼吸；缎带的旋转/颜色变化给页面分段，比一条直线更符合纸品/剪贴簿世界。</li><li><strong>Where should it be used?</strong> 编辑型品牌页、活动页、作品集、品牌宣言、奖项/社会证明带。</li><li><strong>Where should it not be used?</strong> 信息密度高、需要快速扫读的工具型页面；不要把关键信息只放在跑马灯里。</li></ul>
+<h2>Interaction Spec</h2>
+<ul><li><strong>Trigger</strong>：continuous；hover / focus-within 暂停。</li><li><strong>Feedback / behavior</strong>：文案复制一组，<code>translateX(-50%)</code> 无缝循环；长时长（42–55s）；部分缎带旋转 -2°~2°。</li><li><strong>Timing / easing</strong>：<code>linear infinite</code>；时长随内容长度调整，不要过快。</li><li><strong>States</strong>：default / paused / reduced-motion static。</li><li><strong>Constraints</strong>：文字必须可读；不要用超快速度制造「科技感」；不要让缎带撑出横向滚动条；容器 <code>aria-hidden="true"</code>。</li><li><strong>Input methods</strong>：mouse hover（暂停）；键盘不需要聚焦，因为信息在正文可读。</li></ul>
+<h2>Implementation</h2>
+<ul><li><strong>HTML</strong>：<code>demo/index.html</code> — 两条缎带、复制组、<code>tabindex="0"</code>、<code>aria-label</code>。</li><li><strong>CSS</strong>：<code>demo/demo.css</code> — <code>marquee</code> 22s/28s、hover/焦点暂停、reduced-motion 静态。</li><li><strong>JS</strong>：无。</li><li><strong>Dependencies</strong>：无。</li></ul>
+<blockquote><p>真实效果优先：完整代码在 <code>demo/</code> 的三个文件里，卡片只保留实现要点。</p></blockquote>
+<h2>Adaptation</h2>
+<ul><li><strong>Mobile / touch</strong>：字号缩小但保持可读；旋转角度可减小；不要阻断页面滚动。</li><li><strong>Reduced motion</strong>：停止动画，隐藏重复组，允许横向滚动阅读；信息不丢失。</li><li><strong>Performance</strong>：只动画 transform；每组 4–6 个短语；不要用大量 DOM 节点。</li><li><strong>Accessibility</strong>：容器 <code>aria-hidden="true"</code>；关键信息在正文可读；不要用跑马灯作为唯一信息来源。</li></ul>
+<h2>Use Cases</h2>
+<ul><li><strong>Suitable verticals / pages</strong>：品牌宣言、奖项/媒体带、产地事实、活动倒计时（谨慎）、产品标签。</li><li><strong>Variations</strong>：<ul><li>纸胶带风格（半透明、撕边）；</li><li>印章风格（重复小字 + 星号）；</li><li>双色缎带（品牌色 + 强调色）；</li><li>交互式「暂停/播放」按钮（如果信息重要）。</li></ul></li><li><strong>Related patterns</strong>：<code>draggable-tasting-tags</code>、<code>paper-artifact-hover</code>。</li></ul>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "site": "victorialavine",
+  "run": "fieldnote-coffee",
+  "model": "deepseek-v4.1-flash",
+  "agent": "opencode",
+  "url": "https://www.victorialavine.com/",
+  "title": "Victoria Lavine | Internationally Bestselling Romance Author",
+  "created_at": "2026-12-09T00:43:54+08:00",
+  "capture_dir": "sites/victorialavine/runs/fieldnote-coffee/captures/20261209-004354",
+  "files": [
+    {
+      "kind": "screenshot",
+      "path": "sites/victorialavine/runs/fieldnote-coffee/captures/20261209-004354/screenshots/hero-desktop.png",
+      "sha256": "73F6C1310FAA89A40E343C92A24903CADBB0DB8C8E4DA4A8F2621CEFCDAD7A70",
+      "bytes": 437745,
+      "source": "Playwright MCP viewport screenshot"
+    },
+    {
+      "kind": "screenshot",
+      "path": "sites/victorialavine/runs/fieldnote-coffee/captures/20261209-004354/screenshots/full-page-desktop.png",
+      "sha256": "93EE1D59AA1B689B2C6E14D7B124B0D9A3ED02D677964A568F399D67D713D803",
+      "bytes": 1996328,
+      "source": "Playwright MCP full-page screenshot"
+    },
+    {
+      "kind": "accessibility-snapshot",
+      "path": "sites/victorialavine/runs/fieldnote-coffee/captures/20261209-004354/accessibility-snapshot.yml",
+      "sha256": "66B85FE33AE4E82404B86CE5A11AAF91129B9B4FB633FDB6EC50578D94021E8E",
+      "bytes": 25496,
+      "source": "Playwright MCP accessibility snapshot"
+    }
+  ],
+  "notes": "Raw evidence is immutable. Future captures use a new timestamp directory."
+}

@@ -1,0 +1,302 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - navigation [ref=e4]:
+        - generic [ref=e5]:
+          - link "Books" [ref=e6] [cursor=pointer]:
+            - /url: /#books
+          - link "About" [ref=e7] [cursor=pointer]:
+            - /url: /#about
+          - link "Newsletter" [ref=e8] [cursor=pointer]:
+            - /url: /#newsletter
+        - link [ref=e9] [cursor=pointer]:
+          - /url: /
+          - img "Victoria Lavine" [ref=e10]
+        - generic [ref=e11]:
+          - link "Events" [ref=e12] [cursor=pointer]:
+            - /url: /#events
+          - link "Book Clubs" [ref=e13] [cursor=pointer]:
+            - /url: /book-clubs
+          - link "Contact" [ref=e14] [cursor=pointer]:
+            - /url: /#contact
+    - main [ref=e15]:
+      - generic [ref=e37]:
+        - img "Victoria Lavine" [ref=e41]
+        - generic [ref=e42]:
+          - generic [ref=e43]:
+            - heading "Victoria Lavine" [level=1] [ref=e44]
+            - img "Victoria Lavine" [ref=e45]
+          - paragraph [ref=e46]: Fall in love laughing
+      - generic [ref=e47]:
+        - generic [ref=e50]:
+          - generic [ref=e51]:
+            - generic [ref=e52]: INTERNATIONALLY BESTSELLING ROMANCE AUTHOR ✦
+            - generic [ref=e53]: INTERNATIONALLY BESTSELLING ROMANCE AUTHOR ✦
+            - generic [ref=e54]: INTERNATIONALLY BESTSELLING ROMANCE AUTHOR ✦
+            - generic [ref=e55]: INTERNATIONALLY BESTSELLING ROMANCE AUTHOR ✦
+            - generic [ref=e56]: INTERNATIONALLY BESTSELLING ROMANCE AUTHOR ✦
+            - generic [ref=e57]: INTERNATIONALLY BESTSELLING ROMANCE AUTHOR ✦
+            - generic [ref=e58]: INTERNATIONALLY BESTSELLING ROMANCE AUTHOR ✦
+            - generic [ref=e59]: INTERNATIONALLY BESTSELLING ROMANCE AUTHOR ✦
+          - generic [aria-hidden] [ref=e60]:
+            - generic [ref=e61]: INTERNATIONALLY BESTSELLING ROMANCE AUTHOR ✦
+            - generic [ref=e62]: INTERNATIONALLY BESTSELLING ROMANCE AUTHOR ✦
+            - generic [ref=e63]: INTERNATIONALLY BESTSELLING ROMANCE AUTHOR ✦
+            - generic [ref=e64]: INTERNATIONALLY BESTSELLING ROMANCE AUTHOR ✦
+            - generic [ref=e65]: INTERNATIONALLY BESTSELLING ROMANCE AUTHOR ✦
+            - generic [ref=e66]: INTERNATIONALLY BESTSELLING ROMANCE AUTHOR ✦
+            - generic [ref=e67]: INTERNATIONALLY BESTSELLING ROMANCE AUTHOR ✦
+            - generic [ref=e68]: INTERNATIONALLY BESTSELLING ROMANCE AUTHOR ✦
+        - generic [ref=e69]:
+          - generic [ref=e70]:
+            - generic [ref=e71]: Ready to swoon?
+            - heading "THE BOOKS" [level=2] [ref=e72]
+          - generic [ref=e73]:
+            - link [ref=e74] [cursor=pointer]:
+              - /url: /books/any-trope-but-you
+              - article [ref=e75]:
+                - img "Cover of Any Trope But You" [ref=e78]
+                - generic [ref=e79]:
+                  - heading "ANY TROPE BUT YOU" [level=3] [ref=e80]
+                  - paragraph [ref=e81]: A bestselling romance author flees to Alaska to reinvent herself and write her first murder mystery, but the rugged resort proprietor soon has her fearing she’s living in a rom-com plot instead in this earnestly spectacular debut by a stunning new voice.
+                  - generic [ref=e82]: Read More
+            - link [ref=e85] [cursor=pointer]:
+              - /url: /books/not-that-kind-of-proposal
+              - article [ref=e86]:
+                - img "Cover of Not That Kind Of Proposal" [ref=e89]
+                - generic [ref=e90]:
+                  - heading "NOT THAT KIND OF PROPOSAL" [level=3] [ref=e91]
+                  - paragraph [ref=e92]: From the internationally bestselling author of Any Trope but You comes an enemies-to-lovers rom-com about a hopeless romantic wedding planner and the cynical divorce lawyer forced to help her plan her ex’s wedding.
+                  - generic [ref=e93]: Read More
+        - generic [ref=e98]:
+          - generic [ref=e99]:
+            - generic [ref=e100]: "“I have two words: sauna scene. You’re welcome.” —Amazon, Best Romance Books of 2025 ✦"
+            - generic [ref=e101]: “Fans of Emily Henry’s Beach Read, prepare to be wooed by Victoria Lavine’s debut book…” —Harper’s Bazaar, 25 Best Books Coming Out This Spring ✦
+            - generic [ref=e102]: “Victoria Lavine is your next auto-buy author.” —Tarah DeWitt, USA Today bestselling author ✦
+            - generic [ref=e103]: "“I have two words: sauna scene. You’re welcome.” —Amazon, Best Romance Books of 2025 ✦"
+            - generic [ref=e104]: “Fans of Emily Henry’s Beach Read, prepare to be wooed by Victoria Lavine’s debut book…” —Harper’s Bazaar, 25 Best Books Coming Out This Spring ✦
+            - generic [ref=e105]: “Victoria Lavine is your next auto-buy author.” —Tarah DeWitt, USA Today bestselling author ✦
+            - generic [ref=e106]: "“I have two words: sauna scene. You’re welcome.” —Amazon, Best Romance Books of 2025 ✦"
+            - generic [ref=e107]: “Fans of Emily Henry’s Beach Read, prepare to be wooed by Victoria Lavine’s debut book…” —Harper’s Bazaar, 25 Best Books Coming Out This Spring ✦
+            - generic [ref=e108]: “Victoria Lavine is your next auto-buy author.” —Tarah DeWitt, USA Today bestselling author ✦
+            - generic [ref=e109]: "“I have two words: sauna scene. You’re welcome.” —Amazon, Best Romance Books of 2025 ✦"
+            - generic [ref=e110]: “Fans of Emily Henry’s Beach Read, prepare to be wooed by Victoria Lavine’s debut book…” —Harper’s Bazaar, 25 Best Books Coming Out This Spring ✦
+            - generic [ref=e111]: “Victoria Lavine is your next auto-buy author.” —Tarah DeWitt, USA Today bestselling author ✦
+            - generic [ref=e112]: "“I have two words: sauna scene. You’re welcome.” —Amazon, Best Romance Books of 2025 ✦"
+            - generic [ref=e113]: “Fans of Emily Henry’s Beach Read, prepare to be wooed by Victoria Lavine’s debut book…” —Harper’s Bazaar, 25 Best Books Coming Out This Spring ✦
+            - generic [ref=e114]: “Victoria Lavine is your next auto-buy author.” —Tarah DeWitt, USA Today bestselling author ✦
+            - generic [ref=e115]: "“I have two words: sauna scene. You’re welcome.” —Amazon, Best Romance Books of 2025 ✦"
+            - generic [ref=e116]: “Fans of Emily Henry’s Beach Read, prepare to be wooed by Victoria Lavine’s debut book…” —Harper’s Bazaar, 25 Best Books Coming Out This Spring ✦
+            - generic [ref=e117]: “Victoria Lavine is your next auto-buy author.” —Tarah DeWitt, USA Today bestselling author ✦
+            - generic [ref=e118]: "“I have two words: sauna scene. You’re welcome.” —Amazon, Best Romance Books of 2025 ✦"
+            - generic [ref=e119]: “Fans of Emily Henry’s Beach Read, prepare to be wooed by Victoria Lavine’s debut book…” —Harper’s Bazaar, 25 Best Books Coming Out This Spring ✦
+            - generic [ref=e120]: “Victoria Lavine is your next auto-buy author.” —Tarah DeWitt, USA Today bestselling author ✦
+            - generic [ref=e121]: "“I have two words: sauna scene. You’re welcome.” —Amazon, Best Romance Books of 2025 ✦"
+            - generic [ref=e122]: “Fans of Emily Henry’s Beach Read, prepare to be wooed by Victoria Lavine’s debut book…” —Harper’s Bazaar, 25 Best Books Coming Out This Spring ✦
+            - generic [ref=e123]: “Victoria Lavine is your next auto-buy author.” —Tarah DeWitt, USA Today bestselling author ✦
+          - generic [aria-hidden] [ref=e124]:
+            - generic [ref=e125]: "“I have two words: sauna scene. You’re welcome.” —Amazon, Best Romance Books of 2025 ✦"
+            - generic [ref=e126]: “Fans of Emily Henry’s Beach Read, prepare to be wooed by Victoria Lavine’s debut book…” —Harper’s Bazaar, 25 Best Books Coming Out This Spring ✦
+            - generic [ref=e127]: “Victoria Lavine is your next auto-buy author.” —Tarah DeWitt, USA Today bestselling author ✦
+            - generic [ref=e128]: "“I have two words: sauna scene. You’re welcome.” —Amazon, Best Romance Books of 2025 ✦"
+            - generic [ref=e129]: “Fans of Emily Henry’s Beach Read, prepare to be wooed by Victoria Lavine’s debut book…” —Harper’s Bazaar, 25 Best Books Coming Out This Spring ✦
+            - generic [ref=e130]: “Victoria Lavine is your next auto-buy author.” —Tarah DeWitt, USA Today bestselling author ✦
+            - generic [ref=e131]: "“I have two words: sauna scene. You’re welcome.” —Amazon, Best Romance Books of 2025 ✦"
+            - generic [ref=e132]: “Fans of Emily Henry’s Beach Read, prepare to be wooed by Victoria Lavine’s debut book…” —Harper’s Bazaar, 25 Best Books Coming Out This Spring ✦
+            - generic [ref=e133]: “Victoria Lavine is your next auto-buy author.” —Tarah DeWitt, USA Today bestselling author ✦
+            - generic [ref=e134]: "“I have two words: sauna scene. You’re welcome.” —Amazon, Best Romance Books of 2025 ✦"
+            - generic [ref=e135]: “Fans of Emily Henry’s Beach Read, prepare to be wooed by Victoria Lavine’s debut book…” —Harper’s Bazaar, 25 Best Books Coming Out This Spring ✦
+            - generic [ref=e136]: “Victoria Lavine is your next auto-buy author.” —Tarah DeWitt, USA Today bestselling author ✦
+            - generic [ref=e137]: "“I have two words: sauna scene. You’re welcome.” —Amazon, Best Romance Books of 2025 ✦"
+            - generic [ref=e138]: “Fans of Emily Henry’s Beach Read, prepare to be wooed by Victoria Lavine’s debut book…” —Harper’s Bazaar, 25 Best Books Coming Out This Spring ✦
+            - generic [ref=e139]: “Victoria Lavine is your next auto-buy author.” —Tarah DeWitt, USA Today bestselling author ✦
+            - generic [ref=e140]: "“I have two words: sauna scene. You’re welcome.” —Amazon, Best Romance Books of 2025 ✦"
+            - generic [ref=e141]: “Fans of Emily Henry’s Beach Read, prepare to be wooed by Victoria Lavine’s debut book…” —Harper’s Bazaar, 25 Best Books Coming Out This Spring ✦
+            - generic [ref=e142]: “Victoria Lavine is your next auto-buy author.” —Tarah DeWitt, USA Today bestselling author ✦
+            - generic [ref=e143]: "“I have two words: sauna scene. You’re welcome.” —Amazon, Best Romance Books of 2025 ✦"
+            - generic [ref=e144]: “Fans of Emily Henry’s Beach Read, prepare to be wooed by Victoria Lavine’s debut book…” —Harper’s Bazaar, 25 Best Books Coming Out This Spring ✦
+            - generic [ref=e145]: “Victoria Lavine is your next auto-buy author.” —Tarah DeWitt, USA Today bestselling author ✦
+            - generic [ref=e146]: "“I have two words: sauna scene. You’re welcome.” —Amazon, Best Romance Books of 2025 ✦"
+            - generic [ref=e147]: “Fans of Emily Henry’s Beach Read, prepare to be wooed by Victoria Lavine’s debut book…” —Harper’s Bazaar, 25 Best Books Coming Out This Spring ✦
+            - generic [ref=e148]: “Victoria Lavine is your next auto-buy author.” —Tarah DeWitt, USA Today bestselling author ✦
+      - generic [ref=e149]:
+        - generic [ref=e150]:
+          - generic [ref=e151]:
+            - generic [ref=e152]: Meet the author
+            - heading "ABOUT VICTORIA" [level=2] [ref=e153]
+          - generic [ref=e154]:
+            - generic [ref=e156]:
+              - img "Victoria Lavine" [ref=e160]
+              - img "Victoria Lavine" [ref=e163]
+            - generic [ref=e165]:
+              - generic [ref=e166]:
+                - paragraph [ref=e167]: Victoria Lavine is an internationally bestselling romcom author who believes that the best love stories should make you laugh, swoon, and fan yourself (sometimes all at once). Her love of romance novels started in high school with a crate of old bodice rippers and a wink from her local librarian.
+                - paragraph [ref=e168]: Now she writes her own Happily Ever Afters when she’s not being bossed around by her two cats, enjoying the great state of Maine with her husband and two kids, or coming up with excellent reasons to make her next latte.
+                - paragraph [ref=e169]: Her books have been translated into multiple languages and have helped readers around the world fall in love laughing.
+              - generic [ref=e170]:
+                - generic [ref=e171]: Fun fact
+                - paragraph [ref=e172]: The setting of Any Trope but You is inspired by Victoria’s childhood in Fairbanks, Alaska. So is Bullwinkle, who is based on the neighborhood moose she used to feed illegal carrots to in her backyard.
+        - generic [ref=e175]:
+          - generic [ref=e176]:
+            - generic [ref=e177]: COFFEE ✦
+            - generic [ref=e178]: CATS ✦
+            - generic [ref=e179]: ROMCOMS ✦
+            - generic [ref=e180]: COFFEE ✦
+            - generic [ref=e181]: CATS ✦
+            - generic [ref=e182]: ROMCOMS ✦
+            - generic [ref=e183]: COFFEE ✦
+            - generic [ref=e184]: CATS ✦
+            - generic [ref=e185]: ROMCOMS ✦
+            - generic [ref=e186]: COFFEE ✦
+            - generic [ref=e187]: CATS ✦
+            - generic [ref=e188]: ROMCOMS ✦
+            - generic [ref=e189]: COFFEE ✦
+            - generic [ref=e190]: CATS ✦
+            - generic [ref=e191]: ROMCOMS ✦
+            - generic [ref=e192]: COFFEE ✦
+            - generic [ref=e193]: CATS ✦
+            - generic [ref=e194]: ROMCOMS ✦
+            - generic [ref=e195]: COFFEE ✦
+            - generic [ref=e196]: CATS ✦
+            - generic [ref=e197]: ROMCOMS ✦
+            - generic [ref=e198]: COFFEE ✦
+            - generic [ref=e199]: CATS ✦
+            - generic [ref=e200]: ROMCOMS ✦
+          - generic [aria-hidden] [ref=e201]:
+            - generic [ref=e202]: COFFEE ✦
+            - generic [ref=e203]: CATS ✦
+            - generic [ref=e204]: ROMCOMS ✦
+            - generic [ref=e205]: COFFEE ✦
+            - generic [ref=e206]: CATS ✦
+            - generic [ref=e207]: ROMCOMS ✦
+            - generic [ref=e208]: COFFEE ✦
+            - generic [ref=e209]: CATS ✦
+            - generic [ref=e210]: ROMCOMS ✦
+            - generic [ref=e211]: COFFEE ✦
+            - generic [ref=e212]: CATS ✦
+            - generic [ref=e213]: ROMCOMS ✦
+            - generic [ref=e214]: COFFEE ✦
+            - generic [ref=e215]: CATS ✦
+            - generic [ref=e216]: ROMCOMS ✦
+            - generic [ref=e217]: COFFEE ✦
+            - generic [ref=e218]: CATS ✦
+            - generic [ref=e219]: ROMCOMS ✦
+            - generic [ref=e220]: COFFEE ✦
+            - generic [ref=e221]: CATS ✦
+            - generic [ref=e222]: ROMCOMS ✦
+            - generic [ref=e223]: COFFEE ✦
+            - generic [ref=e224]: CATS ✦
+            - generic [ref=e225]: ROMCOMS ✦
+      - generic [ref=e226]:
+        - generic [ref=e227]:
+          - generic [ref=e228]:
+            - generic [ref=e229]: Let's meet IRL
+            - heading "UPCOMING EVENTS" [level=2] [ref=e230]
+            - paragraph [ref=e231]: Meet Victoria in person at book signings, conferences, and virtual events!
+          - generic [ref=e232]:
+            - article [ref=e233]:
+              - generic [ref=e239]:
+                - heading "LOVE LIT CON 2025 conference" [level=3] [ref=e240]:
+                  - text: LOVE LIT CON 2025
+                  - generic [ref=e241]: conference
+                - generic [ref=e242]:
+                  - generic [ref=e243]: Feb 13-15, 2026
+                  - generic [ref=e246]: San Diego, CA
+                - paragraph [ref=e250]: Stop by Victoria's booth for a book signing and say hello!
+                - link "Learn More" [ref=e251] [cursor=pointer]:
+                  - /url: https://lovelit.com/
+            - article [ref=e256]:
+              - generic [ref=e261]:
+                - heading "PORTLAND LITERARY CLUB book club" [level=3] [ref=e262]:
+                  - text: PORTLAND LITERARY CLUB
+                  - generic [ref=e263]: book club
+                - generic [ref=e264]:
+                  - generic [ref=e265]: POSTPONED — New Date TBD
+                  - generic [ref=e268]: Novel Book Bar, Portland, ME
+                - paragraph [ref=e272]: Join Victoria for a book club discussion of 'Any Trope But You' at Novel Book Bar!
+            - article [ref=e273]:
+              - generic [ref=e281]:
+                - 'heading "LAUNCH EVENT: NOT THAT KIND OF PROPOSAL signing" [level=3] [ref=e282]':
+                  - text: "LAUNCH EVENT: NOT THAT KIND OF PROPOSAL"
+                  - generic [ref=e283]: signing
+                - generic [ref=e284]:
+                  - generic [ref=e285]: July 21, 2026
+                  - generic [ref=e288]: Grump & Sunshine Bookshop, Portland, ME
+                - paragraph [ref=e292]: Celebrate the release of 'Not That Kind Of Proposal' with Victoria at her local bookshop!
+          - paragraph [ref=e294]:
+            - text: Follow Victoria on
+            - link "Instagram" [ref=e295] [cursor=pointer]:
+              - /url: https://instagram.com/victorialavinewrites
+            - text: to stay updated on events!
+        - generic [ref=e298]:
+          - generic [ref=e299]:
+            - generic [ref=e300]: “A love letter to 'romancelandia' and the tropes it celebrates.” —LibraryReads Top Ten Books for April 2025 ✦
+            - generic [ref=e301]: “Lavine's debut is like a mug of decadent hot chocolate that you've developed feelings for.” —Laura Piper Lee, Author of Hannah Tate, Beyond Repair ✦
+            - generic [ref=e302]: “A love letter to 'romancelandia' and the tropes it celebrates.” —LibraryReads Top Ten Books for April 2025 ✦
+            - generic [ref=e303]: “Lavine's debut is like a mug of decadent hot chocolate that you've developed feelings for.” —Laura Piper Lee, Author of Hannah Tate, Beyond Repair ✦
+            - generic [ref=e304]: “A love letter to 'romancelandia' and the tropes it celebrates.” —LibraryReads Top Ten Books for April 2025 ✦
+            - generic [ref=e305]: “Lavine's debut is like a mug of decadent hot chocolate that you've developed feelings for.” —Laura Piper Lee, Author of Hannah Tate, Beyond Repair ✦
+            - generic [ref=e306]: “A love letter to 'romancelandia' and the tropes it celebrates.” —LibraryReads Top Ten Books for April 2025 ✦
+            - generic [ref=e307]: “Lavine's debut is like a mug of decadent hot chocolate that you've developed feelings for.” —Laura Piper Lee, Author of Hannah Tate, Beyond Repair ✦
+            - generic [ref=e308]: “A love letter to 'romancelandia' and the tropes it celebrates.” —LibraryReads Top Ten Books for April 2025 ✦
+            - generic [ref=e309]: “Lavine's debut is like a mug of decadent hot chocolate that you've developed feelings for.” —Laura Piper Lee, Author of Hannah Tate, Beyond Repair ✦
+            - generic [ref=e310]: “A love letter to 'romancelandia' and the tropes it celebrates.” —LibraryReads Top Ten Books for April 2025 ✦
+            - generic [ref=e311]: “Lavine's debut is like a mug of decadent hot chocolate that you've developed feelings for.” —Laura Piper Lee, Author of Hannah Tate, Beyond Repair ✦
+            - generic [ref=e312]: “A love letter to 'romancelandia' and the tropes it celebrates.” —LibraryReads Top Ten Books for April 2025 ✦
+            - generic [ref=e313]: “Lavine's debut is like a mug of decadent hot chocolate that you've developed feelings for.” —Laura Piper Lee, Author of Hannah Tate, Beyond Repair ✦
+            - generic [ref=e314]: “A love letter to 'romancelandia' and the tropes it celebrates.” —LibraryReads Top Ten Books for April 2025 ✦
+            - generic [ref=e315]: “Lavine's debut is like a mug of decadent hot chocolate that you've developed feelings for.” —Laura Piper Lee, Author of Hannah Tate, Beyond Repair ✦
+          - generic [aria-hidden] [ref=e316]:
+            - generic [ref=e317]: “A love letter to 'romancelandia' and the tropes it celebrates.” —LibraryReads Top Ten Books for April 2025 ✦
+            - generic [ref=e318]: “Lavine's debut is like a mug of decadent hot chocolate that you've developed feelings for.” —Laura Piper Lee, Author of Hannah Tate, Beyond Repair ✦
+            - generic [ref=e319]: “A love letter to 'romancelandia' and the tropes it celebrates.” —LibraryReads Top Ten Books for April 2025 ✦
+            - generic [ref=e320]: “Lavine's debut is like a mug of decadent hot chocolate that you've developed feelings for.” —Laura Piper Lee, Author of Hannah Tate, Beyond Repair ✦
+            - generic [ref=e321]: “A love letter to 'romancelandia' and the tropes it celebrates.” —LibraryReads Top Ten Books for April 2025 ✦
+            - generic [ref=e322]: “Lavine's debut is like a mug of decadent hot chocolate that you've developed feelings for.” —Laura Piper Lee, Author of Hannah Tate, Beyond Repair ✦
+            - generic [ref=e323]: “A love letter to 'romancelandia' and the tropes it celebrates.” —LibraryReads Top Ten Books for April 2025 ✦
+            - generic [ref=e324]: “Lavine's debut is like a mug of decadent hot chocolate that you've developed feelings for.” —Laura Piper Lee, Author of Hannah Tate, Beyond Repair ✦
+            - generic [ref=e325]: “A love letter to 'romancelandia' and the tropes it celebrates.” —LibraryReads Top Ten Books for April 2025 ✦
+            - generic [ref=e326]: “Lavine's debut is like a mug of decadent hot chocolate that you've developed feelings for.” —Laura Piper Lee, Author of Hannah Tate, Beyond Repair ✦
+            - generic [ref=e327]: “A love letter to 'romancelandia' and the tropes it celebrates.” —LibraryReads Top Ten Books for April 2025 ✦
+            - generic [ref=e328]: “Lavine's debut is like a mug of decadent hot chocolate that you've developed feelings for.” —Laura Piper Lee, Author of Hannah Tate, Beyond Repair ✦
+            - generic [ref=e329]: “A love letter to 'romancelandia' and the tropes it celebrates.” —LibraryReads Top Ten Books for April 2025 ✦
+            - generic [ref=e330]: “Lavine's debut is like a mug of decadent hot chocolate that you've developed feelings for.” —Laura Piper Lee, Author of Hannah Tate, Beyond Repair ✦
+            - generic [ref=e331]: “A love letter to 'romancelandia' and the tropes it celebrates.” —LibraryReads Top Ten Books for April 2025 ✦
+            - generic [ref=e332]: “Lavine's debut is like a mug of decadent hot chocolate that you've developed feelings for.” —Laura Piper Lee, Author of Hannah Tate, Beyond Repair ✦
+      - generic [ref=e334]:
+        - generic [ref=e335]:
+          - generic [ref=e336]: I don't bite
+          - heading "GET IN TOUCH" [level=2] [ref=e337]
+        - generic [ref=e338]:
+          - generic [ref=e339]:
+            - heading "LITERARY REPRESENTATION" [level=3] [ref=e345]
+            - paragraph [ref=e346]: Jessica Mileo, Inkwell Management
+            - link "jessica@inkwellmanagement.com" [ref=e347] [cursor=pointer]:
+              - /url: mailto:jessica@inkwellmanagement.com
+            - paragraph [ref=e348]: For rights, media inquiries, and business opportunities
+          - generic [ref=e349]:
+            - heading "CONNECT WITH VICTORIA" [level=3] [ref=e354]
+            - link "Follow on Instagram" [ref=e355] [cursor=pointer]:
+              - /url: https://instagram.com/victorialavinewrites
+            - paragraph [ref=e357]: Follow for updates, behind-the-scenes content, and bookish fun!
+        - paragraph [ref=e359]: Victoria loves hearing from readers! While she may not be able to respond to every message personally, she reads and appreciates each one. Connect with her on Instagram for the best chance at a reply!
+      - generic [ref=e364]:
+        - generic [ref=e365]:
+          - generic [ref=e366]: My newsletter
+          - heading "Victoria's Plotting Shed" [level=2] [ref=e367]
+          - paragraph [ref=e368]: Get exclusive content, early announcements, behind-the-scenes peeks, and all the bookish news delivered straight to your inbox.
+        - generic [ref=e369]:
+          - paragraph [ref=e374]: Be the first to know about fun stuff
+          - paragraph [ref=e379]: Get access to exclusive bonus content
+          - paragraph [ref=e386]: Find out about giveaways & special offers
+        - generic [ref=e387]:
+          - link "Subscribe on Substack" [ref=e388] [cursor=pointer]:
+            - /url: https://victorialavinewrites.substack.com/
+          - paragraph [ref=e390]: No spam, just love stories. Unsubscribe anytime.
+  - contentinfo [ref=e391]:
+    - generic [ref=e392]:
+      - paragraph [ref=e394]: Thanks for stopping by!
+      - generic [ref=e395]:
+        - text: © 2026 Victoria Lavine · Made with by
+        - link "James Lavine" [ref=e398] [cursor=pointer]:
+          - /url: https://jameslavine.com

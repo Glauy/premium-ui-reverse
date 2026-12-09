@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern 01 — Diagonal Object Conveyor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main class="demo">
+  <header class="demo-head">
+    <span>PATTERN 01 / DIAGONAL OBJECT CONVEYOR</span>
+    <span class="demo-hint">drag to stir</span>
+  </header>
+
+  <div class="stage" data-stage>
+    <svg class="loop" viewBox="0 0 900 700" aria-hidden="true">
+      <path d="M120 430C20 298 232 96 400 210c112 76 66 250-74 276-146 28-230-122-118-214 118-97 360-92 464 42 90 116 26 256-112 268" />
+    </svg>
+
+    <div class="rail" data-rail>
+      <div class="obj obj--bottle" aria-hidden="true">
+        <span class="bottle-cap"></span>
+        <span class="bottle-glass"><b>FUMO</b><i>smoke, salt<br>&amp; skin</i></span>
+      </div>
+      <div class="obj obj--blotter" aria-hidden="true">
+        <b>FUMO / TEST BLOTTER</b>
+        <em>No. 04</em>
+        <span class="stain"></span>
+        <small>CISTUS · SEA SALT · IRIS</small>
+      </div>
+      <div class="obj obj--resin" aria-hidden="true">
+        <span class="tag">CISTUS<br>ALGARVE</span>
+      </div>
+      <div class="obj obj--tin" aria-hidden="true">
+        <span class="tin-lid"><b>FUMO</b><i>salt salve</i></span>
+      </div>
+      <div class="obj obj--card" aria-hidden="true">
+        <span>SCENT IS A PLACE</span>
+        <em>you can wear.</em>
+        <small>POSTCARD 01 / LISBON</small>
+      </div>
+    </div>
+
+    <div class="stage-copy">
+      <span data-live-label>objects in a loop</span>
+      <span>4 sets · 1 module</span>
+    </div>
+  </div>
+
+  <p class="demo-note">Eight objects, four duplicate sets, one diagonal rail. Drag horizontally to scrub; release and the rail resumes. Reduced motion freezes the rail but keeps drag.</p>
+</main>
+<script src="demo.js"></script>
+</body>
+</html>

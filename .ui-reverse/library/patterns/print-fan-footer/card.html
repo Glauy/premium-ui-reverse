@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern Card — Print Fan Footer — PATTERN / 模式卡</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../dashboard/dashboard.css">
+</head>
+<body>
+<div class="reader-shell">
+<header class="reader-header">
+  <p class="dash-kicker">PREMIUM UI REVERSE / PATTERN / 模式卡</p>
+  <nav class="reader-nav" aria-label="阅读导航">
+    <a href="../../../index.html">← 返回工作区首页</a>
+  </nav>
+  <p class="reader-source">源文件：<code>card.md</code></p>
+</header>
+<main class="reader-content">
+<h1>Pattern Card — Print Fan Footer</h1>
+<section class="pattern-stage" aria-label="真实组件 Demo">
+  <div class="pattern-stage__bar">
+    <p class="dash-kicker">LIVE COMPONENT / 真实效果</p>
+    <a href="demo/index.html" target="_blank" rel="noreferrer noopener">Open standalone ↗</a>
+  </div>
+  <div class="pattern-stage__viewport">
+    <iframe src="demo/index.html" title="Pattern Card — Print Fan Footer live demo" loading="lazy"></iframe>
+  </div>
+  <p class="pattern-stage__note">固定舞台中的真实组件；下方是规格与实现要点，完整代码在 <code>demo/</code> 里。</p>
+</section>
+<h2>Identity</h2>
+<ul><li><strong>Pattern ID</strong>：<code>print-fan-footer</code></li><li><strong>Name</strong>：印刷品扇形页脚 / Print fan footer</li><li><strong>Source site</strong>：Studio Loop — https://www.studioloop.com.br/</li><li><strong>Source run</strong>：<code>fumo-atelier</code></li><li><strong>Source product</strong>：FUMO — Olfactory Atelier</li><li><strong>Related signature moment</strong>：M6（印刷品扇形页脚 + 扇贝边）</li><li><strong>Tags</strong>：footer, print, paper, fan, hover, scallop, brand-world, reduced-motion</li><li><strong>Demo path</strong>：<code>library/patterns/print-fan-footer/demo/index.html</code></li></ul>
+<h2>Live Demo</h2>
+<p><a href="demo/index.html">打开独立 Demo</a> — 5 张纸品扇形；hover 一张会回正/抬起。</p>
+<h2>Problem / Intent</h2>
+<ul><li><strong>What user problem does this pattern solve?</strong> 页脚通常只是链接清单；品牌页需要一个有重量的收束，让人记住“这家品牌的世界”而不只是联系方式。</li><li><strong>Why does it feel good?</strong> 扇形 + 旋转 + 大阴影把屏幕变成一张桌面；每张纸品有自己的内容（试香卡/配方/火柴盒/标本袋/标签打样），观众会想逐个看。扇贝边把深色收尾变成纸张切口。</li><li><strong>Where should it be used?</strong> 纸品、出版、工作室、酒店、香水、手作、任何有实体印刷物的品牌。</li><li><strong>Where should it not be used?</strong> 信息型工具页；需要快速找到法律/联系链接的政府/金融页面；移动端没有足够横向空间时不要强行五张。</li></ul>
+<h2>Interaction Spec</h2>
+<ul><li><strong>Trigger</strong>：页尾进入视口；hover / focus 单张纸品。</li><li><strong>Feedback / behavior</strong>：扇贝边由纸色切成弧线；五张印刷品以 -17°/-8°/0°/9°/18° 展开；hover 回正、上移、阴影加深。</li><li><strong>Timing / easing</strong>：500ms <code>cubic-bezier(.22,.61,.36,1)</code>；移动端只展示 3 张。</li><li><strong>States</strong>：default / hover / focus / reduced-motion / mobile（3 张）。</li><li><strong>Constraints</strong>：纸张内容必须轻、可读；不要让扇形盖住底部法律行；移动端不要用固定定位。</li><li><strong>Input methods</strong>：mouse hover / keyboard focus（demo 中每张纸可聚焦）/ touch 不依赖 hover。</li></ul>
+<h2>Implementation</h2>
+<ul><li><strong>HTML</strong>：<code>demo/index.html</code> — 5 个 <code>.print</code> 纸品；scallop 为 CSS 背景。</li><li><strong>CSS</strong>：<code>demo.css</code> — 绝对定位 + 旋转 + shadow；<code>radial-gradient</code> 扇贝；<code>prefers-reduced-motion</code>。</li><li><strong>JS</strong>：无。</li><li><strong>Dependencies</strong>：无。</li></ul>
+<h2>Adaptation</h2>
+<ul><li><strong>Mobile / touch</strong>：3 张、缩小；正常文档流；hover 仅在支持 hover 的设备启用。</li><li><strong>Reduced motion</strong>：取消旋转/位移；保留阴影与层次。</li><li><strong>Performance</strong>：纯 CSS；5 张纸品；不要加载大图。</li><li><strong>Accessibility</strong>：demo 中纸品可聚焦；如果纸品只是装饰，用 <code>aria-hidden</code> 并在正文/页脚重复关键信息；hover 不能是唯一信息入口。</li></ul>
+<h2>Use Cases</h2>
+<ul><li><strong>Suitable verticals / pages</strong>：香水、出版、陶艺、酒店、咖啡、工作室、展览。</li><li><strong>Variations</strong>：<ul><li>真实照片 + 纸品混合；</li><li>每张纸 hover 翻转显示背面；</li><li>用 scroll 进入时从堆叠展开；</li><li>5 张 → 3 张（移动端/极简品牌）。</li></ul></li><li><strong>Related patterns</strong>：<code>diagonal-object-conveyor</code>、<code>scroll-spotlight-index</code>。</li></ul>
+</main>
+</div>
+</body>
+</html>

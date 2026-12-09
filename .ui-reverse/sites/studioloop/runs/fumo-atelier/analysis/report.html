@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Loop → FUMO：高端 UI 逆向与灵魂再造报告 — RUN REPORT / 分析报告</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../../../dashboard/dashboard.css">
+</head>
+<body>
+<div class="reader-shell">
+<header class="reader-header">
+  <p class="dash-kicker">PREMIUM UI REVERSE / RUN REPORT / 分析报告</p>
+  <nav class="reader-nav" aria-label="阅读导航">
+    <a href="../../../../../index.html">← 返回工作区首页</a>
+  </nav>
+  <p class="reader-source">源文件：<code>report.md</code></p>
+</header>
+<main class="reader-content">
+<h1>Studio Loop → FUMO：高端 UI 逆向与灵魂再造报告</h1>
+<ul><li><strong>Reference</strong>：Studio Loop — Multi-craft Creative Studio</li><li><strong>URL</strong>：https://www.studioloop.com.br/</li><li><strong>Workspace site</strong>：<code>studioloop</code></li><li><strong>Run ID</strong>：<code>fumo-atelier</code></li><li><strong>Model / Agent</strong>：deepseek-v4.1-flash / opencode</li><li><strong>Variant</strong>：A · <strong>Prompt version</strong>：v1</li><li><strong>Analysis date</strong>：2026-12-09</li><li><strong>本 run 采集</strong>：<code>captures/20261209-0925/</code>（桌面 1440×900、移动 390×844，共 24 张截图）</li><li><strong>新产品</strong>：FUMO — Olfactory Atelier / FUMO 气味事务所</li><li><strong>交付</strong>：单页双语 HTML/CSS/JS，无图片依赖，17 张验证截图</li></ul>
+<blockquote><p>证据等级：观察（DOM / computed style / 截图）；推断（滚动监听实现、部分触发条件）；未知（真实触摸手感、表单后端）。文中不把假设写成测量。</p></blockquote>
+<hr>
+<h2>0. 一句话结论</h2>
+<p>Studio Loop 的高级感不来自“深色 + 大字”，而来自四个决策：<strong>每个区块只允许一个主事件；让时间像品牌材料一样持续循环；把所有内容做成印刷物；让“当前项”独占舞台、其余退成书脊。</strong> FUMO 保留这四个决策和六个可感知机制，但把创意服务工作室换成里斯本气味事务所，把棕色/橙色/淡紫换成墨绿黑/纸白/sap 绿，把 3D 玩具拼贴换成玻璃、纸张与配方卡。</p>
+<hr>
+<h2>1. 参考产品上下文</h2>
+<div class="md-table-wrap"><table><thead><tr>
+<th>项目</th><th>观察</th>
+</tr></thead><tbody>
+<tr><td>站点类型</td><td>独立创意工作室品牌站 / 作品集 / 服务介绍</td></tr>
+<tr><td>业务目标</td><td>让潜在客户理解能力宽度并产生项目询盘；兼顾人才与媒体</td></tr>
+<tr><td>主要转化</td><td><code>Start a Project</code>（联系页）；次转化 newsletter / Join the loop</td></tr>
+<tr><td>目标受众</td><td>品牌方、广告公司、平台、策展方、求职者</td></tr>
+<tr><td>内容角色</td><td>首屏人格 → 服务索引 → Who we are → Work → 客户 logo → CTA/newsletter → 印刷品页脚</td></tr>
+<tr><td>语气</td><td>轻松、自信、巴西式的玩心；短句 + 括号 meta + 偶尔自嘲</td></tr>
+<tr><td>信任装置</td><td>Netflix / TikTok / Macy&#x27;s / Paramount / Universal 等客户；TikTok Ad Awards 2025；真实团队照片；具体服务目录</td></tr>
+<tr><td>优化目标</td><td>注意力与可信度优先，转化为辅；不是电商式即时行动</td></tr>
+</tbody></table></div>
+<p><strong>设计意图假设</strong>：站点卖的不是单项服务，而是“这家工作室的世界观 + 可托付的制作能力”。所以首屏不解释服务，而是先让人感到“他们在玩真的”；服务与作品随后提供证据。</p>
+<h3>参考站的可观测事实</h3>
+<ul><li>首屏约 285px/s 的对角静物传送带；物件沿 (285,195)px 步进，每件旋转增加约 28°。</li><li>服务索引 64px / 106.2px 行高；激活态由滚动位置决定（实测 hover 不改变颜色，scroll 改变）。</li><li>作品区为 GSAP pin：桌面 section 5760px，对应 9 个项目；只显示当前项目 5:8 媒体。</li><li>客户 logo 带 46s linear infinite，opacity .38。</li><li>全站固定 grain overlay（FV20.webp，mix-blend-multiply，opacity .2）。</li><li>CTA 102.5px，行级 clip-path 揭示；橙色手写词为 Lottie；半调圆 + stop-motion 贴纸。</li><li>页脚桌面固定，页面通过 margin-bottom 露出；五张 425×311 印刷品以 -30°/-16°/0°/16°/32° 扇形散开。</li><li><strong>无</strong> <code>prefers-reduced-motion</code>；移动 viewport 禁止缩放；hero 图片 alt 为空。</li></ul>
+<hr>
+<h2>2. 八维拆解</h2>
+<h3>2.1 信息架构与视觉重量</h3>
+<p><strong>观察</strong></p>
+<ul><li>首屏没有 CTA，只有品牌 meta、漂浮字碎片与被静物遮住的橙色涂鸦；最大的信息是“这家工作室的世界”。</li><li>服务区五行巨型字是单一视觉事件；作品区一次只让一个项目获得完整媒体卡；宣言区只有一句话。</li><li>层级完全由尺度、颜色透明度和“词内 serif 切换”建立，不靠卡片边框或阴影。</li></ul>
+<p><strong>为什么</strong></p>
+<ul><li>一个区块只允许一个主事件；其余降为 meta、纹理或索引。这样长页面仍然有清晰的“段落记忆”。</li><li>服务索引把能力清单从卡片网格提升为版式海报，让能力本身成为品牌表达。</li></ul>
+<h3>2.2 空间节奏与呼吸</h3>
+<p><strong>观察</strong></p>
+<ul><li>节奏是“暗场（满）→ 亮场（疏）→ 亮场（长横向）→ 亮场（更疏）→ 暗场（满）”。</li><li>gutter 28px/32px；服务行 106px 行高；宣言区 65px 行高 + 巨大上下留白；作品区 pin 成 5760px 的横向走廊。</li><li>服务行左右交替：左、中、右、左、右；每一行都像排版好的目录页。</li></ul>
+<p><strong>为什么</strong></p>
+<ul><li>用密度反差制造段落感；不同区块用不同“呼吸方式”，避免长页疲劳。</li><li>交替对齐让静态服务列表在滚动中保持横向动势。</li></ul>
+<h3>2.3 对比精度</h3>
+<p><strong>观察</strong></p>
+<ul><li>主色只有深棕 <code>#2c180f</code>、纸白 <code>#F7F6F0</code>、墨 <code>#2b190f</code>。</li><li>橙色 <code>#fe3d06</code> 只占极小面积；淡紫 <code>#bfbef5</code> 只用于服务编号/菜单一处。</li><li>非激活内容为 30% 墨色或 <code>#63544b</code>；激活内容才拿到纸白/墨色。</li><li>词内 serif italic + 下划线是主要“设计感”来源。</li></ul>
+<p><strong>为什么</strong></p>
+<ul><li>精确对比 = 让激活态拥有绝对所有权；色彩数量严格受限，所以橙色一出现就像印章。</li><li>用字体切换制造层次，而不是堆叠颜色与阴影。</li></ul>
+<h3>2.4 组件完整性与状态逻辑</h3>
+<p><strong>观察</strong></p>
+<ul><li>导航：下划线 relay；header 下滚隐藏/上滚出现；logo 与导航颜色随区块反转。</li><li>服务索引：只有激活/未激活两态，由滚动决定；没有链接、没有 hover 高亮。</li><li>作品带：激活项目 = 墨色 + 5:8 媒体；未激活 = 30% 墨色 + 竖排书脊。</li><li>菜单：移动端全屏海报式导航；桌面没有汉堡。</li><li>表单：newsletter 输入 + 箭头；错误/成功态未在采集中验证。</li></ul>
+<p><strong>为什么</strong></p>
+<ul><li>状态被压缩到少数关键转换点，用“整个区块的状态”而不是每个按钮的八种状态表达交互。</li><li>代价是 hover、focus、表单反馈不完整——这是参考缺陷，不是要复制的优点。</li></ul>
+<h3>2.5 微交互与时间</h3>
+<p><strong>观察</strong></p>
+<ul><li>首屏 285px/s 连续移动；服务色 500ms；header 350ms；logo 带 46s。</li><li>作品区把垂直滚动映射为横向推进；CTA 行级揭示 + 手写词 Lottie + 贴纸 stop-motion。</li><li>Lenis 平滑滚动；全站 grain。</li><li>没有通用的 150ms hover 弹跳；时间感偏慢、连续、有阻尼。</li></ul>
+<p><strong>为什么</strong></p>
+<ul><li>时间被当作品牌材料：环境循环（首屏、logo、贴纸）+ 滚动叙事（作品带、CTA）。连续“loop”动作对应品牌名 Loop，是母题不是装饰。</li><li>移除动效后页面会突然变硬——这说明动效承担了节奏，而不是附加效果。</li></ul>
+<h3>2.6 内容—界面适配</h3>
+<p><strong>观察</strong></p>
+<ul><li>服务文案 1–3 个词；作品名长度差异大（Macy&#x27;s vs TikTok Ad Awards 2025），竖排 + 150px 列宽 + 横向轨道消化了差异。</li><li>作品媒体统一 5:8；宣言专门按“第一句实心 / 第二句 33%”写。</li><li>CTA 可以容忍定行断行（Let&#x27;s make / something / worth），因为每行单独揭示。</li></ul>
+<p><strong>为什么</strong></p>
+<ul><li>版式是内容定制的，不是通用模板；塞入更多正文或更多服务会立刻破坏海报感。</li><li>核心的“索引 + 舞台”结构可迁移，只要新媒体保持统一比例。</li></ul>
+<h3>2.7 一致性与有意破例</h3>
+<p><strong>观察</strong></p>
+<ul><li>一致：括号式小标签、大号 sans + 单词 serif、细分割线、纸张/颗粒、meta 横尺。</li><li>破例：首屏橙色大涂鸦、CTA 手写词 + stop-motion、页脚照片扇形、移动菜单整屏字体海报。</li><li>破例只出现在世界观入口/出口（hero、CTA、footer、menu），中部内容区保持克制。</li></ul>
+<p><strong>为什么</strong></p>
+<ul><li>破例是情绪节点；一致性让破例更响。</li><li>即使移除 logo 与橙色，仍能靠字体切换、括号标签和编辑式留白辨认同一人格。</li></ul>
+<h3>2.8 品牌与情绪</h3>
+<p><strong>观察</strong></p>
+<ul><li>情绪：温暖、聪明、动手能力强、带一点怀旧印刷文化；不是冷酷的技术工作室。</li><li>手段：深棕而非黑；纸白而非纯白；serif italic 与 sans 混排；手绘线、票据、贴纸、照片边角；真实人物出镜；文案自嘲。</li><li>去掉 logo/品牌色后，仍能从“Deep culture, living language”这种自指文案、服务行的排版游戏和 meta 标签读出同一人格。</li></ul>
+<p><strong>为什么</strong></p>
+<ul><li>品牌不是“高端感”，而是“有品味的顽皮 + 可托付的制作能力”。这同时吸引大客户与创意人才。</li></ul>
+<hr>
+<h2>3. Signature Experience Inventory</h2>
+<div class="md-table-wrap"><table><thead><tr>
+<th>ID</th><th>模式</th><th>触发</th><th>反馈/行为</th><th>时序</th><th>目的</th><th>决策</th>
+</tr></thead><tbody>
+<tr><td>X1</td><td>对角静物传送带</td><td>环境自动</td><td>13 个 WebP 斜轨移动；橙色涂鸦在后方</td><td>≈285px/s linear</td><td>把 Loop 变成物理运动</td><td>Preserve</td></tr>
+<tr><td>X2</td><td>橙色循环涂鸦 Lottie</td><td>环境</td><td>大涂鸦在物件后方绘制/流动</td><td>Lottie</td><td>品牌母题</td><td>Adapt</td></tr>
+<tr><td>X3</td><td>滚动聚光服务索引</td><td>滚动</td><td>一次一行纸白/淡紫，其余暗棕</td><td>500ms</td><td>把目录变成现场</td><td>Preserve</td></tr>
+<tr><td>X4</td><td>交替排版 + scratch 分隔线</td><td>静态</td><td>左/中/右/左/右；词内 serif + 下划线</td><td>—</td><td>海报式目录</td><td>Preserve</td></tr>
+<tr><td>X5</td><td>批注式宣言 + 橙点</td><td>进入视口（推断）</td><td>21 个橙点散在句子上/周围</td><td>内联 transform</td><td>编辑手稿感</td><td>Preserve</td></tr>
+<tr><td>X6</td><td>Pinned 作品胶片</td><td>垂直滚动</td><td>竖排项目名 + 当前项目 5:8 媒体；横向推进</td><td>GSAP pin</td><td>作品走廊</td><td>Preserve</td></tr>
+<tr><td>X7</td><td>客户 logo marquee</td><td>环境</td><td>两组 logo，低透明度循环</td><td>46s linear</td><td>社会证明/呼吸</td><td>Adapt</td></tr>
+<tr><td>X8</td><td>CTA 行揭示 + 手写词 + 半调 + 贴纸</td><td>进入视口</td><td>逐行揭示、下划线、Lottie、漂浮贴纸</td><td>900ms / Lottie</td><td>转化海报</td><td>Preserve</td></tr>
+<tr><td>X9</td><td>印刷品扇形页脚 + 扇贝边</td><td>页尾</td><td>五张印刷品扇形散开；桌面固定揭示</td><td>静态 + reveal</td><td>实体收尾</td><td>Preserve</td></tr>
+<tr><td>X10</td><td>全屏字体海报菜单</td><td>移动端点击</td><td>字号/字体/颜色交替</td><td>~900ms</td><td>菜单即品牌海报</td><td>Preserve</td></tr>
+<tr><td>X11</td><td>Header 隐现 + 区块反色 + relay 下划线</td><td>滚动/悬停</td><td>下滚隐藏、上滚出现、颜色反转</td><td>350ms</td><td>在场但不打扰</td><td>Adapt</td></tr>
+<tr><td>X12</td><td>手绘 loop 固定元素</td><td>未知</td><td>所有测试中 scale=0</td><td>700ms</td><td>未知彩蛋</td><td>Drop</td></tr>
+<tr><td>X13</td><td>全站 grain</td><td>静态</td><td>固定纹理，multiply .2</td><td>—</td><td>统一印刷质感</td><td>Preserve</td></tr>
+<tr><td>X14</td><td>Join-the-loop 全屏 modal</td><td>页脚按钮</td><td>全屏 newsletter/contact</td><td>300ms</td><td>次级转化</td><td>Drop</td></tr>
+</tbody></table></div>
+<p><strong>Cursor / hover / forms / responsive 覆盖</strong></p>
+<ul><li>参考站几乎没有直接操纵；作品带和首屏都是观看式。FUMO 在首屏增加了可拖拽拨动，作为对“观看式循环”的增强。</li><li>链接 relay 下划线保留；未知的 loop 光标不复制；服务 hover 在 FUMO 中补上，作为可达性改进。</li><li>表单错误/成功态在 FUMO 中补齐；移动端作品带保留“当前卡 + 索引”，但改为 sticky 单卡，避免 5:8 媒体在 390px 上被压太小。</li><li>Reduced motion 参考站缺失，FUMO 全部补齐。</li></ul>
+<hr>
+<h2>4. 决策原则（5–8 条）</h2>
+<ol><li><strong>每个主要区块只允许一个“主事件”。</strong> 首屏是传送带，Cabinet 是巨型索引，Atelier 是一句话，Fieldwork 是当前委托，CTA 是那行字。其余降为 meta、纹理或索引。</li><li><strong>对比由角色决定，而不是由“更强”决定。</strong> 激活态拥有 100% 纸白/墨色；非激活退到 32–38%；强调色只占页面极小面积。取舍先于配色。</li><li><strong>时间是一种品牌材料。</strong> 环境循环 + 滚动叙事共同构成 FUMO 的“linger”。不使用通用 150ms hover 弹跳。</li><li><strong>所有区块都应该是印刷物。</strong> 括号标签、横尺、裁切、颗粒、印章、手写线、撕纸边是版式系统，不是贴图。</li><li><strong>玩心只出现在能揭示人格的地方。</strong> Hero、CTA、Footer、Menu 可以放肆；Cabinet 与 Fieldwork 保持克制、清晰、可读。</li><li><strong>作品不是网格，而是一条可被“浏览”的实体索引。</strong> 当前项目获得空间，其余退成书脊；用滚动推进，而不是瀑布流。</li><li><strong>排版必须在两个极端都成立：</strong> 一个词的标题和两行的标题都不能破；字距、行高、斜体切换是结构，不是装饰。</li><li><strong>破例必须发生在过渡处。</strong> 颜色、尺度或动态的突然变化只用于进入/离开；中部内容区保持同一套语法。</li></ol>
+<hr>
+<h2>5. 六个 Signature Moments 与保留契约</h2>
+<h3>M1 — 对角静物传送带</h3>
+<ul><li><strong>Original</strong>：13 个 3D 静物在斜轨上以约 285px/s 移动，角度随位置递增；橙色涂鸦在后方。</li><li><strong>Why</strong>：首屏不是静态海报，而是一张持续创作中的桌面；观看者会停下来确认“这是动图还是可以玩”。</li><li><strong>Preserve</strong>：斜向轨道 + 层级/旋转 + 无限循环的时间感。</li><li><strong>FUMO translation</strong>：香水瓶、试香纸、树脂、火柴盒、亚麻布样、黄铜漏斗、盐罐、明信片在斜轨上移动；后方是 sap 绿“烟圈”线稿；用户可水平拖拽拨动，松手后自动继续。</li><li><strong>Fallback</strong>：reduced motion 停止自动移动并形成静态斜列；拖拽仍可用；触摸只接管水平意图，不阻断垂直滚动。</li><li><strong>Fidelity</strong>：<strong>Preserve</strong>（增强直接操纵）。</li></ul>
+<h3>M2 — 滚动聚光 Cabinet</h3>
+<ul><li><strong>Original</strong>：五行巨型服务名，滚动时只有一行获得纸白/淡紫；其余退到暗棕；scratch 分隔线；左右交替。</li><li><strong>Why</strong>：滚动变成聚光灯，读者被迫一行一行读；目录获得戏剧性。</li><li><strong>Preserve</strong>：一次一行激活 + 交替对齐 + 词内 serif italic/下划线。</li><li><strong>FUMO translation</strong>：五个香型方向（可穿的烟、树脂与皮肤、青与苦、房间与仪式、私人订制）；滚动聚光；hover/focus/tap 也可以选择；每行有 notes、规格、价格与 enquire。</li><li><strong>Fallback</strong>：reduced motion 取消颜色过渡但保留激活逻辑；键盘可聚焦 enquire；点击不强制跳转。</li><li><strong>Fidelity</strong>：<strong>Preserve</strong>。</li></ul>
+<h3>M3 — 批注式宣言与散点</h3>
+<ul><li><strong>Original</strong>：两句话的宣言，第一句实心、第二句 33% 透明；21 个橙点散在句子上/周围；一个词 serif italic。</li><li><strong>Why</strong>：像编辑在校样上做记号，把 About 变成手稿；点提供非文字的节奏。</li><li><strong>Preserve</strong>：批注点系统 + 单句主焦点 + 一个词的字体切换。</li><li><strong>FUMO translation</strong>：“一间小工作室，只痴迷一件事：让空气记住。”配 sap 绿点群、页边注（nose / est. 2019 / Lisbon）与 serif italic；点延迟弹入，移动端减少数量并避开关键字形。</li><li><strong>Fallback</strong>：reduced motion 静态；<code>aria-hidden</code>；不依赖点传达信息。</li><li><strong>Fidelity</strong>：<strong>Preserve</strong>。</li></ul>
+<h3>M4 — Pinned Fieldwork 胶片</h3>
+<ul><li><strong>Original</strong>：Desktop GSAP pin 100vh；项目名竖排 -90°；滚动驱动横向轨道；只有当前项目显示 5:8 媒体。</li><li><strong>Why</strong>：把纵向滚动变成横向胶片；一次只让一个项目占有舞台；名字像书脊，媒体像被抽出的画册。</li><li><strong>Preserve</strong>：竖排名字索引 + 当前项目独占媒体 + 滚动驱动推进 + 未激活退到 30%。</li><li><strong>FUMO translation</strong>：6 个气味委托（Casa da Pedra、Museu do Sal、Atelier No. 4、Quinta do Fumo、Biblioteca Verde、Pavilhão Atlântico）；媒体是试香纸/配方卡；右栏含 client/year/notes/outcome；标签、prev/next、移动端 01–06 index 都可跳转。</li><li><strong>Fallback</strong>：reduced motion 静态六卡网格；移动端 sticky 单卡 + 数字索引；不依赖 hover。</li><li><strong>Fidelity</strong>：<strong>Preserve</strong>（用 CSS sticky 替代 GSAP，降低依赖）。</li></ul>
+<h3>M5 — CTA 转化海报</h3>
+<ul><li><strong>Original</strong>：102.5px 标题逐行 clip-path 揭示；“make” 下划线绘制；橙色手写词 Lottie；半调圆；stop-motion 贴纸；撕纸 newsletter 卡。</li><li><strong>Why</strong>：把联系区做成会动的海报；手写词是人格签名；转化不冰冷。</li><li><strong>Preserve</strong>：逐行揭示 + 手写签名词 + 半调/贴纸拼贴层。</li><li><strong>FUMO translation</strong>：<code>Let's make something worth lingering.</code> / “做一点值得久久不散的气味。”；最后一个词用 sap 绿手绘线进入视口时绘制；半调 + 试香纸/鼻尖贴纸；右侧“气味手记”撕纸卡。</li><li><strong>Fallback</strong>：reduced motion 直接显示所有行与完整手写线；贴纸不漂移；表单仍可提交。</li><li><strong>Fidelity</strong>：<strong>Preserve</strong>。</li></ul>
+<h3>M6 — 印刷品扇形页脚 + 扇贝边</h3>
+<ul><li><strong>Original</strong>：桌面固定页脚；五张照片以 -30°/-16°/0°/16°/32° 散开；大片阴影；移动端纸色扇贝边。</li><li><strong>Why</strong>：像把工作室的印刷品倒在桌上；收尾有重量，但不依赖 CTA。</li><li><strong>Preserve</strong>：实体印刷品扇形 + 固定揭示/扇贝过渡 + 单一深色收束。</li><li><strong>FUMO translation</strong>：试香卡、配方手稿、火柴盒、岩蔷薇标本袋、标签打样；hover 回正/抬起；页脚含 contact、journal、meta 横尺。</li><li><strong>Fallback</strong>：reduced motion 取消旋转/位移；移动端只显示 3 张并取消固定页脚。</li><li><strong>Fidelity</strong>：<strong>Preserve</strong>。</li></ul>
+<h3>明示未保留</h3>
+<ul><li><strong>X12 手绘 loop 光标</strong>：触发条件无法确认（所有测试 scale=0），不复制不可解释的彩蛋。</li><li><strong>X14 Join-the-loop 全屏 modal</strong>：单页产品用锚点 newsletter 即可，不为“参考站有”而加通用 modal。</li><li><strong>Stop-motion 视频素材</strong>：以 CSS/SVG 贴纸替代，保留“手作贴纸”的意图，不复制重资产实现。</li></ul>
+<hr>
+<h2>6. 新产品定义</h2>
+<ul><li><strong>Name</strong>：FUMO — Olfactory Atelier / FUMO 气味事务所</li><li><strong>Vertical</strong>：独立香水 / 气味工作室（与创意服务工作室不同）</li><li><strong>Positioning</strong>：A small Lisbon atelier composing smoke, resin and salt into wearable places. / 在里斯本，把烟、树脂与盐，调成可以穿戴的地方。</li><li><strong>Core loop</strong>：被气味传送带吸引 → 在 Cabinet 里选一种“天气” → 看 Fieldwork 的六个气味委托 → 预约私人调香 / 订阅气味手记。</li><li><strong>Primary conversion</strong>：Book a private scent session。</li><li><strong>Secondary</strong>：Scent Journal 订阅；空间气味委托。</li><li><strong>Target</strong>：对设计、材料与地方有感知的 28–45 岁消费者；精品酒店、画廊、时装工作室的创意负责人。</li><li><strong>不是</strong>：大众香氛电商、疗愈生活方式品牌；它更编辑化、更材料主义、更亲密。</li></ul>
+<h3>内容角色映射</h3>
+<div class="md-table-wrap"><table><thead><tr>
+<th>Reference</th><th>FUMO</th><th>变化</th>
+</tr></thead><tbody>
+<tr><td>首屏品牌人格（3D 静物 + 循环涂鸦）</td><td>气味传送带 + “Scent is a place you can wear.”</td><td>物件、文案、颜色、运动方向全部更换</td></tr>
+<tr><td>5 项服务能力</td><td>The Cabinet（5 个香型方向）</td><td>从“能力”改为“可购买的香型家族”</td></tr>
+<tr><td>Who we are（方法论）</td><td>Atelier manifesto + 3 步工艺</td><td>从 multi-craft studio 改为 small atelier / slow composition</td></tr>
+<tr><td>Work（9 个客户）</td><td>Fieldwork（6 个气味委托）</td><td>从商业项目改为空间/品牌气味委托；竖排索引保留</td></tr>
+<tr><td>客户 logo 带</td><td>Raw materials marquee</td><td>从社会证明改为原料可追溯性/材料诗学</td></tr>
+<tr><td>CTA + newsletter</td><td>“worth lingering” + Scent Journal</td><td>从项目询盘改为预约调香 + 订阅</td></tr>
+<tr><td>照片扇形页脚</td><td>试香卡/配方/火柴盒/标本袋/标签打样</td><td>从摄影改为纸品与气味物件</td></tr>
+</tbody></table></div>
+<h3>为什么不是 reskin</h3>
+<ul><li>垂直领域：创意服务 → 香水与空间气味。</li><li>内容：5 项能力 → 5 个香型；9 个客户项目 → 6 个气味委托；客户 logo → 原料名单。</li><li>品牌：Studio Loop 的棕/橙/淡紫/3D 玩具感 → FUMO 的墨绿黑/纸白/sap 绿/玻璃与印刷品。</li><li>字体：neoFormaSans/Serif + LateCinemaScript → Archivo + Instrument Serif + IBM Plex Mono。</li><li>机制：保留互动语法（传送带、聚光灯、批注、filmstrip、手写 CTA、扇形页脚），不复制具体视觉资产。</li></ul>
+<hr>
+<h2>7. 机制翻译表</h2>
+<div class="md-table-wrap"><table><thead><tr>
+<th>#</th><th>参考机制</th><th>FUMO 机制</th><th>触发</th><th>反馈</th><th>降级</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>对角静物带 + 橙涂鸦</td><td>气味静物带 + sap 烟圈，可拖拽</td><td>自动/拖拽</td><td>斜轨移动、物件旋转、松手继续</td><td>reduced：静态斜列；触摸：水平意图</td></tr>
+<tr><td>2</td><td>滚动聚光服务</td><td>Cabinet 香型聚光</td><td>滚动/hover/focus/tap</td><td>当前行纸白 + sap 编号；notes 出现</td><td>reduced：即时切换</td></tr>
+<tr><td>3</td><td>批注宣言橙点</td><td>sap 点 + 页边注</td><td>进入视口</td><td>点交错弹入；少量漂浮</td><td>reduced：静态</td></tr>
+<tr><td>4</td><td>Pinned 作品胶片</td><td>Fieldwork 六委托索引</td><td>滚动/点击/键盘</td><td>当前卡交叉切换；rail 高亮；计数</td><td>reduced：静态六卡；移动：sticky 单卡 + 数字索引</td></tr>
+<tr><td>5</td><td>CTA 行揭示 + 手写词</td><td>“lingering” / “气味。” + 手绘线</td><td>进入视口</td><td>行升起、下划线、手写线绘制</td><td>reduced：完整显示</td></tr>
+<tr><td>6</td><td>印刷品扇形页脚</td><td>五张 FUMO 纸品</td><td>页尾 + hover</td><td>固定揭示；hover 抬升/回正</td><td>reduced：不旋转；移动：3 张</td></tr>
+<tr><td>7</td><td>客户 logo marquee</td><td>原料 marquee</td><td>环境</td><td>低透明度循环；hover 暂停</td><td>reduced：静态可滚动</td></tr>
+<tr><td>8</td><td>全屏字体菜单</td><td>FUMO 字体海报菜单</td><td>点击汉堡</td><td>大字/字体/颜色交替；焦点陷阱</td><td>reduced：即时开合</td></tr>
+<tr><td>9</td><td>Header 隐现/反色</td><td>同 + 语言切换</td><td>滚动</td><td>下滚隐藏、上滚出现、颜色反转</td><td>reduced：不隐藏</td></tr>
+</tbody></table></div>
+<hr>
+<h2>8. 设计 Token 系统</h2>
+<blockquote><p>价值不是“这些值”，而是它们如何服务原则：纸/墨/sap 的极简色彩；Archivo 的现代 grotesque 与 Instrument Serif 的编辑感；45–900ms 的“印刷节奏”；拖拽/rail 的物理参数。</p></blockquote>
+<h3>Color</h3>
+<div class="md-table-wrap"><table><thead><tr>
+<th>Token</th><th>Value</th><th>角色</th>
+</tr></thead><tbody>
+<tr><td><code>--bg-dark</code></td><td><code>#171a15</code></td><td>深墨绿黑，替代参考棕</td></tr>
+<tr><td><code>--paper</code></td><td><code>#f2eee2</code></td><td>纸白</td></tr>
+<tr><td><code>--ink</code></td><td><code>#1a1c16</code></td><td>墨</td></tr>
+<tr><td><code>--accent</code></td><td><code>#d6f05a</code></td><td>sap 绿，仅用于激活/涂鸦/点</td></tr>
+<tr><td><code>--accent-deep</code></td><td><code>#b4d134</code></td><td>下划线、星、细节</td></tr>
+<tr><td><code>--ink-muted</code></td><td><code>#5b5f50</code></td><td>次要文本</td></tr>
+<tr><td><code>--ink-soft</code></td><td><code>rgba(26,28,22,.38)</code></td><td>未激活</td></tr>
+<tr><td><code>--line-light</code> / <code>--line-dark</code></td><td>16–18%</td><td>细线</td></tr>
+<tr><td>bottle ambers/salts/greens/roses/minerals</td><td><code>#b65a2a</code> / <code>#d8d3b8</code> / <code>#617a3f</code> / <code>#9c5b52</code> / <code>#4a6770</code></td><td>六张 Fieldwork 液色</td></tr>
+</tbody></table></div>
+<h3>Typography</h3>
+<ul><li><strong>Sans</strong>：Archivo 400/500/700 + Noto Sans SC + PingFang SC / Microsoft YaHei。</li><li><strong>Serif</strong>：Instrument Serif 400 + italic + Noto Serif SC + Songti / STSong / SimSun。</li><li><strong>Mono</strong>：IBM Plex Mono 400/500，用于 meta、规格、field note 编号。</li><li>尺度：meta 12.5px → lead 1.15rem → display 4rem–9rem；display tracking −0.035em；中文 tracking −0.01em。</li><li>结构规则：每个区块最多一个 serif italic 词；用 underline 标记“值得注意”的词；中文与英文共享同一节奏但字号/行高不同。</li></ul>
+<h3>Space / radius / shadow</h3>
+<ul><li>4px base；gutter <code>clamp(1.5rem,2.4vw,2.5rem)</code>；section <code>clamp(5rem,9vw,9rem)</code>。</li><li>radius：2px（纸品）、10px（卡片）、999px（按钮）。</li><li>shadow：<code>print-1</code> / <code>print-2</code> / 页脚 <code>-22px 36px 46px rgba(0,0,0,.42)</code>。</li></ul>
+<h3>Motion / interaction</h3>
+<ul><li><code>--ease-print: cubic-bezier(.22,.61,.36,1)</code>；<code>--ease-snap</code>；<code>--ease-soft</code>。</li><li><code>--dur-fast 180ms</code>、<code>--dur-mid 450ms</code>、<code>--dur-slow 900ms</code>、<code>--draw 1800ms</code>。</li><li>conveyor 46px/s；marquee 64s；dots stagger 40ms；rail 650ms；header 350ms。</li><li>落点：时间服务于“循环/翻页/印刷”的感受，不使用通用 150ms。</li></ul>
+<hr>
+<h2>9. 双语策略</h2>
+<ul><li><strong>默认语言</strong>：<code>navigator.language</code> 以 <code>zh</code> 开头 → 中文，否则英文；<code>localStorage["fumo-locale"]</code> 记忆。</li><li><strong>切换</strong>：header 与移动菜单的 <code>EN / 中</code>；更新 <code>&lt;html lang&gt;</code>、<code>&lt;title&gt;</code>、meta description、所有 <code>data-i18n</code> 文本、aria-label、placeholder。</li><li><strong>112 个 key</strong> 在 EN/ZH 字典中全部存在；动态 Fieldwork 信息与 rail 标签也同步切换。</li><li><strong>排版</strong>：英文用 Archivo/Instrument Serif 的原始字距；中文使用 Noto Sans/Serif SC，display tracking 放宽到 −0.01em、行高 1.02–1.05；按钮与 meta 仍用 mono。</li><li><strong>品牌资产</strong>：产品名、地址、配方编号、印刷品上的英文保持原样（作为品牌世界的一部分）；主叙事完整双语。</li></ul>
+<hr>
+<h2>10. 验证清单</h2>
+<p>完整版见 <code>analysis/checklist.md</code>。本 run 的结论：</p>
+<ul><li><span class="md-check">☑</span> 一个主焦点 / 区块</li><li><span class="md-check">☑</span> 节奏有呼吸；密度增加会破坏海报感，所以内容量被控制</li><li><span class="md-check">☑</span> 精确对比（32–38% 未激活，sap 仅作印章）</li><li><span class="md-check">☑</span> 核心状态完整（导航、Cabinet、Fieldwork、表单、菜单）</li><li><span class="md-check">☑</span> 动效有目的，且 amplitude 符合印刷/拼贴 genre</li><li><span class="md-check">☑</span> 真实中英文内容不破版</li><li><span class="md-check">☑</span> 一致性与有意破例</li><li><span class="md-check">☑</span> 移除 logo/sap 后仍能读出 FUMO</li><li><span class="md-check">☑</span> 3–6 个 signature moments（6 个）</li><li><span class="md-check">☑</span> 每个 moment 有 Preserve/Adapt/Replace/Drop 与 fallback</li><li><span class="md-check">☑</span> 垂直、内容、品牌、颜色、字体全部替换；机制保留</li><li><span class="md-check">☑</span> 触摸与 reduced-motion fallback</li><li><span class="md-check">☑</span> 无通用 modal / FAQ / scroll progress</li><li><span class="md-check">☑</span> 代码拆分、双语、语义、键盘、对比度</li><li><span class="md-check">☑</span> Console 0 errors / 0 warnings；network 200；无横向溢出</li><li><span class="md-check">☑</span> 新鲜度与路径分离；provenance 完整</li></ul>
+<p><strong>已知风险</strong>：真实触摸设备手感、Google Fonts 网络依赖、虚构联系方式、仅 Chromium 测试。</p>
+<hr>
+<h2>11. 证据与产物地图</h2>
+<pre><code>.ui-reverse/sites/studioloop/runs/fumo-atelier/
+├── captures/20261209-0925/           # 参考站 24 张截图 + dom.md + styles.json + notes.md
+├── work/01-product-context.md        # Phase 0
+├── work/02-eight-dimensions.md       # Phase 1
+├── work/03-experience-inventory.md   # Phase 1.5
+├── work/04-principles.md             # Phase 2
+├── work/05-signature-moments.md      # Phase 2.1
+├── work/06-new-product.md            # Phase 3
+├── work/07-translation-map.md        # Phase 3
+├── work/decisions.md
+├── analysis/report.md                # 本文件
+├── analysis/checklist.md
+├── product/product.md
+├── product/design/tokens.json
+├── product/design/tokens.css
+├── product/design/translation-map.md
+├── product/build/
+│   ├── index.html
+│   ├── tailwind.css
+│   ├── tokens.css
+│   ├── styles.css
+│   ├── main.js
+│   ├── favicon.svg
+│   └── README.md
+└── product/evidence/
+    ├── screenshots/ (17 张关键状态)
+    ├── console.txt
+    ├── network.txt
+    └── verification.md</code></pre>
+<h3>如何打开</h3>
+<pre><code class="language-bash">cd .ui-reverse/sites/studioloop/runs/fumo-atelier/product/build
+python -m http.server 8123
+# http://localhost:8123</code></pre>
+<h3>关键证据</h3>
+<ul><li>参考站：<code>captures/20261209-0925/screenshots/desktop-00-hero.png</code>、<code>desktop-01-services.png</code>、<code>desktop-04-work-food52.png</code>、<code>desktop-12-footer-fan.png</code>、<code>mobile-07-menu.png</code></li><li>新产品：<code>product/evidence/screenshots/desktop-01-hero-en.png</code>、<code>desktop-02-cabinet-en.png</code>、<code>desktop-05-fieldwork-04-en.png</code>、<code>desktop-06-cta-en.png</code>、<code>desktop-08-footer-en.png</code>、<code>mobile-04-fieldwork-zh.png</code>、<code>mobile-07-menu-zh.png</code></li><li>降级：<code>product/evidence/screenshots/desktop-10-reduced-fieldwork.png</code></li></ul>
+<hr>
+<h2>12. 参考站缺陷与我们的修补</h2>
+<div class="md-table-wrap"><table><thead><tr>
+<th>参考缺陷</th><th>观察</th><th>FUMO 修补</th>
+</tr></thead><tbody>
+<tr><td>无 reduced-motion</td><td>样式中没有 <code>prefers-reduced-motion</code></td><td>停止自动 conveyor/marquee/float/draw；Fieldwork 静态六卡；固定页脚移动端取消</td></tr>
+<tr><td>作品媒体无文本替代</td><td>非激活媒体直接 display:none；媒体无摘要</td><td>每张卡有 type/title/brief/notes；info 栏有 outcome；rail 与 index 可读</td></tr>
+<tr><td>移动 viewport 禁止缩放</td><td><code>maximum-scale=1, user-scalable=no</code></td><td>FUMO 使用 <code>width=device-width, initial-scale=1</code>，允许缩放</td></tr>
+<tr><td>服务索引无 hover/focus</td><td>只有滚动激活</td><td>Cabinet 增加 hover/focus/tap；enquire 链接可聚焦</td></tr>
+<tr><td>未知 loop 光标</td><td>触发不可确认</td><td>不复制；保留 grab 光标与拖拽提示</td></tr>
+<tr><td>表单反馈未验证</td><td>newsletter 只有输入</td><td>FUMO 有 label、aria-invalid、error/success、aria-live</td></tr>
+<tr><td>重资产</td><td>Lottie/MP4/WebP/GSAP</td><td>FUMO 纯 CSS/SVG + 原生 JS，体量与版权风险更低</td></tr>
+</tbody></table></div>
+<hr>
+<h2>13. 下一步</h2>
+<ol><li>在真实移动设备上复测 conveyor 拖拽与 sticky Fieldwork 的手感。</li><li>若产品化：接真实预约/商店后端；把 mailto 换成日历与库存。</li><li>若要扩展库：把 Fieldwork rail 抽成独立 pattern，并增加 2–3 个不同垂直领域的变体（自然酒、独立出版、香水）。</li><li>若要上线：本地托管 Archivo/Instrument Serif/Noto SC 子集，消除 Google Fonts 依赖；加上真实隐私页与 cookie 偏好。</li></ol>
+</main>
+</div>
+</body>
+</html>

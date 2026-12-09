@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="zh-Hans" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIELDNOTE COFFEE — 田野笔记咖啡</title>
+  <meta name="description" content="Fieldnote Coffee Roasters：小批量季节豆单、可追溯产地与每月订阅。台北烘焙，豆子来自远方。">
+  <meta name="theme-color" content="#f3ecdd">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="FIELDNOTE COFFEE — 田野笔记咖啡">
+  <meta property="og:description" content="小批量季节豆单、可追溯产地与每月订阅。拖动风味标签，拼出你的这一杯。">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600;700;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="tailwind.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+  </script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip.link">跳到主要内容</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Icon sprite -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-bean" viewBox="0 0 24 24">
+      <path d="M5.5 18.5c4.5 1.6 10.6.2 13.4-3.3 2.8-3.5 2.2-8.4-.8-10.9-1.1-.9-2.4-1.2-3.8-1.2 1.4 1.2 2.1 2.8 2.1 4.7 0 3.8-3.1 6.9-6.9 6.9-1.9 0-3.5-.7-4.7-2.1 0 1.4.3 2.7 1.2 3.8.8 1 1.7 1.6 2.5 2.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M8 16c2.5-2.2 5.1-4.8 7.3-7.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-cherry" viewBox="0 0 24 24">
+      <path d="M12 4c0 4-2.4 6.4-5 7.7M12 4c0 4 2.4 6.4 5 7.7M12 4c1.4-1.1 3.1-1.4 4.8-1.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="7.2" cy="14.8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="16.8" cy="14.8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M9.6 11.8c.5-.9 1.4-1.5 2.4-1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24">
+      <path d="M4 9h13v5.5A5.5 5.5 0 0 1 11.5 20h-2A5.5 5.5 0 0 1 4 14.5V9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M17 10h1.8a2.7 2.7 0 0 1 0 5.4H17M7 5.5c.8-.8.8-1.7 0-2.5M11 5.5c.8-.8.8-1.7 0-2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <path d="M12 20V4M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M4 12.5 9.2 18 20 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-flower" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M12 9.8c-1.4-2.2-1-4.6.8-5.8 1.8 1.2 2.2 3.6.8 5.8M14.2 12c2.2-1.4 4.6-1 5.8.8-1.2 1.8-3.6 2.2-5.8.8M12 14.2c1.4 2.2 1 4.6-.8 5.8-1.8-1.2-2.2-3.6-.8-5.8M9.8 12c-2.2 1.4-4.6 1-5.8-.8 1.2-1.8 3.6-2.2 5.8-.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-peach" viewBox="0 0 24 24">
+      <path d="M12 7.2c1.8-2 4.7-2.4 6.6-.7 2.1 1.9 2.1 5.3 0 8.2-1.9 2.6-4.6 4.3-6.6 4.3s-4.7-1.7-6.6-4.3c-2.1-2.9-2.1-6.3 0-8.2 1.9-1.7 4.8-1.3 6.6.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M12 7.2c.2-2.2 1.7-3.6 3.8-3.8-.1 2-1.6 3.4-3.8 3.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M12 11v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-citrus" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7"/>
+      <circle cx="12" cy="12" r="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-cocoa" viewBox="0 0 24 24">
+      <path d="M8.5 4.2c3.8-1.4 8.1.3 10.2 3.8 2.2 3.7 1.1 8.5-2.5 11-2.6 1.8-6.1 2-8.8.4-2.9-1.7-4.4-5.1-3.8-8.5.5-2.9 2.4-5.4 4.9-6.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M7 9.5c3.4.8 6.6 2.6 9.4 5.3M9 6.5c2.4 1.1 4.4 2.9 5.9 5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M20 4C12 4 6 8.5 5 15.5c-.3 2.3.7 4.2 2.7 4.5 6.4 1 12.3-5.3 12.3-16Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M4 21c3-5.5 7.2-9.4 12.5-12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-honey" viewBox="0 0 24 24">
+      <path d="M12 3.5c3.5 4.4 6 7.8 6 10.8a6 6 0 1 1-12 0c0-3 2.5-6.4 6-10.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M9 14.2c.3 1.5 1.2 2.5 2.7 2.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 2.5c.6 5.8 3.7 8.9 9.5 9.5-5.8.6-8.9 3.7-9.5 9.5-.6-5.8-3.7-8.9-9.5-9.5 5.8-.6 8.9-3.7 9.5-9.5Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="FIELDNOTE COFFEE — home" data-i18n-aria="brand.home">
+        <svg class="brand__mark" aria-hidden="true"><use href="#i-cherry"></use></svg>
+        <span class="brand__word">FIELDNOTE<small>COFFEE ROASTERS</small></span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单" data-i18n-aria="menu.open">
+        <svg class="menu-toggle__icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        <span class="menu-toggle__text" data-i18n="menu.label">菜单</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航" data-i18n-aria="nav.label">
+        <a href="#lots" data-i18n="nav.lots">豆单</a>
+        <a href="#notes" data-i18n="nav.notes">产地手记</a>
+        <a href="#cupping" data-i18n="nav.cupping">杯测桌</a>
+        <a href="#club" data-i18n="nav.club">订阅</a>
+        <a href="#contact" data-i18n="nav.contact">联系</a>
+      </nav>
+
+      <div class="header-tools">
+        <a class="header-cta" href="#club" data-i18n="nav.join">加入订阅</a>
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="切换到英文">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__paper">
+        <div class="hero__meta">
+          <span data-i18n="hero.meta">烘焙师田野桌面 · 第 07 批</span>
+          <span class="hero__meta-line" aria-hidden="true"></span>
+          <span>TAIPEI / 25.03°N</span>
+        </div>
+
+        <div class="hero-field" id="hero-field" role="group" aria-label="风味标签桌面" data-i18n-aria="hero.fieldLabel">
+          <div class="hero-lot-card">
+            <span class="hero-lot-card__tape" aria-hidden="true"></span>
+            <div class="hero-lot-card__caption">
+              <span data-i18n="hero.cardOrigin">古吉，埃塞俄比亚</span>
+              <span>LOT 07</span>
+            </div>
+            <div class="hero-lot-card__photo" aria-hidden="true">
+              <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" focusable="false">
+                <rect width="400" height="500" fill="#e8d8b8"/>
+                <circle cx="300" cy="112" r="76" fill="#d79a4a"/>
+                <circle cx="300" cy="112" r="92" fill="none" stroke="#c07e2f" stroke-width="1.5" stroke-dasharray="4 8" opacity=".55"/>
+                <path d="M0 260 92 188 162 250 246 174 330 246 400 204V500H0Z" fill="#84906f"/>
+                <path d="M0 322 82 270 172 330 262 266 352 322 400 296V500H0Z" fill="#62765a"/>
+                <path d="M0 392 102 340 192 396 292 334 400 390V500H0Z" fill="#405a45"/>
+                <path d="M0 456Q100 420 200 450T400 440V500H0Z" fill="#2f4a38"/>
+                <g fill="none" stroke="#2f4a38" stroke-width="3" stroke-linecap="round">
+                  <path d="M78 440q-10-36 6-62M76 410q-16-6-20-20M82 426q16-9 22-24"/>
+                  <path d="M338 442q8-34-6-60M340 414q16-7 20-22M334 428q-15-10-19-24"/>
+                </g>
+                <g fill="#a84830">
+                  <circle cx="79" cy="432" r="5"/><circle cx="94" cy="418" r="4.6"/><circle cx="64" cy="400" r="4.2"/>
+                  <circle cx="342" cy="434" r="5"/><circle cx="326" cy="420" r="4.4"/><circle cx="354" cy="398" r="4"/>
+                </g>
+                <g>
+                  <rect x="246" y="300" width="58" height="42" fill="#f3ecdd"/>
+                  <path d="M238 300 275 270 312 300Z" fill="#a84830"/>
+                  <rect x="266" y="318" width="14" height="24" fill="#2f4a38"/>
+                  <rect x="251" y="310" width="8" height="8" fill="#35596b"/>
+                  <rect x="290" y="310" width="8" height="8" fill="#35596b"/>
+                </g>
+                <g fill="none" stroke="#2f4a38" stroke-width="2" stroke-linecap="round" opacity=".7">
+                  <path d="M112 118q12-10 24 0M138 100q10-8 20 0"/>
+                </g>
+                <path d="M0 482Q100 466 200 480T400 472" fill="none" stroke="#d79a4a" stroke-width="2" opacity=".45"/>
+              </svg>
+            </div>
+            <span class="hero-lot-card__stamp">WASHED<br>1,950 M</span>
+          </div>
+
+          <p class="hero-annot hero-annot--one" data-i18n="hero.annot1">水洗 · 1,950 m</p>
+          <p class="hero-annot hero-annot--two" data-i18n="hero.annot2">烘焙 12.07</p>
+
+          <div class="hero-tags" id="hero-tags">
+            <button class="tag tag--jasmine" type="button" aria-label="可拖拽风味标签：茉莉。用方向键移动，按 Home 归位。" data-i18n-aria="tag.jasmine.aria" aria-describedby="drag-hint">
+              <span class="tag-enter"><span class="tag-body">
+                <span class="tag-ico"><svg aria-hidden="true"><use href="#i-flower"></use></svg></span>
+                <span class="tag-copy"><span class="tag-name" data-i18n="tag.jasmine">茉莉</span><span class="tag-meta">NOTE 01</span></span>
+              </span></span>
+            </button>
+            <button class="tag tag--peach" type="button" aria-label="可拖拽风味标签：黄桃。用方向键移动，按 Home 归位。" data-i18n-aria="tag.peach.aria" aria-describedby="drag-hint">
+              <span class="tag-enter"><span class="tag-body">
+                <span class="tag-ico"><svg aria-hidden="true"><use href="#i-peach"></use></svg></span>
+                <span class="tag-copy"><span class="tag-name" data-i18n="tag.peach">黄桃</span><span class="tag-meta">NOTE 02</span></span>
+              </span></span>
+            </button>
+            <button class="tag tag--bergamot" type="button" aria-label="可拖拽风味标签：佛手柑。用方向键移动，按 Home 归位。" data-i18n-aria="tag.bergamot.aria" aria-describedby="drag-hint">
+              <span class="tag-enter"><span class="tag-body">
+                <span class="tag-ico"><svg aria-hidden="true"><use href="#i-citrus"></use></svg></span>
+                <span class="tag-copy"><span class="tag-name" data-i18n="tag.bergamot">佛手柑</span><span class="tag-meta">NOTE 03</span></span>
+              </span></span>
+            </button>
+            <button class="tag tag--cocoa" type="button" aria-label="可拖拽风味标签：可可。用方向键移动，按 Home 归位。" data-i18n-aria="tag.cocoa.aria" aria-describedby="drag-hint">
+              <span class="tag-enter"><span class="tag-body">
+                <span class="tag-ico"><svg aria-hidden="true"><use href="#i-cocoa"></use></svg></span>
+                <span class="tag-copy"><span class="tag-name" data-i18n="tag.cocoa">可可</span><span class="tag-meta">NOTE 04</span></span>
+              </span></span>
+            </button>
+            <button class="tag tag--blacktea" type="button" aria-label="可拖拽风味标签：红茶。用方向键移动，按 Home 归位。" data-i18n-aria="tag.blacktea.aria" aria-describedby="drag-hint">
+              <span class="tag-enter"><span class="tag-body">
+                <span class="tag-ico"><svg aria-hidden="true"><use href="#i-leaf"></use></svg></span>
+                <span class="tag-copy"><span class="tag-name" data-i18n="tag.blacktea">红茶</span><span class="tag-meta">NOTE 05</span></span>
+              </span></span>
+            </button>
+            <button class="tag tag--honey" type="button" aria-label="可拖拽风味标签：蜂蜜。用方向键移动，按 Home 归位。" data-i18n-aria="tag.honey.aria" aria-describedby="drag-hint">
+              <span class="tag-enter"><span class="tag-body">
+                <span class="tag-ico"><svg aria-hidden="true"><use href="#i-honey"></use></svg></span>
+                <span class="tag-copy"><span class="tag-name" data-i18n="tag.honey">蜂蜜</span><span class="tag-meta">NOTE 06</span></span>
+              </span></span>
+            </button>
+          </div>
+
+          <div class="hero-title-wrap">
+            <h1 class="hero-title" id="hero-title">
+              <span class="hero-title__line">FIELD</span>
+              <span class="hero-title__line hero-title__line--two">NOTE</span>
+            </h1>
+            <p class="hero-title__cn" data-i18n="hero.cn">田野笔记咖啡</p>
+            <p class="hero-tagline" data-i18n="hero.tagline">跟着豆子去旅行。</p>
+          </div>
+        </div>
+
+        <div class="hero__foot">
+          <p class="drag-hint" id="drag-hint">
+            <svg class="drag-hint__icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            <span data-i18n="hero.hint">拖动风味标签，放到你觉得对的位置。方向键可移动，Home 归位。</span>
+          </p>
+          <button class="tidy-btn" id="tidy-desk" type="button" aria-label="把所有风味标签放回原位" data-i18n-aria="hero.tidyAria">
+            <svg aria-hidden="true"><use href="#i-spark"></use></svg>
+            <span data-i18n="hero.tidy">整理桌面</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="sr-only" data-i18n="marquee.one.summary">单一产地、季节豆单、每周烘焙、可追溯至农场。</p>
+      <div class="marquee marquee--moss" aria-hidden="true">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span data-i18n="marquee.one.a">单一产地</span><span class="marquee__sep">✦</span>
+            <span data-i18n="marquee.one.b">季节豆单</span><span class="marquee__sep">✦</span>
+            <span data-i18n="marquee.one.c">每周烘焙</span><span class="marquee__sep">✦</span>
+            <span data-i18n="marquee.one.d">可追溯至农场</span><span class="marquee__sep">✦</span>
+            <span data-i18n="marquee.one.a">单一产地</span><span class="marquee__sep">✦</span>
+            <span data-i18n="marquee.one.b">季节豆单</span><span class="marquee__sep">✦</span>
+            <span data-i18n="marquee.one.c">每周烘焙</span><span class="marquee__sep">✦</span>
+            <span data-i18n="marquee.one.d">可追溯至农场</span><span class="marquee__sep">✦</span>
+          </div>
+          <div class="marquee__group" aria-hidden="true">
+            <span data-i18n="marquee.one.a">单一产地</span><span class="marquee__sep">✦</span>
+            <span data-i18n="marquee.one.b">季节豆单</span><span class="marquee__sep">✦</span>
+            <span data-i18n="marquee.one.c">每周烘焙</span><span class="marquee__sep">✦</span>
+            <span data-i18n="marquee.one.d">可追溯至农场</span><span class="marquee__sep">✦</span>
+            <span data-i18n="marquee.one.a">单一产地</span><span class="marquee__sep">✦</span>
+            <span data-i18n="marquee.one.b">季节豆单</span><span class="marquee__sep">✦</span>
+            <span data-i18n="marquee.one.c">每周烘焙</span><span class="marquee__sep">✦</span>
+            <span data-i18n="marquee.one.d">可追溯至农场</span><span class="marquee__sep">✦</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE LOTS ============ -->
+    <section class="section section--lots" id="lots" aria-labelledby="lots-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span data-i18n="lots.eyebrow">01 — 本季豆单</span></p>
+          <h2 class="display" id="lots-title" data-i18n="lots.title">两支豆子，两种天气。</h2>
+          <p class="lede" data-i18n="lots.lede">我们一次只烘两支豆子，不多不少。每一袋都是一个季节、一个农场，和一种认真对待日常的方式。</p>
+          <p class="section-hand" data-i18n="lots.hand">two, never more.</p>
+        </div>
+
+        <div class="lots-grid">
+          <article class="lot-card">
+            <div class="lot-card__visual">
+              <div class="bag bag--ethiopia" aria-hidden="true">
+                <span class="bag__crimp"></span>
+                <div class="bag__label">
+                  <span class="bag__lot">LOT 07</span>
+                  <svg class="bag__art" viewBox="0 0 120 120" focusable="false">
+                    <circle cx="82" cy="32" r="18" fill="#d79a4a"/>
+                    <path d="M0 82 30 52 54 78 78 48 104 76 120 60V120H0Z" fill="#7d8a6c"/>
+                    <path d="M0 98 26 78 52 100 80 74 104 96 120 86V120H0Z" fill="#3f5744"/>
+                    <path d="M18 112q0-20 12-28M18 102q-8-2-11-9M22 94q8-4 11-11" fill="none" stroke="#2f4a38" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="18" cy="110" r="3.2" fill="#a84830"/><circle cx="28" cy="100" r="2.8" fill="#a84830"/>
+                  </svg>
+                  <span class="bag__name">GUJI<br>SUNRISE</span>
+                  <span class="bag__origin">ETHIOPIA · WASHED</span>
+                  <span class="bag__roast" aria-hidden="true">●●●○○</span>
+                </div>
+                <span class="bag__weight">200 g</span>
+                <span class="bag__sticker" data-i18n="lots.roasted">烘焙 12.07</span>
+              </div>
+            </div>
+            <div class="lot-card__info">
+              <p class="lot-card__eyebrow" data-i18n="lot1.origin">埃塞俄比亚 · 古吉 · 水洗</p>
+              <h3 class="lot-card__title" data-i18n="lot1.name">古吉日出</h3>
+              <p class="lot-card__notes" data-i18n="lot1.notes">茉莉 · 黄桃 · 佛手柑</p>
+              <p class="lot-card__desc" data-i18n="lot1.desc">明亮的花香像推开一扇窗。手冲最佳，做成冰咖啡也很讨喜。</p>
+              <div class="lot-card__foot">
+                <span class="lot-card__price">NT$ 520 <small>/ 200g</small></span>
+                <a class="btn btn--small" href="#club" data-i18n="lots.subscribe">订阅</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="lot-card">
+            <div class="lot-card__visual">
+              <div class="bag bag--colombia" aria-hidden="true">
+                <span class="bag__crimp"></span>
+                <div class="bag__label">
+                  <span class="bag__lot">LOT 08</span>
+                  <svg class="bag__art" viewBox="0 0 120 120" focusable="false">
+                    <path d="M8 92 34 56 54 84 76 42 98 76 112 60V120H8Z" fill="#c9a97e"/>
+                    <path d="M8 106 34 88 58 108 82 86 104 106 112 98V120H8Z" fill="#a9865a"/>
+                    <path d="M24 34h40a12 12 0 0 1 0 24H24a12 12 0 0 1 0-24Z" fill="#f3ecdd" opacity=".85"/>
+                    <path d="M31 47h26" stroke="#8a7a60" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+                    <circle cx="92" cy="28" r="5" fill="#a84830"/>
+                  </svg>
+                  <span class="bag__name">LA<br>PALMA</span>
+                  <span class="bag__origin">COLOMBIA · HONEY</span>
+                  <span class="bag__roast" aria-hidden="true">●●●●○</span>
+                </div>
+                <span class="bag__weight">200 g</span>
+                <span class="bag__sticker" data-i18n="lots.roasted">烘焙 12.07</span>
+              </div>
+            </div>
+            <div class="lot-card__info">
+              <p class="lot-card__eyebrow" data-i18n="lot2.origin">哥伦比亚 · 乌伊拉 · 蜜处理</p>
+              <h3 class="lot-card__title" data-i18n="lot2.name">拉帕尔玛</h3>
+              <p class="lot-card__notes" data-i18n="lot2.notes">可可 · 红苹果 · 红糖</p>
+              <p class="lot-card__desc" data-i18n="lot2.desc">圆润、甜感扎实，是早晨需要一点拥抱时会伸手去拿的那一袋。</p>
+              <div class="lot-card__foot">
+                <span class="lot-card__price">NT$ 480 <small>/ 200g</small></span>
+                <a class="btn btn--small" href="#club" data-i18n="lots.subscribe">订阅</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="lot-card lot-card--soldout">
+            <div class="lot-card__visual">
+              <div class="bag bag--mexico" aria-hidden="true">
+                <span class="bag__crimp"></span>
+                <div class="bag__label">
+                  <span class="bag__lot">LOT 06</span>
+                  <svg class="bag__art" viewBox="0 0 120 120" focusable="false">
+                    <path d="M76 20a24 24 0 1 0 18 40 20 20 0 0 1-18-40Z" fill="#e5c06a"/>
+                    <circle cx="30" cy="30" r="3" fill="#f3ecdd"/>
+                    <circle cx="46" cy="18" r="2" fill="#f3ecdd"/>
+                    <circle cx="96" cy="82" r="2.5" fill="#f3ecdd"/>
+                    <path d="M0 92 30 66 54 92 78 60 104 90 120 74V120H0Z" fill="#5b574d"/>
+                    <path d="M0 108 30 94 54 110 80 90 104 108 120 100V120H0Z" fill="#34322d"/>
+                    <path d="M14 92h30v14H14z" fill="#f3ecdd" opacity=".8"/>
+                  </svg>
+                  <span class="bag__name">NIGHT<br>SHIFT</span>
+                  <span class="bag__origin">MEXICO · DECAF</span>
+                  <span class="bag__roast" aria-hidden="true">●●●○○</span>
+                </div>
+                <span class="bag__weight">200 g</span>
+                <span class="bag__sticker" data-i18n="lots.roasted">烘焙 12.07</span>
+                <span class="soldout-stamp" data-i18n="lots.soldout">已售罄</span>
+              </div>
+            </div>
+            <div class="lot-card__info">
+              <p class="lot-card__eyebrow" data-i18n="lot3.origin">墨西哥 · 低因 · 甘蔗法</p>
+              <h3 class="lot-card__title" data-i18n="lot3.name">夜航</h3>
+              <p class="lot-card__notes" data-i18n="lot3.notes">红茶 · 蜂蜜 · 烤杏仁</p>
+              <p class="lot-card__desc" data-i18n="lot3.desc">保留全部的仪式感，不带咖啡因。留给晚饭后的第二杯。</p>
+              <div class="lot-card__foot">
+                <span class="lot-card__price">NT$ 450 <small>/ 200g</small></span>
+                <button class="btn btn--small btn--disabled" type="button" disabled data-i18n="lots.soldout">已售罄</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="lot-note">
+          <span class="stamp stamp--small" data-i18n="lots.stamp">每周四烘焙</span>
+          <span data-i18n="lots.note">每周四烘焙。周三 18:00 前的订单，隔天寄出。</span>
+        </p>
+      </div>
+    </section>
+
+    <p class="sr-only" data-i18n="marquee.two.summary">2026 美食奖、台北咖啡节编辑选择、1,284 位订阅者、48 小时发货。</p>
+    <div class="marquee marquee--clay" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span data-i18n="marquee.two.a">2026 美食奖</span><span class="marquee__sep">✦</span>
+          <span data-i18n="marquee.two.b">台北咖啡节编辑选择</span><span class="marquee__sep">✦</span>
+          <span data-i18n="marquee.two.c">1,284 位订阅者</span><span class="marquee__sep">✦</span>
+          <span data-i18n="marquee.two.d">48 小时发货</span><span class="marquee__sep">✦</span>
+          <span data-i18n="marquee.two.a">2026 美食奖</span><span class="marquee__sep">✦</span>
+          <span data-i18n="marquee.two.b">台北咖啡节编辑选择</span><span class="marquee__sep">✦</span>
+          <span data-i18n="marquee.two.c">1,284 位订阅者</span><span class="marquee__sep">✦</span>
+          <span data-i18n="marquee.two.d">48 小时发货</span><span class="marquee__sep">✦</span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span data-i18n="marquee.two.a">2026 美食奖</span><span class="marquee__sep">✦</span>
+          <span data-i18n="marquee.two.b">台北咖啡节编辑选择</span><span class="marquee__sep">✦</span>
+          <span data-i18n="marquee.two.c">1,284 位订阅者</span><span class="marquee__sep">✦</span>
+          <span data-i18n="marquee.two.d">48 小时发货</span><span class="marquee__sep">✦</span>
+          <span data-i18n="marquee.two.a">2026 美食奖</span><span class="marquee__sep">✦</span>
+          <span data-i18n="marquee.two.b">台北咖啡节编辑选择</span><span class="marquee__sep">✦</span>
+          <span data-i18n="marquee.two.c">1,284 位订阅者</span><span class="marquee__sep">✦</span>
+          <span data-i18n="marquee.two.d">48 小时发货</span><span class="marquee__sep">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FIELD NOTES ============ -->
+    <section class="section section--notes" id="notes" aria-labelledby="notes-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span data-i18n="origin.eyebrow">02 — 产地手记</span></p>
+          <h2 class="display" id="notes-title" data-i18n="origin.title">一杯咖啡的来路。</h2>
+          <p class="lede" data-i18n="origin.lede">我们和 12 个家庭农场直接合作。没有中间商，没有神秘拼配，也没有在港口握手了事的模糊交易。</p>
+        </div>
+
+        <div class="origin-grid">
+          <div class="polaroid-stack">
+            <figure class="polaroid polaroid--one">
+              <span class="polaroid__tape" aria-hidden="true"></span>
+              <div class="polaroid__photo" aria-hidden="true">
+                <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" focusable="false">
+                  <rect width="320" height="400" fill="#dfcda9"/>
+                  <circle cx="240" cy="88" r="48" fill="#d79a4a"/>
+                  <path d="M0 214 70 160 130 210 196 154 262 212 320 176V400H0Z" fill="#84906f"/>
+                  <path d="M0 270 72 232 142 278 216 228 286 274 320 254V400H0Z" fill="#5d7157"/>
+                  <path d="M0 332Q80 304 160 330T320 322V400H0Z" fill="#2f4a38"/>
+                  <g fill="#a84830">
+                    <circle cx="38" cy="344" r="4"/><circle cx="56" cy="330" r="3.4"/><circle cx="74" cy="350" r="3.8"/>
+                    <circle cx="252" cy="340" r="4.2"/><circle cx="274" cy="354" r="3.6"/><circle cx="288" cy="332" r="3.2"/>
+                  </g>
+                  <g fill="none" stroke="#1c2f24" stroke-width="2.4" stroke-linecap="round">
+                    <path d="M40 352q-4-22 44-32M252 348q8-20 38-26M120 360q-3-18 24-28"/>
+                  </g>
+                  <path d="M18 92q16-12 32 0M56 72q12-10 24 0" fill="none" stroke="#2f4a38" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+                </svg>
+              </div>
+              <figcaption data-i18n="origin.p1">古吉，清晨 6:40</figcaption>
+            </figure>
+
+            <figure class="polaroid polaroid--two">
+              <span class="polaroid__tape" aria-hidden="true"></span>
+              <div class="polaroid__photo" aria-hidden="true">
+                <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" focusable="false">
+                  <rect width="320" height="400" fill="#cfd9d1"/>
+                  <path d="M0 110h320v42H0z" fill="#8aa8a1"/>
+                  <path d="M0 190h320v36H0z" fill="#6f918c"/>
+                  <path d="M0 262h320v42H0z" fill="#8aa8a1"/>
+                  <path d="M0 340h320v60H0z" fill="#35596b"/>
+                  <g fill="#a84830">
+                    <circle cx="42" cy="132" r="6"/><circle cx="72" cy="140" r="5"/><circle cx="108" cy="128" r="5.4"/>
+                    <circle cx="212" cy="206" r="5.6"/><circle cx="244" cy="212" r="5"/><circle cx="274" cy="200" r="6.2"/>
+                    <circle cx="82" cy="284" r="5.4"/><circle cx="116" cy="292" r="4.8"/><circle cx="150" cy="280" r="5.8"/>
+                  </g>
+                  <g fill="none" stroke="#f3ecdd" stroke-width="2" stroke-linecap="round" opacity=".7">
+                    <path d="M20 156h80M150 232h110M40 302h96M200 360h90"/>
+                  </g>
+                  <path d="M0 96h320" stroke="#5b574d" stroke-width="10" opacity=".5"/>
+                  <path d="M250 96v-50M274 96v-50" stroke="#5b574d" stroke-width="4" opacity=".5"/>
+                </svg>
+              </div>
+              <figcaption data-i18n="origin.p2">水洗站，下午 2 点</figcaption>
+            </figure>
+
+            <figure class="polaroid polaroid--three">
+              <span class="polaroid__tape" aria-hidden="true"></span>
+              <div class="polaroid__photo" aria-hidden="true">
+                <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" focusable="false">
+                  <rect width="320" height="400" fill="#d9cfbd"/>
+                  <rect x="0" y="280" width="320" height="120" fill="#b9ab93"/>
+                  <rect x="38" y="128" width="180" height="142" rx="20" fill="#3f4a42"/>
+                  <rect x="58" y="148" width="140" height="102" rx="12" fill="#5d6b5f"/>
+                  <circle cx="128" cy="198" r="26" fill="none" stroke="#f3ecdd" stroke-width="3" opacity=".7"/>
+                  <path d="M128 190v16M120 198h16" stroke="#f3ecdd" stroke-width="2" opacity=".7"/>
+                  <path d="M218 148h46v92h-46z" fill="#2f4a38"/>
+                  <path d="M242 128V72q0-14 14-14h18" fill="none" stroke="#5b574d" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M274 58q10-12 22-6" fill="none" stroke="#8a7a60" stroke-width="3" stroke-linecap="round"/>
+                  <g fill="#a84830">
+                    <ellipse cx="72" cy="314" rx="7" ry="5" transform="rotate(-20 72 314)"/>
+                    <ellipse cx="102" cy="330" rx="7" ry="5" transform="rotate(12 102 330)"/>
+                    <ellipse cx="138" cy="308" rx="7" ry="5" transform="rotate(-8 138 308)"/>
+                    <ellipse cx="172" cy="334" rx="7" ry="5" transform="rotate(22 172 334)"/>
+                  </g>
+                  <g fill="none" stroke="#f3ecdd" stroke-width="2" stroke-linecap="round" opacity=".45">
+                    <path d="M86 250q10-22 0-44M118 250q10-22 0-44M150 250q10-22 0-44"/>
+                  </g>
+                </svg>
+              </div>
+              <figcaption data-i18n="origin.p3">烘焙室，星期四</figcaption>
+            </figure>
+          </div>
+
+          <div class="origin-copy">
+            <div class="letter torn torn--a">
+              <span class="letter__tape" aria-hidden="true"></span>
+              <p class="letter__hand" data-i18n="origin.hand">烘焙师留笔</p>
+              <p class="letter__body" data-i18n="origin.body1">我做田野笔记，是因为我总是忘记自己喝的咖啡从哪里来。现在每一袋都写着农场、海拔、处理法，以及种豆子的人。如果你也弄丢了线索，笔记就在这里。</p>
+              <p class="letter__body" data-i18n="origin.body2">我们一次只烘两支豆子。小批量意味着可以认真听每一炉的声音，也意味着卖完就得等下一季。这不是饥饿营销，是烘焙机的容量。</p>
+              <p class="letter__sign" data-i18n="origin.sign">— 林野，烘焙师</p>
+              <p class="letter__ps" data-i18n="origin.ps">P.S. 如果你来台北，记得来烘豆室闻一下。</p>
+              <span class="letter__stamp" data-i18n="origin.stamp">直接贸易
+12 个农场</span>
+            </div>
+
+            <dl class="stats">
+              <div><dt>12</dt><dd data-i18n="origin.stat1">合作农场</dd></div>
+              <div><dt>3</dt><dd data-i18n="origin.stat2">产地</dd></div>
+              <div><dt>48h</dt><dd data-i18n="origin.stat3">烘焙到发货</dd></div>
+              <div><dt>100%</dt><dd data-i18n="origin.stat4">可追溯</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="field-strip">
+          <article class="roast-log torn torn--b">
+            <span class="roast-log__tape" aria-hidden="true"></span>
+            <div class="roast-log__head">
+              <span data-i18n="roast.head">烘焙日志 / LOT 07</span>
+              <span>12.07.26</span>
+            </div>
+            <svg class="roast-log__chart" viewBox="0 0 360 170" focusable="false" aria-hidden="true">
+              <g stroke="#f3ecdd" stroke-width="1" opacity=".14">
+                <path d="M0 20h360M0 60h360M0 100h360M0 140h360M40 0v170M100 0v170M160 0v170M220 0v170M280 0v170M340 0v170"/>
+              </g>
+              <path d="M10 146C42 142 58 128 82 112S120 92 148 78 190 58 218 46 276 30 310 26 340 24 350 24" fill="none" stroke="#e5c06a" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="218" cy="46" r="5" fill="#f3ecdd" stroke="#a84830" stroke-width="3"/>
+              <circle cx="310" cy="26" r="5" fill="#f3ecdd" stroke="#a84830" stroke-width="3"/>
+              <path d="M218 46v-18M310 26v-18" stroke="#f3ecdd" stroke-width="1.5" stroke-dasharray="4 5" opacity=".55"/>
+              <text x="218" y="18" fill="#f3ecdd" font-family="IBM Plex Mono, monospace" font-size="9" text-anchor="middle" opacity=".7">9:12</text>
+              <text x="310" y="10" fill="#f3ecdd" font-family="IBM Plex Mono, monospace" font-size="9" text-anchor="middle" opacity=".7">11:40</text>
+            </svg>
+            <div class="roast-log__stats">
+              <span><em data-i18n="roast.charge">入豆</em><b>198°C</b></span>
+              <span><em data-i18n="roast.crack">一爆</em><b>9:12</b></span>
+              <span><em data-i18n="roast.drop">下豆</em><b>11:40</b></span>
+              <span><em data-i18n="roast.dev">发展率</em><b>21%</b></span>
+            </div>
+            <p class="roast-log__quote" data-i18n="roast.quote">“甜感，是第 9 分钟做出的决定。”</p>
+          </article>
+
+          <article class="brew-memo">
+            <span class="brew-memo__clip" aria-hidden="true"></span>
+            <div class="brew-memo__head">
+              <span data-i18n="brew.head">冲煮备忘</span>
+              <span class="brew-memo__sub" data-i18n="brew.sub">给这一支豆子的三个起点。</span>
+            </div>
+            <div class="brew-tabs" role="tablist" aria-label="冲煮方法" data-i18n-aria="brew.tablist">
+              <button class="brew-tab" type="button" role="tab" id="tab-pour" aria-selected="true" aria-controls="brew-panel" tabindex="0" data-method="pour" data-i18n="brew.pour">手冲</button>
+              <button class="brew-tab" type="button" role="tab" id="tab-aero" aria-selected="false" aria-controls="brew-panel" tabindex="-1" data-method="aero" data-i18n="brew.aero">爱乐压</button>
+              <button class="brew-tab" type="button" role="tab" id="tab-press" aria-selected="false" aria-controls="brew-panel" tabindex="-1" data-method="press" data-i18n="brew.press">法压</button>
+            </div>
+            <div class="brew-panel" id="brew-panel" role="tabpanel" aria-labelledby="tab-pour" tabindex="0">
+              <div class="brew-stat"><span class="brew-stat__label" data-i18n="brew.coffee">咖啡</span><strong data-brew="coffee">15 g</strong></div>
+              <div class="brew-stat"><span class="brew-stat__label" data-i18n="brew.water">水</span><strong data-brew="water">240 g</strong></div>
+              <div class="brew-stat"><span class="brew-stat__label" data-i18n="brew.temp">水温</span><strong data-brew="temp">92°C</strong></div>
+              <div class="brew-stat"><span class="brew-stat__label" data-i18n="brew.time">时间</span><strong data-brew="time">2:30</strong></div>
+            </div>
+            <p class="brew-note" data-i18n="brew.note">中细研磨，按口味微调。水质比手法更重要。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CUPPING TABLE ============ -->
+    <section class="section section--cupping" id="cupping" aria-labelledby="cupping-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span data-i18n="cup.eyebrow">03 — 杯测桌</span></p>
+          <h2 class="display" id="cupping-title" data-i18n="cup.title">来桌上喝一杯。</h2>
+          <p class="lede" data-i18n="cup.lede">每个月我们打开烘焙室，排好杯子，然后为「桃子还是杏子」争论不休。欢迎所有人。</p>
+        </div>
+
+        <div class="events-grid">
+          <article class="event torn torn--a">
+            <span class="event__tape" aria-hidden="true"></span>
+            <div class="event__top">
+              <div class="event__date"><span>DEC</span><strong>13</strong></div>
+              <p class="event__type" data-i18n="event1.type">公开杯测</p>
+            </div>
+            <h3 class="event__title" data-i18n="event1.title">埃塞俄比亚 vs. 哥伦比亚</h3>
+            <p class="event__meta" data-i18n="event1.meta">周六 12.13 · 10:00–11:30 · 烘豆室</p>
+            <p class="event__desc" data-i18n="event1.desc">六支豆子排成两排，盲喝，然后投票。你会发现自己比想象中更会喝。</p>
+            <div class="event__foot">
+              <span class="event__spots" data-i18n="event1.spots">剩 3 席</span>
+              <a class="btn btn--ghost btn--small" href="mailto:hello@fieldnote.coffee?subject=Cupping%20RSVP%20%E2%80%94%20Dec%2013" data-i18n="event1.cta">留个位子</a>
+            </div>
+          </article>
+
+          <article class="event event--full torn torn--b">
+            <span class="event__tape" aria-hidden="true"></span>
+            <div class="event__top">
+              <div class="event__date"><span>DEC</span><strong>20</strong></div>
+              <p class="event__type" data-i18n="event2.type">产地分享</p>
+            </div>
+            <h3 class="event__title" data-i18n="event2.title">古吉，海拔 1,950 米</h3>
+            <p class="event__meta" data-i18n="event2.meta">周六 12.20 · 14:00–15:00 · 烘豆室</p>
+            <p class="event__desc" data-i18n="event2.desc">从水洗站的照片讲到今年的雨季。带问题来，我们带豆子来。</p>
+            <div class="event__foot">
+              <span class="event__spots" data-i18n="event2.spots">12 席已满</span>
+              <button class="btn btn--ghost btn--small btn--disabled" type="button" disabled data-i18n="event2.cta">已满</button>
+            </div>
+            <span class="event__stamp" aria-hidden="true">FULL</span>
+          </article>
+
+          <article class="event torn torn--a">
+            <span class="event__tape" aria-hidden="true"></span>
+            <div class="event__top">
+              <div class="event__date"><span>JAN</span><strong>10</strong></div>
+              <p class="event__type" data-i18n="event3.type">手冲入门</p>
+            </div>
+            <h3 class="event__title" data-i18n="event3.title">调出你的第一杯</h3>
+            <p class="event__meta" data-i18n="event3.meta">周日 01.10 · 10:00–12:00 · 烘豆室</p>
+            <p class="event__desc" data-i18n="event3.desc">从磨豆到注水，两小时把「差不多」变成「我知道为什么」。</p>
+            <div class="event__foot">
+              <span class="event__spots" data-i18n="event3.spots">剩 2 席</span>
+              <a class="btn btn--ghost btn--small" href="mailto:hello@fieldnote.coffee?subject=Brew%20Basics%20RSVP%20%E2%80%94%20Jan%2010" data-i18n="event3.cta">留个位子</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="event-note" data-i18n="cup.note">杯子管够，吐杯管够，意见随意。</p>
+      </div>
+    </section>
+
+    <!-- ============ BREW CLUB ============ -->
+    <section class="section section--club" id="club" aria-labelledby="club-title">
+      <div class="container">
+        <div class="club-grid">
+          <div class="club-copy">
+            <p class="eyebrow"><span data-i18n="club.eyebrow">04 — 订阅</span></p>
+            <h2 class="display display--club" id="club-title"><span data-i18n="club.titleLead">每月，</span><span class="display-block" data-i18n="club.titleBody">一封来自产地的信。</span></h2>
+            <p class="lede" data-i18n="club.lede">每月一支季节豆、一封产地手记、一张冲煮卡。随时暂停或取消。下一炉在每月第一个周四寄出。</p>
+
+            <fieldset class="plans">
+              <legend class="plans__legend" data-i18n="club.planLabel">选择频率</legend>
+              <label class="plan">
+                <input type="radio" name="plan" value="monthly" checked>
+                <span class="plan__body"><strong data-i18n="plan.monthly">月度</strong><small data-i18n="plan.monthlyPrice">NT$ 520 / 月</small></span>
+              </label>
+              <label class="plan">
+                <input type="radio" name="plan" value="bimonthly">
+                <span class="plan__body"><strong data-i18n="plan.bimonthly">双月</strong><small data-i18n="plan.bimonthlyPrice">NT$ 1,000 / 2 月</small></span>
+              </label>
+              <label class="plan">
+                <input type="radio" name="plan" value="quarterly">
+                <span class="plan__body"><strong data-i18n="plan.quarterly">季度</strong><small data-i18n="plan.quarterlyPrice">NT$ 1,440 / 季</small><span class="plan__save" data-i18n="plan.save">省 8%</span></span>
+              </label>
+            </fieldset>
+
+            <ul class="club-meta" aria-label="订阅说明" data-i18n-aria="club.metaLabel">
+              <li data-i18n="club.meta1">1,284 位桌上客</li>
+              <li data-i18n="club.meta2">随时暂停</li>
+              <li data-i18n="club.meta3">每月第一个周四烘焙</li>
+            </ul>
+          </div>
+
+          <div class="join-card torn torn--b" id="join-card">
+            <span class="join-card__tape" aria-hidden="true"></span>
+            <span class="join-card__seal" aria-hidden="true">F</span>
+            <h3 class="join-card__title" data-i18n="join.title">加入下一炉</h3>
+            <p class="join-card__sub" data-i18n="join.sub">留下邮箱，我们把下一封产地信寄给你。</p>
+            <form class="join-form" id="join-form" novalidate aria-label="订阅表单" data-i18n-aria="join.formAria">
+              <label class="join-form__label" for="email" data-i18n="join.label">电子邮箱</label>
+              <input class="join-form__input" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" data-i18n-placeholder="join.placeholder" aria-describedby="email-error">
+              <p class="form-error" id="email-error" role="alert" hidden></p>
+              <button class="btn btn--primary join-form__submit" id="join-submit" type="submit" data-i18n="join.submit">加入下一炉</button>
+              <p class="form-note" data-i18n="join.note">只寄咖啡和信，不发广告。随时退订。</p>
+            </form>
+            <noscript>
+              <p class="form-note">此演示表单需要 JavaScript / This demo form needs JavaScript. Write to <a href="mailto:hello@fieldnote.coffee">hello@fieldnote.coffee</a>.</p>
+            </noscript>
+            <div class="form-success" id="join-success" role="status" hidden>
+              <svg class="form-success__icon" aria-hidden="true"><use href="#i-check"></use></svg>
+              <div>
+                <strong data-i18n="join.successTitle">已加入名单。</strong>
+                <p data-i18n="join.successBody">去邮箱查收第一封产地手记。下一炉在每月第一个周四寄出。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span data-i18n="contact.eyebrow">05 — 联系</span></p>
+          <h2 class="display" id="contact-title"><span data-i18n="contact.titleLead">批发、媒体，</span><span class="display-nowrap" data-i18n="contact.titleBody">或只是想聊聊豆子。</span></h2>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card">
+            <span class="contact-card__icon" aria-hidden="true"><svg><use href="#i-cup"></use></svg></span>
+            <h3 data-i18n="contact.wholesaleTitle">批发与咖啡师合作</h3>
+            <p data-i18n="contact.wholesaleBody">给想要一支有故事的常驻豆的咖啡馆、餐厅和办公室。</p>
+            <a class="contact-card__link" href="mailto:wholesale@fieldnote.coffee">wholesale@fieldnote.coffee</a>
+          </article>
+          <article class="contact-card">
+            <span class="contact-card__icon" aria-hidden="true"><svg><use href="#i-mail"></use></svg></span>
+            <h3 data-i18n="contact.pressTitle">媒体与问候</h3>
+            <p data-i18n="contact.pressBody">采访、样品，以及一切塞不进邮件标题的事。</p>
+            <a class="contact-card__link" href="mailto:hello@fieldnote.coffee">hello@fieldnote.coffee</a>
+            <a class="contact-card__social" href="https://instagram.com" target="_blank" rel="noreferrer noopener">
+              <svg aria-hidden="true"><use href="#i-instagram"></use></svg> @fieldnote.coffee
+            </a>
+          </article>
+        </div>
+
+        <p class="contact-note" data-i18n="contact.note">两个工作日内回复。如果当天烘得顺，通常一个工作日。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#top" aria-label="FIELDNOTE COFFEE — home" data-i18n-aria="brand.home">
+          <svg class="brand__mark" aria-hidden="true"><use href="#i-cherry"></use></svg>
+          <span class="brand__word">FIELDNOTE<small>COFFEE ROASTERS</small></span>
+        </a>
+        <p class="footer-tagline" data-i18n="footer.tagline">台北烘焙，豆子来自远方。</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="页脚导航" data-i18n-aria="footer.navLabel">
+        <a href="#lots" data-i18n="nav.lots">豆单</a>
+        <a href="#notes" data-i18n="nav.notes">产地手记</a>
+        <a href="#cupping" data-i18n="nav.cupping">杯测桌</a>
+        <a href="#club" data-i18n="nav.club">订阅</a>
+        <a href="#contact" data-i18n="nav.contact">联系</a>
+      </nav>
+
+      <div class="footer-meta">
+        <p data-i18n="footer.legal">© 2026 Fieldnote Coffee Roasters。设计研究用虚构品牌。</p>
+        <p data-i18n="footer.note">插画、文案与数据均为演示内容。</p>
+        <a class="footer-top" href="#top"><span data-i18n="footer.top">回到顶部</span><svg aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sr-only" id="live-region" aria-live="polite"></div>
+</body>
+</html>

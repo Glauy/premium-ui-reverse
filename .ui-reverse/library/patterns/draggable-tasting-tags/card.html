@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern Card — Draggable Tasting Tags — PATTERN / 模式卡</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../dashboard/dashboard.css">
+</head>
+<body>
+<div class="reader-shell">
+<header class="reader-header">
+  <p class="dash-kicker">PREMIUM UI REVERSE / PATTERN / 模式卡</p>
+  <nav class="reader-nav" aria-label="阅读导航">
+    <a href="../../../index.html">← 返回工作区首页</a>
+  </nav>
+  <p class="reader-source">源文件：<code>card.md</code></p>
+</header>
+<main class="reader-content">
+<h1>Pattern Card — Draggable Tasting Tags</h1>
+<section class="pattern-stage" aria-label="真实组件 Demo">
+  <div class="pattern-stage__bar">
+    <p class="dash-kicker">LIVE COMPONENT / 真实效果</p>
+    <a href="demo/index.html" target="_blank" rel="noreferrer noopener">Open standalone ↗</a>
+  </div>
+  <div class="pattern-stage__viewport">
+    <iframe src="demo/index.html" title="Pattern Card — Draggable Tasting Tags live demo" loading="lazy"></iframe>
+  </div>
+  <p class="pattern-stage__note">固定舞台中的真实组件；下方是规格与实现要点，完整代码在 <code>demo/</code> 里。</p>
+</section>
+<h2>Identity</h2>
+<ul><li><strong>Pattern ID</strong>：<code>draggable-tasting-tags</code></li><li><strong>Name</strong>：可拖拽品鉴标签 / Draggable tasting tags</li><li><strong>Source site</strong>：Victoria Lavine — https://www.victorialavine.com/</li><li><strong>Source run</strong>：<code>fieldnote-coffee</code></li><li><strong>Source product</strong>：Fieldnote Coffee Roasters / 田野笔记咖啡</li><li><strong>Related signature moment</strong>：M1（可拖拽贴纸场）</li><li><strong>Tags</strong>：direct-manipulation, drag, stickers, tasting-notes, keyboard, touch, reduced-motion</li><li><strong>Demo path</strong>：<code>library/patterns/draggable-tasting-tags/demo/index.html</code></li></ul>
+<h2>Live Demo</h2>
+<p><a href="demo/index.html">打开独立 Demo</a> — 真实可拖拽组件；阅读版会把它嵌入固定舞台。</p>
+<h2>Problem / Intent</h2>
+<ul><li><strong>What user problem does this pattern solve?</strong> 让访客在 10 秒内理解「这支产品有哪些风味」，并且用身体动作（拖动）而不是阅读表格来探索。</li><li><strong>Why does it feel good?</strong> 低风险、高回报：不需要注册、不需要理解规则，拖一下就有反馈；它把品牌页面变成一张可以动手的桌面，强化「这个人/这个品牌欢迎你碰」的人格。</li><li><strong>Where should it be used?</strong> 风味/香调/材质/颜色等「可以被摆放、组合、比较」的品类；品牌桌面、产品发布、编辑型落地页。</li><li><strong>Where should it not be used?</strong> 高风险交易、需要精确输入的表单、移动端空间极小且标签无法安全摆放的场景；也不要用在与内容无关的纯装饰上。</li></ul>
+<h2>Interaction Spec</h2>
+<ul><li><strong>Trigger</strong>：Pointer down + drag；键盘 Arrow keys / Shift + Arrow keys / Home；重置按钮。</li><li><strong>Feedback / behavior</strong>：<ul><li>标签跟随指针；<code>grab</code> / <code>grabbing</code>。</li><li>hover/focus 时抬升、旋转 6°、上移 8px、放大 1.05、阴影加深。</li><li>松手后位置保留；280ms 弹性回弹；边界 8px。</li><li>标签默认在卡片之上、标题之下；标题 <code>pointer-events:none</code> 且层级最高；hover/drag 提升到最上层。</li><li>「整理桌面」一键重置，live region 播报。</li></ul></li><li><strong>Timing / easing</strong>：hover 300ms <code>cubic-bezier(.34,1.56,.64,1)</code>；entrance 600ms；settle 280ms；重置 320ms。</li><li><strong>States</strong>：default / hover / focus-visible / dragging / settling / reset；触摸按下态。</li><li><strong>Constraints</strong>：标签不能拖出桌面；不能遮住标题；不能把标签丢到无法抓取的层级；容器不能产生横向滚动。</li><li><strong>Input methods</strong>：mouse / touch / keyboard。</li></ul>
+<h2>Implementation</h2>
+<ul><li><strong>HTML</strong>：<code>demo/index.html</code> — 舞台、批次卡、4 个标签、整理按钮、live region。</li><li><strong>CSS</strong>：<code>demo/demo.css</code> — <code>.tag</code> 拖拽层、<code>.tag__copy</code> hover 层、<code>is-settling</code> 回弹；300ms spring。</li><li><strong>JS</strong>：<code>demo/demo.js</code> — Pointer Events、8px clamp、方向键 8/24px、Home、重置。</li><li><strong>层级</strong>：标签 z5，拖拽 z7；hover/focus 提升；卡片 z2。</li><li><strong>Dependencies</strong>：无；原生 Pointer Events + CSS transform。</li></ul>
+<blockquote><p>真实效果优先：完整代码在 <code>demo/</code> 的三个文件里，卡片只保留实现要点。</p></blockquote>
+<h2>Adaptation</h2>
+<ul><li><strong>Mobile / touch</strong>：<code>touch-action:none</code> on tags；标签仍可拖；页面其他区域正常滚动。移动端把标签放在卡片上方/照片上/下缘，避免被裁剪。</li><li><strong>Reduced motion</strong>：保留拖拽；<code>animation:none</code>、<code>transition-duration:0.01ms</code>；取消 hover 旋转/位移和回弹；保留阴影/描边。</li><li><strong>Performance</strong>：只改 transform；不触发布局；不引入拖拽库；pointermove 直接更新 CSS 变量。</li><li><strong>Accessibility</strong>：button + 可读 aria-label + aria-describedby；方向键/Home；可见 focus；live region 只在重置时播报；标题 pointer-events:none 防止遮挡。</li></ul>
+<h2>Use Cases</h2>
+<ul><li><strong>Suitable verticals / pages</strong>：精品咖啡、自然酒、香水、巧克力、茶、陶艺釉色、任何「风味/材质可以被摆放」的品牌。</li><li><strong>Variations</strong>：<ul><li>把标签换成「产地邮票」，拖动到地图上；</li><li>把标签换成「香调」，拖动到香水瓶周围；</li><li>把标签换成「颜色样本」，拖动到材质板上；</li><li>把「整理桌面」换成「随机排列 / 保存我的组合」。</li></ul></li><li><strong>Related patterns</strong>：<code>paper-artifact-hover</code>、<code>marquee-ribbon</code>。</li></ul>
+</main>
+</div>
+</body>
+</html>

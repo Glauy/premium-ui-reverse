@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Artifact Hover — Live Demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main class="demo">
+  <header class="demo__head">
+    <span class="demo__kicker">PATTERN 02 / PAPER PHYSICS</span>
+    <p class="demo__hint">Hover or Tab to pick up / 悬停或 Tab 拿起</p>
+  </header>
+
+  <div class="desk">
+    <article class="artifact artifact--bag" tabindex="0" aria-label="咖啡豆袋：悬停或聚焦查看抬起效果">
+      <span class="bag__crimp" aria-hidden="true"></span>
+      <span class="bag__label">
+        <span class="bag__lot">LOT 07</span>
+        <span class="bag__name">GUJI<br>SUNRISE</span>
+        <span class="bag__meta">ETHIOPIA · WASHED</span>
+        <span class="bag__dots" aria-hidden="true">●●●○○</span>
+      </span>
+      <span class="bag__weight">200 g</span>
+    </article>
+
+    <figure class="artifact artifact--polaroid" tabindex="0" aria-label="拍立得：悬停或聚焦查看回正效果">
+      <span class="polaroid__tape" aria-hidden="true"></span>
+      <div class="polaroid__photo" aria-hidden="true">
+        <svg viewBox="0 0 180 210" focusable="false">
+          <rect width="180" height="210" fill="#dfcda9"/>
+          <circle cx="132" cy="48" r="30" fill="#d79a4a"/>
+          <path d="M0 112 44 76 82 114 124 70 162 110 180 94V210H0Z" fill="#84906f"/>
+          <path d="M0 148 40 126 82 152 128 118 166 148 180 136V210H0Z" fill="#3f5744"/>
+          <path d="M32 176q0-14 9-21M36 166q-6-2-8-7M40 160q6-3 8-8" fill="none" stroke="#1c2f24" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="32" cy="174" r="2.4" fill="#a84830"/><circle cx="41" cy="166" r="2.2" fill="#a84830"/>
+        </svg>
+      </div>
+      <figcaption>Guji, 6:40 am</figcaption>
+    </figure>
+
+    <article class="artifact artifact--ticket" tabindex="0" aria-label="杯测票根：悬停或聚焦查看抬起效果">
+      <span class="ticket__date">DEC<br>13</span>
+      <span class="ticket__copy">
+        <strong>PUBLIC CUPPING</strong>
+        <span>10:00–11:30 · Roastery</span>
+        <small>3 seats left</small>
+      </span>
+    </article>
+  </div>
+
+  <footer class="demo__foot">
+    <span class="demo__meta">hover · focus-visible · no JS</span>
+    <span class="demo__meta">300ms ease-in-out</span>
+  </footer>
+</main>
+</body>
+</html>

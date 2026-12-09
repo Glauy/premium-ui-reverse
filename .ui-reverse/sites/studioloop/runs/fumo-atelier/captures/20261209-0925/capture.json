@@ -1,0 +1,60 @@
+{
+  "capture_id": "20261209-0925",
+  "url": "https://www.studioloop.com.br/",
+  "title": "Studio Loop",
+  "captured_at": "2026-12-09T09:25:00+08:00",
+  "tool": "playwright-mcp / Chromium",
+  "viewports": {
+    "desktop": { "width": 1440, "height": 900, "scroll_height": 11496 },
+    "mobile": { "width": 390, "height": 844, "scroll_height": 9584 }
+  },
+  "language": "en",
+  "sections": [
+    { "index": 1, "name": "Hero / diagonal object conveyor", "desktop_top": 0, "desktop_height": 900, "mobile_top": 0, "mobile_height": 844 },
+    { "index": 2, "name": "Services index", "desktop_top": 954, "desktop_height": 1181, "mobile_top": 897, "mobile_height": 821 },
+    { "index": 3, "name": "Who we are / annotated manifesto", "desktop_top": 2198, "desktop_height": 725, "mobile_top": 1782, "mobile_height": 601 },
+    { "index": 4, "name": "Work gallery pinned filmstrip", "desktop_top": 3079, "desktop_height": 5760, "mobile_top": 2499, "mobile_height": 5194 },
+    { "index": 5, "name": "Client logo marquee", "desktop_top": 8839, "desktop_height": 291, "mobile_top": 7693, "mobile_height": 124 },
+    { "index": 6, "name": "CTA + newsletter", "desktop_top": 9130, "desktop_height": 1435, "mobile_top": 7817, "mobile_height": 1087 },
+    { "index": 7, "name": "Footer reveal / print fan", "desktop_fixed_height": 900, "mobile_height": 1040 }
+  ],
+  "framework_signals": [
+    "Next.js (turbopack chunks)",
+    "Lenis smooth scroll (html.lenis class)",
+    "GSAP ScrollTrigger (pin-spacer around WorkGallery)",
+    "Lottie animations (hero orange loop, CTA scribble word)",
+    "CSS keyframe marquee for client logos (46s)",
+    "Fixed film-grain overlay FV20.webp, mix-blend-multiply, opacity .2"
+  ],
+  "files": {
+    "screenshots": [
+      "screenshots/desktop-00-hero.png",
+      "screenshots/desktop-01-services.png",
+      "screenshots/desktop-01b-services-active.png",
+      "screenshots/desktop-02-manifesto.png",
+      "screenshots/desktop-03-manifesto-end.png",
+      "screenshots/desktop-04-work-food52.png",
+      "screenshots/desktop-05-work-macys.png",
+      "screenshots/desktop-06-work-paramount.png",
+      "screenshots/desktop-07-work-universal.png",
+      "screenshots/desktop-08-work-rexona.png",
+      "screenshots/desktop-09-work-tiktok.png",
+      "screenshots/desktop-10-logos-cta.png",
+      "screenshots/desktop-11-cta-newsletter.png",
+      "screenshots/desktop-12-footer-fan.png",
+      "screenshots/desktop-hero-t0.png",
+      "screenshots/desktop-hero-t1.png",
+      "screenshots/mobile-00-hero.png",
+      "screenshots/mobile-01-services.png",
+      "screenshots/mobile-02-manifesto.png",
+      "screenshots/mobile-03-work.png",
+      "screenshots/mobile-04-work-2.png",
+      "screenshots/mobile-05-cta.png",
+      "screenshots/mobile-06-footer.png",
+      "screenshots/mobile-07-menu.png"
+    ],
+    "dom": "dom.md",
+    "styles": "styles.json",
+    "notes": "notes.md"
+  }
+}
